@@ -415,6 +415,24 @@ html body .mut,html body small{letter-spacing:.01em}
 #spl{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(160deg,#1e293b,#0b0f14);transition:opacity .5s}#spl .mlg{width:120px;height:120px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.5));animation:splp 1s ease-in-out infinite alternate}#spl b{font:800 26px Fredoka,sans-serif;color:#fff;letter-spacing:.5px}#spl.out{opacity:0;pointer-events:none}
 @keyframes splp{to{transform:scale(1.06)}}
 .top svg.lgo{border-radius:8px}
+.ntw{position:relative;max-height:86vh;overflow:auto;text-align:left}
+.ntnote{font-size:13px;line-height:1.35;padding:10px 12px;border-radius:16px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35)}
+.ntr{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid rgba(127,127,127,.15)}.ntr.off{opacity:.5}
+.ntr>span{flex:1 1 auto;min-width:0}.ntr .rpsw{width:64px}.ntr .rpsw.on u{left:33px}.ntr>span b{display:block;font-size:14.5px}.ntr>span small{display:block;font-size:12px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nti{position:relative;flex:0 0 44px!important;width:44px!important;max-width:44px;height:44px;border-radius:14px;background:linear-gradient(160deg,#1e293b,#0f172a);display:grid;place-items:center;overflow:visible}.nti svg{width:40px!important;height:44px!important;max-width:40px}.nti .cfb{display:none}
+.nti u{position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.ntv{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:rgba(127,127,127,.15);font-size:17px}
+#ntb{position:fixed;left:10px;right:10px;top:max(10px,env(safe-area-inset-top));z-index:100000;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:22px;background:rgba(32,33,36,.97);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45);font-family:Roboto,system-ui,sans-serif;animation:ntin .35s cubic-bezier(.2,.9,.3,1.2)}
+#ntb small{display:block;font-size:11.5px;opacity:.6}#ntb b{display:block;font-size:15px;margin:1px 0}#ntb span{display:block;font-size:13.5px;opacity:.85}
+#ntb.out{animation:ntout .35s forwards}
+@keyframes ntin{from{transform:translateY(-130%)}}@keyframes ntout{to{transform:translateY(-130%);opacity:0}}
+#ntb.and{display:block;padding:12px 14px 12px;background:#2d2f33;border-radius:26px;font-family:Roboto,system-ui,sans-serif}
+.ntbh{display:flex;align-items:center;gap:6px;font-size:12px;opacity:.85}.ntbh small{font-size:12px!important;opacity:1!important}.ntbh i{margin-left:auto;font-style:normal;opacity:.6}
+.ntbd{width:20px;height:20px;border-radius:50%;background:#e0a25e;display:grid;place-items:center;font-size:12px}
+.ntbm{display:flex;align-items:center;gap:12px;margin-top:6px}.ntbm>div{flex:1;min-width:0}.ntbm b{font-size:15.5px!important}.ntbm span{font-size:14px!important}
+.ntbl{flex:none;width:52px!important;height:52px;border-radius:50%;display:grid!important;place-items:center;overflow:hidden}.ntbl svg{width:44px;height:50px}
+.ntbi{margin-top:10px;border-radius:16px;overflow:hidden;min-height:20px}.ntbi img{display:block;width:100%}
+.ntba{display:flex;gap:18px;margin-top:10px;padding-left:2px}.ntba button{border:0;background:none;color:#a8c7fa;font:600 14px Roboto,system-ui,sans-serif;padding:4px 0}
 /* === Simplificación 1·2·3 === */
 .pzgo{font-size:13px;color:#cbd5e1;font-weight:600;line-height:1.3}.pzgo b{color:#fff}
 .chw{transform-box:fill-box;transform-origin:center;animation:chw .45s ease-in-out 40 alternate}@keyframes chw{to{transform:scaleY(.55)}}@media (prefers-reduced-motion:reduce){.chw{animation:none}}
@@ -2757,7 +2775,7 @@ rsOpen=function(){MK=null;showM(`<h1 class="mh">📥 Restaurar copia</h1><div cl
 var _rsF=rsFile;rsFile=function(i){_rsF(i);var f=i.files&&i.files[0],s=$('#rsfn');if(f&&s){s.textContent='✅ '+f.name;s.parentNode.classList.add('on')}};
 var _rsG=rsGo;rsGo=function(){var v=(($('#rsx')||{}).value||'').trim();if(!v){toast('📂 Primero elige el archivo de tu copia');return}if(v.indexOf('{')>-1&&v.trim().slice(-1)!=='}'){toast('⚠️ El archivo llegó cortado. Descarga la copia otra vez');return}_rsG()};
 /* ===================== 🔟 Mejoras 7 dic ===================== */
-var APPV='7 dic 2026 · v3';
+var APPV='7 dic 2026 · v4';
 function vib(){try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}}
 function pzHm(ms){if(!ms)return'';var d=new Date(ms);return d.toLocaleTimeString('es-PE',{hour:'numeric',minute:'2-digit'}).replace(/\s?([ap])\.?\s?m\.?/i,' $1m')}
 pzSum=function(){var z=S.open&&S.open.pz;if(!z)return'';var A=[];S.gs.forEach(x=>{var w=wT(x);if(x.cat!=='fijo'&&w>=z.s)A.push({t:w,i:x.ic||'🛒',n:esc(x.name),k:'Gasto',a:x.amt,c:'#ec4899'})});S.fills.forEach(x=>{var w=rT(x);if(w>=z.s)A.push({t:w,i:'⛽',n:x.t,k:'Grifo',a:x.amt,c:'#f97316'})});var dh=z.dh||{};S.debts.forEach(d=>{var k=dh[d.id];if(k==null)return;var s=(d.hist||[]).slice(k).reduce((t,y)=>t+(+y[1]||0),0);if(s>.004)A.push({t:0,i:'💳',n:esc(d.name.replace(' (ejemplo)','')),k:'Deuda',a:s,c:'#a78bfa'})});if(!A.length)return'';A.sort((a,b)=>(b.t||9e15)-(a.t||9e15));var T=A.reduce((t,x)=>t+x.a,0);
@@ -2780,6 +2798,100 @@ var _aIv=addInc;addInc=function(){var n=S.inc.length,r=_aIv.apply(this,arguments
 var _aGv=addGs;addGs=function(){var n=S.gs.length,r=_aGv.apply(this,arguments);if(S.gs.length>n)vib();return r};
 var _pSv=paySave;paySave=function(){var r=_pSv.apply(this,arguments);vib();return r};
 render();
+/* ===================== 🔔 Notificaciones (probador en el laboratorio) ===================== */
+function ntMeta(){try{var t=today(),L=work(t)?dGoal(t):0;return L>0?fmt(L):'S/ 180.00'}catch(e){return'S/ 180.00'}}
+var NTL=[
+ ['bot','⏰','coach','ask','Tu bot cierra en 15 min','Abre InDrive para no perder tu tramo, causa.'],
+ ['meta','🎯','coach','logo','¡Hoy se comió!','Llegaste a tu meta del día 🎉'],
+ ['cerca','🔥','coach','ok','¡Un viaje más!','Te faltan S/ 15 para tu meta.'],
+ ['saldo','⚡','banco','ask','Sin saldo de comisión','Recarga InDrive antes del próximo viaje.'],
+ ['recarga','🔋','banco','meh','Tu saldo se acaba','Te alcanza para ~2 viajes. Recarga con calma.'],
+ ['deuda','📅','cobra','meh','Hoy vence un pago','Cuarto: S/ 400. Que no se te pase.'],
+ ['grifo','⛽','grifo','ask','Combustible bajo','Te quedan ~20 km. Busca un grifo.'],
+ ['turno','🏁','coach','meh','¿Sigues en turno?','Llevas 3 h sin viajes. ¿Lo cerramos?'],
+ ['dia','🌅','coach','ok','¡Buenos días, causa!','Hoy tu meta es META. ¡Vamos!'],
+ ['salir','⏳','coach','ok','En 15 min sales','Empieza tu turno de la tarde.'],
+ ['record','🏆','coach','logo','¡Récord personal!','Mejor día del mes. Pasaste tu récord.']];
+function ntOn(k){S.ntf=S.ntf||{};return S.ntf[k]!==0}
+function ntIco(n){var s='';try{s=CONF(n[2],n[3])}catch(e){s='🐵'}return`<span class="nti">${s}<u>${n[1]}</u></span>`}
+function ntTxt(n){return n[5].replace('META',ntMeta())}
+function ntTit(n){var nm=(S.unm||'').trim();return n[0]==='dia'&&nm?'¡Buenos días, '+esc(nm)+'!':n[4]}
+var NTT=null;
+function ntShow(i){var n=NTL[i];if(!n)return;var b=$('#ntb');if(b)b.remove();clearTimeout(NTT);
+ document.body.insertAdjacentHTML('beforeend',`<div id="ntb" onclick="this.classList.add('out')">${ntIco(n)}<div><small>Monffussio · ahora</small><b>${ntTit(n)}</b><span>${esc(ntTxt(n))}</span></div></div>`);vib();
+ NTT=setTimeout(()=>{var e=$('#ntb');if(e){e.classList.add('out');setTimeout(()=>e.remove(),400)}},3600)}
+var NTA=null;function ntAll(){clearInterval(NTA);var i=0;ntShow(i);NTA=setInterval(()=>{i++;if(i>=NTL.length){clearInterval(NTA);return}ntShow(i)},4000)}
+function ntT(k){S.ntf=S.ntf||{};S.ntf[k]=ntOn(k)?0:1;save();ntOpen()}
+function ntOpen(){clearInterval(NTA);showM(`<div class="ntw"><button class="rpx" onclick="clearInterval(NTA);hideM()">✕</button><h1 class="mh">🔔 Notificaciones</h1><div class="ntnote">🧪 <b>Vista previa.</b> Aquí ves cómo van a salir en tu celular. Toca 👀 para ver una. Cuando te gusten, las activamos en tu app oficial.</div><button class="rpgo" style="margin:6px 0 10px" onclick="ntAll()">▶️ Ver todas, una por una</button>${NTL.map((n,i)=>`<div class="ntr${ntOn(n[0])?'':' off'}">${ntIco(n)}<span><b>${ntTit(n)}</b><small>${esc(ntTxt(n))}</small></span><button class="ntv" onclick="ntShow(${i})">👀</button><button class="rpsw${ntOn(n[0])?' on':''}" style="--c:#16a34a;border:0" onclick="ntT('${n[0]}')"><u>${ntOn(n[0])?'🔔':'🔕'}</u></button></div>`).join('')}<div class="ntnote" style="margin-top:10px">🌙 Nunca de noche (11 p.m. a 7 a.m.) salvo en turno · cada aviso máximo 1 vez al día.</div></div>`)}
+var _ajNt=secAj;secAj=function(){return _ajNt().replace('<div class="ajg"><div class="ajgt">👤 Tú</div>','<div class="ajg"><div class="ajgt">👤 Tú</div>'+ajRow('🔔','#f59e0b','Notificaciones','Elige tus avisos y mira cómo salen','','ntOpen()'))};
+/* ===================== 🔔 Notificaciones reales (estilo Android) ===================== */
+var NTC={bot:['#6366f1','#0ea5e9','¡Que no se te pase!'],meta:['#16a34a','#0d9488','¡META CUMPLIDA!'],cerca:['#f97316','#eab308','¡UN VIAJE MÁS!'],saldo:['#f97316','#db2777','RECARGA YA'],recarga:['#0ea5e9','#6366f1','RECARGA CON CALMA'],deuda:['#a855f7','#db2777','HOY SE PAGA'],grifo:['#0ea5e9','#0d9488','AL GRIFO'],turno:['#64748b','#334155','¿SIGUES?'],dia:['#f59e0b','#ec4899','¡A CHAMBEAR!'],salir:['#14b8a6','#6366f1','YA CASI SALES'],record:['#eab308','#f97316','¡NUEVO RÉCORD!']};
+var NTX={saldo:[['rec','⚡ Ya recargué']],recarga:[['rec','⚡ Ya recargué']],turno:[['sigo','🚗 Sigo'],['cerrar','🏁 Cerrar turno']],meta:[['share','📤 Compartir mi día']],record:[['share','📤 Compartir mi día']]};
+var NTVB={meta:[80],record:[80,60,80],saldo:[200,100,200],recarga:[200,100,200],grifo:[200,100,200],deuda:[200,100,200]};
+function ntReal(){return appOwn()&&'Notification'in window&&'serviceWorker'in navigator}
+function ntImg(svg,w,h,draw){return new Promise(res=>{var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d'),fin=()=>{try{res(c.toDataURL('image/png'))}catch(e){res('')}};if(!svg){draw&&draw(x,null);return fin()}var s=svg.replace(/^<svg/,'<svg xmlns="http://www.w3.org/2000/svg"').replace(/<span[\s\S]*$/,''),im=new Image();im.onload=()=>{draw(x,im);fin()};im.onerror=()=>{draw(x,null);fin()};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)})}
+function ntSvg(n){try{var h=CONF(n[2],n[3]);return(h.match(/<svg[\s\S]*?<\/svg>/)||[''])[0]}catch(e){return''}}
+function ntArt(n){var C=NTC[n[0]]||['#334155','#0f172a',''],sv=ntSvg(n);return Promise.all([
+ ntImg(sv,192,192,(x,im)=>{var g=x.createLinearGradient(0,0,192,192);g.addColorStop(0,C[0]);g.addColorStop(1,C[1]);x.fillStyle=g;x.beginPath();x.arc(96,96,96,0,7);x.fill();if(im)x.drawImage(im,26,18,140,158)}),
+ ntImg(sv,720,360,(x,im)=>{var g=x.createLinearGradient(0,0,720,360);g.addColorStop(0,C[0]);g.addColorStop(1,C[1]);x.fillStyle=g;x.fillRect(0,0,720,360);x.fillStyle='rgba(255,255,255,.13)';x.beginPath();x.arc(170,190,150,0,7);x.fill();if(im)x.drawImage(im,60,40,230,290);x.fillStyle='#fff';x.font='800 50px Fredoka,sans-serif';var w=C[2].split(' '),l1='',l2='';w.forEach(k=>{if((l1+' '+k).length<=12&&!l2)l1=(l1+' '+k).trim();else l2=(l2+' '+k).trim()});x.fillText(l1,320,l2?170:200);if(l2)x.fillText(l2,320,230);x.font='600 24px Fredoka,sans-serif';x.globalAlpha=.85;x.fillText('Monffussio · '+n[1],322,l2?285:255)}),
+ ntImg('',96,96,x=>{x.fillStyle='#fff';[[24,44,16],[72,44,16],[48,52,32]].forEach(c=>{x.beginPath();x.arc(c[0],c[1],c[2],0,7);x.fill()})})])}
+function ntFire(k,tit,txt,force){var i=NTL.findIndex(n=>n[0]===k);if(i<0)return;var n=NTL[i];tit=tit||ntTit(n);txt=txt||ntTxt(n);
+ if(!force){if(!ntOn(k))return;S.ntd=S.ntd||{};if(S.ntd[k]===today())return;var h=new Date().getHours();if((h>=23||h<7)&&!S.open)return;S.ntd[k]=today();save()}
+ if(!ntReal()||Notification.permission!=='granted'){if(force)ntShow(i,tit,txt);return}
+ ntArt(n).then(a=>navigator.serviceWorker.ready.then(r=>r.showNotification(tit,{body:txt,icon:a[0],image:a[1],badge:a[2],tag:k,renotify:true,vibrate:NTVB[k]||[120],actions:(NTX[k]||[]).map(x=>({action:x[0],title:x[1]})),data:{k:k}}))).catch(()=>{})}
+function ntAct(k,a){if(a==='rec'){try{recargar(0);toast('⚡ Recarga anotada')}catch(e){}}else if(a==='cerrar'){try{askClose()}catch(e){}}else if(a==='share'){try{rpOpen(today())}catch(e){}}}
+try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{var d=e.data||{};if(d.nt)setTimeout(()=>ntAct(d.k,d.a),600)})}catch(e){}
+function ntPerm(){if(!ntReal()){toast('🧪 En el laboratorio solo se simulan. En tu app instalada salen de verdad');return}Notification.requestPermission().then(p=>{if(p==='granted'){S.ntok=1;save();ntFire('meta','🔔 ¡Listo, causa!','Así te van a llegar los avisos de Monffussio.',1);ntOpen()}else toast('🔕 No diste permiso. Actívalo en Ajustes del celular → Apps → Monffussio')})}
+function ntTick(){if(!ntReal()||Notification.permission!=='granted')return;try{var t=today(),o=S.open,L=work(t)?dGoal(t):0,g=liq(t),av=cfAvgTrip()||15,now=Date.now(),hr=new Date().getHours();
+ if(o&&botOn()){var y=cyState();if(y.left>0&&y.left<=15*6e4)ntFire('bot')}
+ if(L>0&&g>=L)ntFire('meta');else if(L>0&&o&&L-g>0&&L-g<=av)ntFire('cerca',null,'Te faltan '+fmt(L-g)+' para tu meta.');
+ if(o){var R=SM().R[0],cm=(S.pl[0].c||13)/100;if(R<=0)ntFire('saldo');else if(R<2*av*cm)ntFire('recarga')}
+ if(hr>=7){var D=S.debts.filter(d=>rem(d)>0&&dl(d.due)===0);if(D.length)ntFire('deuda',null,D.map(d=>d.name.replace(' (ejemplo)','')+': '+fmt(need(d))).slice(0,2).join(' · ')+'. Que no se te pase.')}
+ var F=fuelRem()||[];F.forEach(f=>{if((f.t==='GLP'&&f.lv>=1)||(f.t!=='GLP'&&f.lv===2))ntFire('grifo',(f.t==='GLP'?'⛽ GLP bajo':'⛽ Gasolina baja'),'Te quedan ~'+Math.round(f.km)+' km. Busca un grifo.')});
+ if(o&&!o.pz){var lt=Math.max(o.s,...S.inc.filter(x=>x.date===t).map(x=>rpMs(t,x.t)));if(now-lt>3*36e5)ntFire('turno')}
+ if(hr>=5&&hr<12&&L>0&&!o)ntFire('dia');
+ if(!o){var sc=(S.sched[new Date().getDay()]||{h:[]}).h||[];sc.forEach(h=>{if(!h||!h[0])return;var m=rpMs(t,h[0]);if(m-now>0&&m-now<=15*6e4)ntFire('salir')})}
+ if(L>0&&g>L){var m0=t.slice(0,8),best=0;S.inc.filter(x=>x.date.slice(0,8)===m0&&x.date!==t).map(x=>x.date).filter((v,i,a)=>a.indexOf(v)===i).forEach(d=>{best=Math.max(best,liq(d))});if(best>0&&g>best)ntFire('record',null,'Mejor día del mes: '+fmt(g)+'. ¡Pasaste tu récord!')}
+ }catch(e){}}
+setInterval(ntTick,6e4);setTimeout(ntTick,8000);
+var _aInt=addInc;addInc=function(){var r=_aInt.apply(this,arguments);setTimeout(ntTick,1500);return r};
+ntShow=function(i,tit,txt){var n=NTL[i];if(!n)return;var b=$('#ntb');if(b)b.remove();clearTimeout(NTT);tit=tit||ntTit(n);txt=txt||ntTxt(n);
+ document.body.insertAdjacentHTML('beforeend',`<div id="ntb" class="and"><div class="ntbh"><span class="ntbd">🐵</span><small>Monffussio · ahora</small><i>⌃</i></div><div class="ntbm"><div><b>${esc(tit)}</b><span>${esc(txt)}</span></div><span class="ntbl" style="background:linear-gradient(135deg,${(NTC[n[0]]||[])[0]},${(NTC[n[0]]||[])[1]})">${ntSvg(n)}</span></div><div class="ntbi">…</div>${(NTX[n[0]]||[]).length?`<div class="ntba">${NTX[n[0]].map(x=>`<button onclick="event.stopPropagation();$('#ntb').classList.add('out');ntAct('${n[0]}','${x[0]}')">${x[1]}</button>`).join('')}</div>`:''}</div>`);
+ ntArt(n).then(a=>{var e=$('#ntb .ntbi');if(e&&a[1])e.innerHTML='<img src="'+a[1]+'">'});vib();
+ $('#ntb').onclick=function(){this.classList.add('out')};NTT=setTimeout(()=>{var e=$('#ntb');if(e){e.classList.add('out');setTimeout(()=>e.remove(),400)}},6000)};
+var _ntO=ntOpen;ntOpen=function(){_ntO();var w=$('#md .ntw .rpgo');if(w){w.insertAdjacentHTML('beforebegin',ntReal()?(Notification.permission==='granted'?'<div class="ntnote" style="margin:6px 0;background:rgba(22,163,74,.12);border-color:rgba(22,163,74,.4)">✅ <b>Notificaciones activadas.</b> Toca 👀 para que te llegue una de prueba de verdad.</div>':'<button class="rpgo" style="background:#f59e0b;margin-top:8px" onclick="ntPerm()">🔔 Activar notificaciones en este celular</button>'):'');}
+ document.querySelectorAll('#md .ntv').forEach((b,i)=>b.setAttribute('onclick',(ntReal()&&Notification.permission==='granted')?`ntFire('${NTL[i][0]}',null,null,1)`:`ntShow(${i})`))};
+/* ===================== 🔔 Notificaciones chiquitas (sin imagen grande) ===================== */
+NTL=[
+ ['bot','⏰','coach','ok','Tu bot cierra en 15 min','Abre InDrive para mantener tu tramo activo.'],
+ ['meta','🎯','coach','logo','Meta del día cumplida','Llegaste a META. Buen trabajo.'],
+ ['cerca','📈','coach','ok','Estás cerca de tu meta','Te faltan S/ 15. Un viaje más y la cierras.'],
+ ['saldo','⚡','banco','ok','Saldo de comisión agotado','Recarga InDrive antes del próximo viaje.'],
+ ['recarga','🔋','banco','ok','Saldo de comisión bajo','Te alcanza para ~2 viajes.'],
+ ['deuda','📅','cobra','ok','Pago que vence hoy','Cuarto · S/ 400.'],
+ ['grifo','⛽','grifo','ok','Combustible bajo','GLP · te quedan ~20 km.'],
+ ['turno','🏁','coach','ok','Turno abierto sin viajes','Llevas 3 h sin registrar viajes.'],
+ ['dia','🌅','coach','ok','Buenos días','Tu meta de hoy es META.'],
+ ['salir','⏳','coach','ok','Tu turno empieza en 15 min','Turno de la tarde.'],
+ ['record','🏆','coach','logo','Nuevo récord del mes','Superaste tu mejor día.']];
+var NTD={bot:'#818cf8',meta:'#34d399',cerca:'#fbbf24',saldo:'#f87171',recarga:'#fbbf24',deuda:'#c084fc',grifo:'#38bdf8',turno:'#94a3b8',dia:'#fbbf24',salir:'#2dd4bf',record:'#fbbf24'};
+ntTit=function(n){var nm=(S.unm||'').trim();return n[0]==='dia'&&nm?'Buenos días, '+esc(nm):n[4]};
+ntArt=function(n){var c=NTD[n[0]]||'#94a3b8',sv=ntSvg(n);return Promise.all([
+ ntImg(sv,192,192,(x,im)=>{var g=x.createLinearGradient(0,0,192,192);g.addColorStop(0,c);g.addColorStop(1,'#1e293b');x.fillStyle=g;x.beginPath();x.arc(96,96,96,0,7);x.fill();if(im)x.drawImage(im,26,18,140,158)}),
+ Promise.resolve(''),
+ ntImg('',96,96,x=>{x.fillStyle='#fff';[[24,44,16],[72,44,16],[48,52,32]].forEach(c=>{x.beginPath();x.arc(c[0],c[1],c[2],0,7);x.fill()})})])};
+ntFire=function(k,tit,txt,force){var i=NTL.findIndex(n=>n[0]===k);if(i<0)return;var n=NTL[i];tit=tit||ntTit(n);txt=txt||ntTxt(n);
+ if(!force){if(!ntOn(k))return;S.ntd=S.ntd||{};if(S.ntd[k]===today())return;var h=new Date().getHours();if((h>=23||h<7)&&!S.open)return;S.ntd[k]=today();save()}
+ if(!ntReal()||Notification.permission!=='granted'){if(force)ntShow(i,tit,txt);return}
+ ntArt(n).then(a=>navigator.serviceWorker.ready.then(r=>r.showNotification(tit,{body:txt,icon:a[0],badge:a[2],tag:k,renotify:true,vibrate:NTVB[k]||[120],actions:(NTX[k]||[]).map(x=>({action:x[0],title:x[1]})),data:{k:k}}))).catch(()=>{})};
+ntIco=function(n){var c=NTD[n[0]]||'#94a3b8';return`<span class="nti" style="background:linear-gradient(150deg,${c},#1e293b);border-radius:50%">${ntSvg(n)}<u>${n[1]}</u></span>`};
+ntShow=function(i,tit,txt){var n=NTL[i];if(!n)return;var b=$('#ntb');if(b)b.remove();clearTimeout(NTT);tit=tit||ntTit(n);txt=txt||ntTxt(n);var c=NTD[n[0]]||'#94a3b8';
+ document.body.insertAdjacentHTML('beforeend',`<div id="ntb" class="and"><div class="ntbh"><span class="ntbd">🐵</span><small>Monffussio · ahora</small></div><div class="ntbm"><div><b>${esc(tit)}</b><span>${esc(txt)}</span></div><span class="ntbl" style="background:linear-gradient(150deg,${c},#1e293b)">${ntSvg(n)}</span></div>${(NTX[n[0]]||[]).length?`<div class="ntba">${NTX[n[0]].map(x=>`<button onclick="event.stopPropagation();$('#ntb').classList.add('out');ntAct('${n[0]}','${x[0]}')">${x[1]}</button>`).join('')}</div>`:''}</div>`);vib();
+ $('#ntb').onclick=function(){this.classList.add('out')};NTT=setTimeout(()=>{var e=$('#ntb');if(e){e.classList.add('out');setTimeout(()=>e.remove(),400)}},5000)};
+/* 🔔 Tope: máximo 4 avisos al día; los urgentes (sin saldo, combustible, pago de hoy) siempre pasan */
+var NTURG={saldo:1,grifo:1,deuda:1};
+var _ntFc=ntFire;ntFire=function(k,tit,txt,force){if(force)return _ntFc(k,tit,txt,force);var t=today();S.ntc=S.ntc&&S.ntc.d===t?S.ntc:{d:t,n:0};if(S.ntc.n>=4&&!NTURG[k])return;var b=(S.ntd||{})[k];_ntFc(k,tit,txt,force);if((S.ntd||{})[k]===t&&b!==t){S.ntc.n++;save()}};
+var _ntOc=ntOpen;ntOpen=function(){_ntOc();var l=$('#md .ntw .ntnote:last-child');if(l)l.innerHTML='🌙 Nunca de noche (11 p.m. a 7 a.m.) salvo en turno · cada aviso 1 vez al día · <b>máximo 4 al día</b>. Sin saldo, combustible y pagos de hoy siempre te llegan.'};
 /* ===================== Arranque (al final, cuando todo ya existe) ===================== */
 setInterval(cyTick,1000);setInterval(()=>{var b=$('.bub');if(b){BI++;var M=msgs();b.innerHTML='<span class="tx">'+M[BI%M.length]+'</span>';talkChk()}},7000);check(1);render();if(!S.intro)setTimeout(openIntro,500);else if(S.brief!==today()&&!S.open){S.brief=today();save();setTimeout(openBrief,500)}
 </script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>

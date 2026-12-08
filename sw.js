@@ -1,4 +1,5 @@
-const C='monffussio-v2';
+const C='monffussio-v3';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'])))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&new URL(e.request.url).origin===location.origin){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k))}return r}).catch(()=>caches.match(e.request).then(m=>m||caches.match('./index.html'))))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const d=e.notification.data||{},a=e.action||'';e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{const w=L[0];if(w){w.focus();if(a&&a!=='sigo')w.postMessage({nt:1,k:d.k,a:a});return}return clients.openWindow('./').then(n=>{if(n&&a&&a!=='sigo')setTimeout(()=>n.postMessage({nt:1,k:d.k,a:a}),2500)})}))});
