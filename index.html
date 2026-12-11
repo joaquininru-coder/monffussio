@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
 <html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="11 dic 2026 · v6.4">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
@@ -361,7 +362,7 @@ html body .card.vjcw{padding:12px 14px;border:1px solid rgba(45,212,191,.35);bac
 html body,html body button,html body input,html body select,html body textarea,html body .btn,html body .top .brand,html body .ajh b{font-family:"Fredoka","Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 html body{letter-spacing:.005em}
 html body .mut,html body small{letter-spacing:.01em}
-.rpw{position:relative;max-height:86vh;overflow:auto;text-align:left}
+.rpw{position:relative;text-align:left}
 .rpx{position:absolute;top:0;right:0;width:36px;height:36px;border-radius:50%;border:0;background:rgba(127,127,127,.18);font-size:16px;color:inherit}
 .rphd b{display:block;font-size:21px;font-weight:800}.rphd small{opacity:.7;font-size:13px}
 .rpv{margin:12px auto;width:62%;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35)}.rpv img{display:block;width:100%;height:auto}
@@ -696,7 +697,7 @@ body.vdo #app .hdy span{color:#fbbf24;font-weight:800}
 @keyframes dpIn{from{opacity:0}to{opacity:1}}@keyframes dpInR{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}@keyframes dpInL{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
 .dptb button{transition:background .2s,color .2s,border-color .2s}
 nav#nav{flex-wrap:wrap}
-nav#nav::before{content:'Monffussio 🐵 creado por Joaquin Inru';flex:0 0 100%;order:-1;text-align:center;font-size:10.5px;font-weight:600;color:var(--mut);opacity:.8;padding:0 0 3px;letter-spacing:.01em}
+nav#nav::before{content:'© 2026 Joaquin Inru · Monffussio 🐵';flex:0 0 100%;order:-1;text-align:center;font-size:10.5px;font-weight:600;color:var(--mut);opacity:.8;padding:0 0 3px;letter-spacing:.01em}
 @media (prefers-reduced-motion:reduce){.rvbx u,.dpsw2 .dpp.on,.vdb{animation:none!important}}
 .ghc2{text-align:left}.ghh{display:flex;align-items:center;gap:10px}.ghh>span{font-size:26px}.ghh b{display:block;font-size:15.5px}.ghh small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}.ghh small b{display:inline;font-size:inherit;color:#e0a25e}
 .gks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
@@ -1154,7 +1155,6 @@ function fmCard(){var b=fmBal(),nx=fmNext(),f=S.fm,c=nx?nx.v.cost||0:0,cov=c>0?M
  return`<div class="card"><h2>🐷 Chanchito Mecánico</h2><div class="row" style="flex-wrap:nowrap;justify-content:center;gap:14px"><div style="width:86px;flex:none">${PIG(b>0,1)}</div><div style="text-align:left"><small class="mut">Saldo para el auto</small><div style="font-size:30px;font-weight:800;letter-spacing:-.03em">${fmt(b)}</div><small class="mut">Aparte de tu ganancia, metas, deudas y gastos</small></div></div>${nx?`<div style="margin-top:10px;text-align:left"><div class="row sp"><span>Próximo: <b>${nx.v.ic} ${nx.v.n}</b></span><span class="mut">${nx.s.t}</span></div>${bar(cov,cov>=100?'var(--ac)':'#f59e0b')}<div class="mut">${c>0?(b>=c?'✅ Cubre todo el costo estimado ('+fmt(c)+')':'Cubre '+Math.round(cov)+'% de '+fmt(c)+' · faltan '+fmt(c-b)):'Pon un costo estimado con ✏️ en Salud del vehículo'}${soon>0?'<br>Todo lo que toca en los próximos 3000 km: '+fmt(soon):''}</div></div>`:'<div class="mut" style="margin-top:10px">Configura Salud del vehículo para ver cuánto cubre el próximo mantenimiento.</div>'}<h2 style="margin-top:14px">Aporte sugerido</h2><div class="mut" style="margin:-4px 0 8px;text-align:left">Ya no se suma solo: aparece en 📊 Distribución del día y lo confirmas tú.</div><div class="g3" style="margin-bottom:8px">${[['viaje','🚗','Por viaje'],['turno','🏁','Por turno'],['km','🛣️','Por km']].map(m=>`<button class="tile s${f.mode===m[0]?' on':''}" style="min-height:64px" onclick="S.fm.mode='${m[0]}';act0()"><span>${m[1]}</span><b style="font-size:13px">${m[2]}</b></button>`).join('')}</div>${f.mode==='viaje'?`<div class="mut">S/ por cada viaje registrado</div><input type="number" inputmode="decimal" value="${f.v}" onchange="S.fm.v=parseFloat(this.value)||0;act0()">`:f.mode==='turno'?`<div class="mut">S/ por cada turno completado</div><input type="number" inputmode="decimal" value="${f.a}" onchange="S.fm.a=parseFloat(this.value)||0;act0()">`:f.mode==='km'?`<div class="mut">S/ por km recorrido · se suma al cerrar el turno con tu odómetro</div><input type="number" inputmode="decimal" step="0.01" value="${f.k}" onchange="S.fm.k=parseFloat(this.value)||0;act0()">`:'<div class="mut" style="margin-bottom:8px">Aporte sugerido en pausa: elige una opción para que aparezca en el Reparto.</div>'}${f.mode!=='off'?`<button class="g" style="width:100%;margin-bottom:8px" onclick="S.fm.mode='off';act0()">Pausar aporte sugerido</button>`:''}<div class="row"><button onclick="fmMov('in')">➕ Aportar</button><button class="g" onclick="fmMov('out')">➖ Retirar</button></div>${L.length?'<h2 style="margin-top:14px">Aportes y retiros</h2>'+L.map(m=>`<div class="item"><span class="mut" style="text-align:left">${m.date.slice(5)} · ${m.t==='out'?'🔧 ':'🐷 '}${esc(m.note||'')}</span><span class="row" style="flex-wrap:nowrap;gap:4px"><b style="color:${m.t==='out'?'var(--bad)':'var(--ac)'}">${m.t==='out'?'−':'+'}${fmt(m.amt)}</b><button class="r" onclick="del('fmv','${m.id}')">✕</button></span></div>`).join(''):''}</div>`}
 function fmMov(t){mod(t==='in'?'🐷 Aportar al Chanchito Mecánico':'🔧 Retirar del Chanchito Mecánico',`<input id="ma" type="number" inputmode="decimal" placeholder="Monto (S/)"><input id="mw" placeholder="${t==='in'?'Nota (opcional)':'¿En qué? Ej. pastillas, aceite, mano de obra'}">${t==='out'?'<div class="mut" style="margin-bottom:8px">Saldo: '+fmt(fmBal())+'</div>':''}`,`fmSave('${t}')`)}
 function fmSave(t){var a=num('#ma');if(!a)return;if(t==='out'&&a>fmBal()+.001){toast('⚠️ El chanchito solo tiene '+fmt(fmBal()));return}var o={id:id(),date:today(),t:t,amt:a,note:$('#mw').value.trim()||(t==='in'?'Aporte manual':'Retiro')};S.fmv.push(o);LG('fmv',o.id,t==='in'?'aporte al chanchito':'retiro del chanchito');save();hideM();render();toast(t==='in'?'🐷 +'+fmt(a)+' al Chanchito Mecánico':'🔧 −'+fmt(a)+' del Chanchito Mecánico')}
-
 
 function secAuto(){return odoCard()+vhCard()+fmCard()+docCard()}
 function SUBARU(){var W=cx=>`<g class="whl" style="transform-origin:${cx}px 63px"><circle cx="${cx}" cy="63" r="13" fill="#050505"/><circle cx="${cx}" cy="63" r="9.6" fill="url(#sbR)" stroke="#334155" stroke-width=".8"/>${[0,72,144,216,288].map(a=>{var r=a*Math.PI/180;return`<path d="M${cx} 63L${(cx+8.6*Math.cos(r)).toFixed(1)} ${(63+8.6*Math.sin(r)).toFixed(1)}" stroke="#020617" stroke-width="3.2" stroke-linecap="round"/><path d="M${cx} 63L${(cx+8*Math.cos(r)).toFixed(1)} ${(63+8*Math.sin(r)).toFixed(1)}" stroke="#475569" stroke-width=".7"/>`}).join('')}<circle cx="${cx}" cy="63" r="2.4" fill="#1e293b" stroke="#64748b" stroke-width=".6"/></g>`;
@@ -2094,7 +2094,7 @@ function ovSet(i,ch){var z=S.fills.find(x=>x.id===i);if(!z){hideM();return}z.ov=
  save();hideM();render();if(msg)setTimeout(()=>toast(msg),300)}
 function ovCap(t,v){if(t==='GLP')S.fx.cg=v;else S.fx.ca=v;S.ovl[t]=[];FX=null;save();hideM();render();toast('🫙 Tanque de '+t+' ajustado a '+v+' gal')}
 msgs=function(){var U=[],A=[],t=today(),T=f=>{try{f()}catch(e){}};
- 
+
  T(()=>{var m=mainF(fuelRem());if(m){if(m.lv===2)U.push('🚨 Te quedan ~<b>'+K0(m.km)+' km</b> de '+m.t+'. Ve al grifo antes del próximo viaje.');else if(m.lv===1)U.push('⛽ Quedan ~<b>'+K0(m.km)+' km</b> de '+m.t+'. Tanquea antes de salir.');else A.push('⛽ Tienes ~<b>'+K0(m.km)+' km</b> de '+m.t+'. Vas tranquilo.')}});
  T(()=>{S.debts.filter(d=>rem(d)>0&&dl(d.due)<=0).sort(urg).slice(0,2).forEach(d=>{var n=dl(d.due),nm=esc(d.name.replace(' (ejemplo)',''));U.push((n<0?'🔥 '+nm+' está vencida hace <b>'+(-n)+'</b> días':'🔥 Hoy vence '+nm)+(d.mode==='cuota'?': '+B2(need(d)):'')+'. En tu tarjeta 💳 tienes '+fmt(tjBal('deb'))+'.')})});
  T(()=>{dueItems().filter(i=>i.n<=1).slice(0,2).forEach(i=>U.push('🏠 '+esc(i.nm)+(i.n<0?' está vencido':i.n===0?' vence hoy':' vence mañana')+': '+B2(i.amt)+'. En tu tarjeta 🏠 tienes '+fmt(tjBal('casa'))+'.'))});
@@ -2695,7 +2695,6 @@ var PZBIB='<path d="M27 72L40 86L53 72Z" fill="#fff" stroke="#cbd5e1"/>',PZGLS='
  PZGYM='<rect x="15" y="30" width="50" height="7" rx="3.5" fill="#ef4444"/><rect x="14" y="80" width="52" height="4" rx="2" fill="#475569"/><rect x="7" y="73" width="9" height="18" rx="2" fill="#111827"/><rect x="64" y="73" width="9" height="18" rx="2" fill="#111827"/><path d="M62 30q3 5 0 8" stroke="#38bdf8" stroke-width="2" fill="none"/>';
 var PZS=[['🛏️','sleep','','😴 Echando su siestita'],['🍛','ok',PZBIB,'🍽️ Bajándose su menuzazo'],['📖','meh',PZGLS+PZBOOK,'📚 Leyendo y estudiando'],['🐟','ok',PZBIB,'🍋 Atacando su cevichongo'],['🎮','ask',PZHDS,'🎮 Modo gamer con su causa'],['🚿','ok',PZBUB,'🫧 Bañándose bien fresco'],['🥘','ok',PZBIB,'👑 Su bajada de reyes'],['🏋️','ok',PZGYM,'💪 Dándole duro al gym']],PZO=0;
 
-
 var _pzSn=pzLock;pzLock=function(){_pzSn();pzScene()};setInterval(pzScene,1000);
 var PZS2=[
  ['🛏️',()=>CONF('coach','sleep')],
@@ -2760,7 +2759,7 @@ function rpSvg(D){
   var ch=[];if(D.rc>1)ch.push(['🔥 Racha '+D.rc+' días','#f97316']);if(D.pk!==null)ch.push(['⭐ Pico '+rpH12(D.pk),'#facc15']);if(D.km>0)ch.push(['📍 '+Math.round(D.km)+' km','#38bdf8']);
   if(ch.length){y+=10;var cw=(468-(ch.length-1)*12)/ch.length;ch.forEach((c,i)=>{var x=36+i*(cw+12);o+=`<rect x="${x}" y="${y}" width="${cw}" height="44" rx="22" fill="${c[1]}" fill-opacity=".16" stroke="${c[1]}" stroke-opacity=".5"/><text x="${x+cw/2}" y="${y+28}" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">${c[0]}</text>`});y+=44}}
  y+=40;var H=y+30;
- o+=`<text x="270" y="${H-28}" font-size="15" fill="#94a3b8" text-anchor="middle"><tspan font-weight="900" fill="#e0a25e">Monffussio</tspan> 🐵 · creado por Joaquin Inru</text>`;
+ o+=`<text x="270" y="${H-28}" font-size="15" fill="#94a3b8" text-anchor="middle">© 2026 <tspan font-weight="900" fill="#e0a25e">Monffussio</tspan> 🐵 · creado por Joaquin Inru</text>`;
  return`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" ${F}><defs><linearGradient id="rpbg" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".45" stop-color="#2a1a12"/><stop offset="1" stop-color="#0b0f14"/></linearGradient><radialGradient id="rpgl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#facc15" stop-opacity="${gold?.5:.3}"/><stop offset="1" stop-color="#facc15" stop-opacity="0"/></radialGradient><filter id="rpbl" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="8"/></filter><linearGradient id="rpgs" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient></defs><rect width="${W}" height="${H}" rx="40" fill="url(#rpbg)"/><circle cx="410" cy="200" r="190" fill="url(#rpgl)"/>${o}</svg>`}
 function rpMode(m){RPM=m;if(m==='all')RP={cob:1,com:1,fue:1,pag:1,net:1,cha:1,cmp:1};if(m==='eff')RP={cob:0,com:0,fue:0,pag:0,net:0,cha:1,cmp:1};rpDraw()}
 function rpT(k){RP[k]=RP[k]?0:1;RPM='per';rpDraw()}
@@ -3400,7 +3399,7 @@ function beach(){if($('#bch'))return;try{vib()}catch(e){}var w=document.createEl
  <div class="bdim"></div><div class="bmsg"><b>Antimateria</b><span>La cosa más cara del mundo. Así brilla tu día de hoy.</span><small>Toca para cerrar</small></div>`;
  document.body.appendChild(w);setTimeout(()=>w.classList.add('am'),2600);setTimeout(()=>{if(w.isConnected){w.classList.add('out');setTimeout(()=>w.remove(),500)}},11000)}
 var _iR6=introR;introR=function(){var r=_iR6.apply(this,arguments);try{if(IS===INTRO.length-1){var b=$('#md .mc button');if(b&&!$('#md .crd6'))b.insertAdjacentHTML('afterend','<div class="crd6">Creado por <b>Joaquin Inru</b></div>')}}catch(e){}return r};
-if(typeof secAj==='function'){var _sAj6=secAj;secAj=function(){return _sAj6.apply(this,arguments)+'<div class="crd6">🐵 Monffussio · creado por <b>Joaquin Inru</b></div>'}}
+
 function tidyTx(v){if(!v)return v;v=v.replace(/\b(20\d\d)-(\d\d)-(\d\d)\b/g,'$3/$2/$1');if(v.indexOf('(')<0)return v;
  v=v.replace(/\s*\(S\/\)/g,' en S/').replace(/\s*\((ejemplo|opcional|obligatorio|aprox\.?|est\.?)\)/gi,' · $1').replace(/\s*\(([Ee]j\.[^()]*)\)/g,', $1');
  v=v.replace(/^\s*\(([^()]{1,80})\)/,' · $1').replace(/\s*\(([^()]{1,80})\)/g,' · $1');return v.replace(/ · ([.,:;])/g,'$1').replace(/·\s*·/g,'·')}
@@ -3486,7 +3485,6 @@ var BKT=0;
 
 var _cfC6b=cfCard;cfCard=function(){var h=_cfC6b.apply(this,arguments);try{var t=today(),u=DF(t);if(u.c>.5&&h.indexOf('class="of"')>-1){var i=h.indexOf('class="of"'),j=h.indexOf('</div>',i)+6;h=h.slice(0,j)+`<div class="sugm">💡 ~${fmt(u.c)} para combustible</div>`+h.slice(j)}}catch(e){}return h};
 
-
 /* ---- v6.4 · 11 dic: lista de Joaquin ---- */
 /* 2 · una sola X en cada ventana */
 mdHasX=function(){var m=$('#md .mc');if(!m||m.querySelector(':scope>.mcx')||m.querySelector('.rpx'))return;m.insertAdjacentHTML('afterbegin','<button class="mcx" onclick="hideM()" aria-label="Cerrar">✕</button>')};
@@ -3528,7 +3526,7 @@ var _aj7=secAj;secAj=function(){var h=_aj7.apply(this,arguments),i=h.indexOf('on
 var RVP='mes',RWK=0,RYR=new Date().getFullYear();
 function rvCol(p){return p>=2?'#a855f7':p>=1.5?'#10b981':p>=1?'#22c55e':p>=.5?'#f59e0b':'#ef4444'}
 function rvTabs(){return`<div class="rvtb">${[['sem','📆','Semana'],['mes','🗓️','Mes'],['ano','📈','Año']].map(x=>`<button class="${RVP===x[0]?'on':''}" onclick="RVP='${x[0]}';render()"><span>${x[1]}</span>${x[2]}</button>`).join('')}</div>`}
-function rvSum(a,b){var g=0,c=0,n=0,dw=0;S.inc.forEach(x=>{if(x.date>=a&&x.date<=b){c+=x.amt;n++}});var d=pd(a),e=pd(b),t=today(),seen={};S.inc.forEach(x=>{if(x.date>=a&&x.date<=b&&!seen[x.date]){seen[x.date]=1;g+=liq(x.date);dw++}});return{g:g,c:c,n:n,dw:dw}}
+function rvSum(a,b){var g=0,c=0,n=0,dw=0;S.inc.forEach(x=>{if(x.date>=a&&x.date<=b){c+=x.amt;n++}});var seen={};S.inc.forEach(x=>{if(x.date>=a&&x.date<=b&&!seen[x.date]){seen[x.date]=1;g+=liq(x.date);dw++}});return{g:g,c:c,n:n,dw:dw}}
 function wkDays(k){var a=wkStart(k),D=[];for(var i=0;i<7;i++){var x=pd(a);x.setDate(x.getDate()+i);D.push(ds(x))}return D}
 function rvBest(){var b=0,bk=-1;for(var k=1;k<=52;k++){var D=wkDays(k),s=rvSum(D[0],D[6]).g;if(s>b){b=s;bk=k}}return{g:b,k:bk}}
 function rvWeek(){var D=wkDays(RWK),t=today(),V=D.map(d=>{var f=d>t,m=work(d)?dGoal(d):0;return{d:d,f:f,g:f?0:liq(d),c:f?0:inc(d),n:S.inc.filter(z=>z.date===d).length,m:m}}),T=rvSum(D[0],D[6]),P=wkDays(RWK+1),pv=rvSum(P[0],P[6]).g,MT=V.reduce((s,x)=>s+x.m,0),mx=Math.max(1,...V.map(x=>Math.max(x.g,x.m))),pc=MT>0?T.g/MT:0,fu=sum(S.fills.filter(x=>x.date>=D[0]&&x.date<=D[6])),bd=V.reduce((a,b)=>b.g>a.g?b:a,V[0]),L=['L','M','M','J','V','S','D'];
