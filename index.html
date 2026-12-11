@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="11 dic 2026 · v6.4">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="11 dic 2026 · v6.5">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -3602,4 +3602,105 @@ function bkWkCard(){try{if(!hasReal())return'';var now=Date.now(),last=S.bkt||0;
 var _rn8=render;render=function(){var r=_rn8.apply(this,arguments);try{if(tab==='ini'&&!$('#app .bkw')){var h=bkWkCard();if(h){var c=$('#app .card');if(c)c.insertAdjacentHTML('beforebegin',h)}}}catch(e){}return r};
 /* 5 · el calendario sale con sus colores nuevos desde que abres la app */
 try{render()}catch(e){}
+</script>
+<script>
+/* v6.5 · préstamos sin saldos negativos + comas en los números */
+(function(){
+/* ---------- comas de miles en todo lo que se ve ---------- */
+var GRP=d=>d.replace(/\B(?=(\d{3})+(?!\d))/g,',');
+var RKM=/\b(\d{4,})(?=(?:\.\d+)?\s?(?:km|gal)\b)/g,RMO=/(S\/\s?[−-]?)(\d{4,})/g;
+function fixTxt(n){var v=n.nodeValue;if(!v||!/\d{4}/.test(v))return;var w=v.replace(RKM,m=>GRP(m)).replace(RMO,(m,a,b)=>a+GRP(b));if(w!==v)n.nodeValue=w}
+function fixTree(r){if(!r)return;if(r.nodeType===3){fixTxt(r);return}if(r.nodeType!==1||/^(SCRIPT|STYLE|INPUT|TEXTAREA)$/.test(r.tagName))return;var t=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,null),n;while(n=t.nextNode())fixTxt(n)}
+new MutationObserver(L=>{L.forEach(m=>{if(m.type==='characterData')fixTxt(m.target);else m.addedNodes.forEach(fixTree)})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+fixTree(document.body);
+var KMI=/^(k0|k1|fo|eo|odo|km0|km1)$/;
+document.addEventListener('input',e=>{var i=e.target;if(!i||i.tagName!=='INPUT'||i.type!=='number')return;var ph=(i.placeholder||'')+' '+((i.closest('label')||{}).textContent||'');if(!KMI.test(i.id||'')&&!/kilometraje|od[oó]metro|\bkm\b/i.test(ph))return;var v=parseFloat(i.value),h=i.nextElementSibling;if(!h||!h.classList.contains('nfm')){h=document.createElement('div');h.className='nfm';i.insertAdjacentElement('afterend',h)}h.textContent=v>=1000?'Se lee: '+GRP(String(Math.round(v)))+' km':''},true);
+var st=document.createElement('style');st.textContent='.nfm{font-size:12.5px;color:var(--mut,#94a3b8);margin:-4px 0 8px 6px;min-height:0}.nfm:empty{display:none}.prsb{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 0;padding:12px 14px;border-radius:18px;text-align:left}.prsb span{font-size:22px}.prsb b{display:block}.prsb small{display:block;opacity:.8;font-weight:500}.prsw{margin-top:10px}.prsn{border:1px solid #dc2626!important;color:#fca5a5}.prsc{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.prsc button{flex:1 1 40%;padding:10px 8px;border-radius:14px}.prsc button.on{outline:2px solid var(--ac,#0d9488)}.prsl{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:14px;background:rgba(148,163,184,.08);margin:6px 0}.prsl small{display:block;opacity:.75}';document.head.appendChild(st);
+
+/* ---------- datos ---------- */
+var R2=x=>Math.round(x*100)/100;
+var TOMA=['aho','auto','fuel','casa','deb'];/* primero lo libre, al último las deudas */
+function PL(){S.prs=S.prs||[];return S.prs}
+function prsOpen(){return PL().filter(x=>x.src==='pig'&&!x.done)}
+function prsDebe(x){var b=0;for(var k in(x.back||{}))b+=x.back[k];return R2(x.amt-b)}
+function pigDisp(){return R2(TOMA.reduce((t,k)=>t+Math.max(0,tjBal(k)),0))}
+function quiet(fn){var o=[openTj,toast,render];openTj=function(){};toast=function(){};render=function(){};try{fn()}finally{openTj=o[0];toast=o[1];render=o[2]}}
+function tjSil(k,d,a,m){TJM={k:k,d:d,a:String(a),m:m,kp:m==='Efectivo'?'ef':'bm'};var x=$('#tja');if(x)x.id='tja_';quiet(()=>tjGo());if(x)x.id='tja';TJM=null}
+/* saca del chanchito en orden, sin preguntar caja por caja */
+function pigTake(a,m){var left=R2(a),parts={};TOMA.forEach(k=>{if(left<=.004)return;var v=R2(Math.max(0,tjBal(k))),t=R2(Math.min(left,v));if(t>.004){if(k==='auto'){var n=Date.now(),x={id:id(),date:today(),t:n,amt:-t,cat:'mt',note:'Préstamo a ti mismo · Auto',wm:m,wt:n,wk:m==='Efectivo'?'ef':'bm',tx:1};PKN.add(x.id);S.sav.push(x)}else tjSil(k,'out',t,m);parts[k]=t;left=R2(left-t)}});return parts}
+/* devuelve al revés: primero lo de deudas, al final lo libre */
+function pigBack(x,a,m){var left=R2(a);x.back=x.back||{};TOMA.slice().reverse().forEach(k=>{if(left<=.004)return;var f=R2((x.parts[k]||0)-(x.back[k]||0)),t=R2(Math.min(left,f));if(t>.004){tjSil(k,'in',t,m);x.back[k]=R2((x.back[k]||0)+t);left=R2(left-t)}});return R2(a-left)}
+function fch(d){return pd(d).toLocaleDateString('es-PE',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.','')}
+var DUE=[[0,'Hoy'],[1,'Mañana'],[3,'En 3 días'],[7,'En una semana']];
+
+/* ---------- ventana: pedir préstamo ---------- */
+window.PX=null;
+window.prsNew=function(o){o=o||{};var M=PMS();PX={a:o.a?String(R2(o.a)):'',src:o.src||'pig',m:o.m||(M.indexOf('Plin')>=0?'Plin':M[0]),due:1,who:'',neg:!!o.neg,lock:!!o.lock};prsR()};
+function prsR(){var P=PX,dsp=pigDisp(),M=PMS();MK=null;
+ showM(`<div class="ptx"><div class="pth"><span class="tjbig" style="--c:#0d9488">💸</span><div><small>${P.neg?'Tu '+P.m+' quedó en rojo':'Préstamo'}</small><b>${P.neg?'¿De dónde salió esa plata?':'¿Cuánto necesitas?'}</b></div></div>
+ ${P.neg?`<div class="mut" style="margin:-4px 0 8px">Te faltan <b>${fmt(+P.a)}</b> en ${WIC[P.m]||''} ${P.m}. Una cuenta no puede quedar en negativo: dime de dónde lo completaste y queda en S/ 0.</div>`:`<div class="tfa"><span>S/</span><input id="pxa" type="number" inputmode="decimal" placeholder="0" value="${P.a}" oninput="PX.a=this.value"></div>`}
+ <div class="pgst">¿De dónde sale?</div><div class="prsc">
+ <button class="${P.src==='pig'?'on':'g'}" onclick="prsK('src','pig')">🐷 Mi chanchito<br><small>tiene ${fmt(dsp)}</small></button>
+ <button class="${P.src==='ext'?'on':'g'}" onclick="prsK('src','ext')">🤝 Me prestó alguien</button>
+ ${P.neg&&M.length>1?M.filter(m=>m!==P.m).map(m=>`<button class="${P.src==='mv:'+m?'on':'g'}" onclick="prsK('src','mv:${m}')">${WIC[m]||'💵'} De mi ${m}<br><small>tiene ${fmt(ptxBal(m))}</small></button>`).join(''):''}
+ ${P.neg?`<button class="${P.src==='adj'?'on':'g'}" onclick="prsK('src','adj')">✏️ Me equivoqué<br><small>ajustar a lo real</small></button>`:''}</div>
+ ${P.src==='ext'?`<input id="pxw" placeholder="¿Quién te prestó?" value="${esc(P.who)}" oninput="PX.who=this.value">`:''}
+ ${!P.neg&&(P.src==='pig'||P.src==='ext')?`<div class="pgst">¿A dónde llega la plata?</div><div class="ptm">${M.map(m=>`<button class="${P.m===m?'on':''}" onclick="prsK('m','${m}')"><span>${WIC[m]||'💵'}</span><b>${m}</b><small>${wOn()?'tienes '+fmt(ptxBal(m)):''}</small></button>`).join('')}</div>`:''}
+ ${P.src==='pig'||P.src==='ext'?`<div class="pgst">¿Cuándo lo devuelves?</div><div class="prsc">${DUE.map(d=>`<button class="${P.due===d[0]?'on':'g'}" onclick="prsK('due',${d[0]})">${d[1]}<br><small>${fch(addD(d[0]))}</small></button>`).join('')}</div>`:''}
+ <button class="tfgo" style="margin-top:8px" onclick="prsGo()">${P.src==='adj'?'✏️ Ir a Ajustar':P.src&&P.src.indexOf('mv:')===0?'⇄ Pasar la plata':'✓ Listo'}</button><button class="tfx" onclick="prsLater()">${P.neg?'Ahora no':'Cancelar'}</button></div>`);try{mcX()}catch(e){}}
+window.prsK=function(k,v){var a=$('#pxa');if(a)PX.a=a.value;var w=$('#pxw');if(w)PX.who=w.value;PX[k]=v;prsR()};
+window.prsLater=function(){if(PX&&PX.neg)NEGZ=Date.now();PX=null;hideM()};
+window.prsGo=function(){var P=PX;if(!P)return;var a=$('#pxa');if(a)P.a=a.value;var w=$('#pxw');if(w)P.who=w.value;var A=R2(parseFloat(P.a)||0);
+ if(!(A>0)){toast('⚠️ Escribe el monto');return}
+ if(P.src==='adj'){PX=null;hideM();setTimeout(()=>wOp('adj'),350);return}
+ var due=addD(P.due),t=Date.now();
+ if(P.src.indexOf('mv:')===0){var f=P.src.slice(3);if(A>ptxBal(f)+.004){toast('⚠️ Tu '+f+' solo tiene '+fmt(ptxBal(f)));return}var g=id(),l='⇄ '+f+' → '+P.m;S.wal.mv.push({id:id(),ts:t,k:'tr',m:f,h:-A,l:l,g:g},{id:id(),ts:t,k:'tr',m:P.m,h:A,l:l,g:g});PX=null;save();hideM();render();toast('⇄ '+fmt(A)+' de '+f+' → '+P.m);return}
+ if(P.src==='pig'){var dsp=pigDisp();if(A>dsp+.004){toast('⚠️ Tu chanchito solo tiene '+fmt(dsp));return}
+  var parts=pigTake(A,P.m);PL().push({id:id(),src:'pig',amt:A,m:P.m,t:t,date:today(),due:due,parts:parts,back:{}});PX=null;save();hideM();render();
+  setTimeout(()=>alertM('🐷 Te prestaste '+fmt(A),'De tu chanchito a tu '+(WIC[P.m]||'')+' '+P.m+'.<br>Recuerda devolverlo: <b>'+fch(due)+'</b>.<br><br>Conffussio lo ordena solo por dentro. Cuando lo devuelvas, toca <b>🐷 Devolví</b> y todo vuelve a su sitio.'),380);return}
+ if(P.src==='ext'){var who=(P.who||'').trim();if(!who){toast('⚠️ Escribe quién te prestó');$('#pxw')&&$('#pxw').focus();return}
+  var o={id:id(),t:'Préstamo',name:'Préstamo de '+who,phone:'',col:PAL[S.debts.length%PAL.length],mode:'fecha',f:'m',cuota:0,total:A,paid:0,due:due,prs:1};S.debts.push(o);
+  if(wOn())S.wal.mv.push({id:id(),ts:t,k:'prs',m:P.m,h:A,l:'🤝 Préstamo de '+esc(who)+' · no es ganancia',auto:1,deb:o.id});
+  PL().push({id:id(),src:'ext',amt:A,m:P.m,t:t,date:today(),due:due,who:who,deb:o.id});PX=null;save();hideM();render();
+  setTimeout(()=>alertM('🤝 Préstamo registrado','Entraron <b>'+fmt(A)+'</b> a tu '+(WIC[P.m]||'')+' '+P.m+'. No cuenta como ganancia ni suma a tu meta.<br>Ya está en tus Deudas con fecha <b>'+fch(due)+'</b>.'),380)}};
+
+/* ---------- ventana: devolví ---------- */
+window.BX=null;
+window.prsBack=function(i){var x=PL().find(z=>z.id===i);if(!x)return;var M=PMS(),d=prsDebe(x);BX={id:i,a:String(d),m:M.indexOf('Plin')>=0&&ptxBal('Plin')>=d?'Plin':ptxBal('Efectivo')>=d?'Efectivo':M[M.length-1]};bxR()};
+function bxR(){var B=BX,x=PL().find(z=>z.id===B.id),d=prsDebe(x),M=PMS();MK=null;
+ showM(`<div class="ptx"><div class="pth"><span class="tjbig" style="--c:#a855f7">🐷</span><div><small>Devolver a tu chanchito</small><b>Te debes ${fmt(d)}</b></div></div><div class="mut" style="margin:-4px 0 6px">Lo sacaste el ${fch(x.date)}${x.amt-d>.004?' · ya devolviste '+fmt(x.amt-d):''}</div>
+ <div class="tfa"><span>S/</span><input id="bxa" type="number" inputmode="decimal" value="${B.a}" oninput="BX.a=this.value"></div>
+ <div class="tfq"><button type="button" onclick="BX.a='${d}';$('#bxa').value=${d}">Todo · ${fmt(d)}</button>${[5,10,20].filter(v=>v<d).map(v=>`<button type="button" onclick="BX.a='${v}';$('#bxa').value=${v}">S/ ${v}</button>`).join('')}</div>
+ <div class="pgst">¿De dónde sale?</div><div class="ptm">${M.map(m=>`<button class="${B.m===m?'on':''}" onclick="BX.a=$('#bxa').value;BX.m='${m}';bxR()"><span>${WIC[m]||'💵'}</span><b>${m}</b><small>tienes ${fmt(ptxBal(m))}</small></button>`).join('')}</div>
+ <button class="tfgo" style="margin-top:14px" onclick="bxGo()">🐷 Devolver</button><button class="tfx" onclick="BX=null;hideM()">Cancelar</button></div>`);try{mcX()}catch(e){}}
+window.bxGo=function(){var B=BX,x=PL().find(z=>z.id===B.id);if(!x)return;var e=$('#bxa');if(e)B.a=e.value;var A=R2(parseFloat(B.a)||0),d=prsDebe(x);if(!(A>0)){toast('⚠️ Escribe el monto');return}A=Math.min(A,d);
+ if(wOn()&&A>ptxBal(B.m)+.004){toast('⚠️ Tu '+B.m+' solo tiene '+fmt(ptxBal(B.m)));return}
+ var ok=pigBack(x,A,B.m);if(prsDebe(x)<=.004){x.done=Date.now()}BX=null;save();hideM();render();toast(x.done?'🐷 ¡Devuelto todo! Tu chanchito quedó como antes':'🐷 Devolviste '+fmt(ok)+' · te faltan '+fmt(prsDebe(x)))};
+
+/* ---------- recordatorio arriba ---------- */
+var _sLp=stkList;stkList=function(){var A=_sLp();try{prsOpen().forEach(x=>{var d=prsDebe(x),n=dl(x.due);A.push({k:'prs',r:'banco',lv:n<0?2:1,t:'Te debes '+fmt(d)+' a tu chanchito 🐷',d:n<0?'Ya pasó la fecha que pusiste: '+fch(x.due)+'.':n===0?'Hoy toca devolverlo.':'Devuélvelo hasta el '+fch(x.due)+'.',a:[['🐷 Devolví',`prsBack('${x.id}')`]]})})}catch(e){}return A};
+
+/* ---------- billetera: botón préstamo y aviso de rojo ---------- */
+var _sBp=secBil;secBil=function(){var h=_sBp.apply(this,arguments);if(!wOn())return h;var b=wBal(),ng=PMS().filter(m=>ptxBal(m)<-.004),O=prsOpen();
+ h=h.replace(/<div class="mut" style="color:var\(--bad\);margin-top:6px">Un saldo quedó negativo[^<]*<\/div>/,'');
+ var x=`<div class="prsw">${ng.length?`<button class="g prsb prsn" onclick="negOpen(1)"><span>🛟</span><span><b>${ng.map(m=>m+' en '+fmt(ptxBal(m))).join(' · ')}</b><small>Toca y dime de dónde salió para dejarlo en S/ 0</small></span></button>`:''}${O.map(z=>`<button class="g prsb" onclick="prsBack('${z.id}')"><span>🐷</span><span><b>Te debes ${fmt(prsDebe(z))} a tu chanchito</b><small>devuélvelo hasta el ${fch(z.due)} · toca para devolver</small></span></button>`).join('')}<button class="g prsb" onclick="prsNew()"><span>💸</span><span><b>Pedir préstamo</b><small>de tu chanchito o de alguien</small></span></button></div>`;
+ var i=h.indexOf('<div class="lbc');return i>0?h.slice(0,i)+x+h.slice(i):h+x};
+
+/* ---------- nunca en negativo ---------- */
+var NEGZ=0;
+window.negOpen=function(force){if(!wOn())return;var m=PMS().find(z=>ptxBal(z)<-.004);if(!m){if(force)toast('✅ Ninguna cuenta en rojo');return}var need=Math.ceil(-ptxBal(m)*100)/100;prsNew({a:need,m:m,neg:1,src:pigDisp()>=need?'pig':'ext'})};
+function negChk(){try{if(!wOn()||Date.now()-NEGZ<6e5||PX||BX)return;var md=$('#md');if(md&&md.style.display==='flex'&&!md.classList.contains('out'))return;if((typeof PAY!=='undefined'&&PAY)||(typeof PAYQ!=='undefined'&&PAYQ.length)||(typeof CHGQ!=='undefined'&&CHGQ))return;if(PMS().some(z=>ptxBal(z)<-.004))negOpen()}catch(e){}}
+setInterval(negChk,2500);setTimeout(negChk,2200);
+
+/* ---------- deuda nueva o deuda que ya tenías ---------- */
+var _aDp=addDebt;addDebt=function(){var n=S.debts.length;_aDp.apply(this,arguments);if(S.debts.length>n&&wOn()){var o=S.debts[S.debts.length-1];setTimeout(()=>dbAsk(o.id),450)}};
+window.DQ=null;
+window.dbAsk=function(i){var o=S.debts.find(z=>z.id===i);if(!o)return;var M=PMS();DQ={id:i,a:String(R2(rem(o))),m:M.indexOf('Plin')>=0?'Plin':M[0],y:0};dqR()};
+function dqR(){var Q=DQ,o=S.debts.find(z=>z.id===Q.id),M=PMS();MK=null;
+ showM(`<div class="ptx"><div class="pth"><span class="tjbig" style="--c:#dc2626">💳</span><div><small>${esc(o.name)}</small><b>¿Te acaban de dar esta plata?</b></div></div><div class="mut" style="margin:-4px 0 8px">Si es un préstamo nuevo, la plata entra a tu billetera. Si es una deuda que ya tenías, solo la anoto y no toco tu billetera.</div>
+ <div class="prsc"><button class="${Q.y?'on':'g'}" onclick="DQ.y=1;dqR()">🤝 Sí, me acaban de prestar</button><button class="g" onclick="DQ=null;hideM();toast('📝 Anotada como deuda que ya tenías')">📝 No, ya la tenía</button></div>
+ ${Q.y?`<div class="pgst">¿Cuánto te dieron?</div><div class="tfa"><span>S/</span><input id="dqa" type="number" inputmode="decimal" value="${Q.a}" oninput="DQ.a=this.value"></div><div class="pgst">¿A dónde llegó?</div><div class="ptm">${M.map(m=>`<button class="${Q.m===m?'on':''}" onclick="DQ.a=$('#dqa').value;DQ.m='${m}';dqR()"><span>${WIC[m]||'💵'}</span><b>${m}</b></button>`).join('')}</div><button class="tfgo" style="margin-top:12px" onclick="dqGo()">✓ Listo</button>`:''}</div>`);try{mcX()}catch(e){}}
+window.dqGo=function(){var Q=DQ,o=S.debts.find(z=>z.id===Q.id),e=$('#dqa');if(e)Q.a=e.value;var A=R2(parseFloat(Q.a)||0);if(!(A>0)){toast('⚠️ Escribe el monto');return}S.wal.mv.push({id:id(),ts:Date.now(),k:'prs',m:Q.m,h:A,l:'🤝 '+esc(o.name)+' · préstamo, no es ganancia',auto:1,deb:o.id});o.prs=1;DQ=null;save();hideM();render();toast('🤝 +'+fmt(A)+' a tu '+Q.m+' · préstamo')};
+})();
+
 </script></body></html>
