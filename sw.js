@@ -1,45 +1,8 @@
-/* Monffussio · service worker v5 (8 dic 2026)
-   - Abre la app desde la copia guardada: casi no gasta internet ni batería.
-   - La app revisa sola si hay versión nueva y te muestra "Actualizar".
-   - acceso.json siempre se pide fresco (para pausar o activar celulares). */
-const C = 'monffussio-v5';
-
-self.addEventListener('install', e => { self.skipWaiting(); });
-
-self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys()
-      .then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x))))
-      .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', e => {
-  const r = e.request;
-  if (r.method !== 'GET') return;
-  const u = new URL(r.url);
-  if (u.origin !== location.origin) return;
-  if (u.pathname.endsWith('acceso.json') || u.search.includes('v=') || r.headers.has('range')) return;
-  e.respondWith(
-    caches.open(C).then(c =>
-      c.match(r, { ignoreSearch: true }).then(hit => {
-        if (hit) return hit;
-        return fetch(r).then(res => {
-          if (res.ok && res.status === 200) c.put(r, res.clone());
-          return res;
-        }).catch(() => c.match('./', { ignoreSearch: true }).then(m => m || c.match('index.html')));
-      })
-    )
-  );
-});
-
-self.addEventListener('notificationclick', e => {
-  e.notification.close();
-  const k = (e.notification.data || {}).k, a = e.action || '';
-  e.waitUntil(
-    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
-      if (cs.length) { cs[0].postMessage({ nt: 1, k: k, a: a }); return cs[0].focus(); }
-      return clients.openWindow('./').then(c => { if (c) setTimeout(() => c.postMessage({ nt: 1, k: k, a: a }), 1500); });
-    })
-  );
-});
+/* Monffussio · v6 · primero busca en internet (para que las actualizaciones lleguen) y si no hay señal usa lo guardado */
+const C='monffussio-v6';
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.json','icon-192.png','icon-512.png']).catch(()=>{})))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(K=>Promise.all(K.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
+ if(u.pathname.endsWith('acceso.json')){e.respondWith(fetch(r).catch(()=>caches.match(r)));return}
+ if(u.origin!==location.origin){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(x=>{const y=x.clone();caches.open(C).then(c=>c.put(r,y));return x})));return}
+ e.respondWith(fetch(r).then(x=>{const y=x.clone();caches.open(C).then(c=>c.put(r,y));return x}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))))});
