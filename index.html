@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="11 dic 2026 · v6.5">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="12 dic 2026 · v6.7">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -903,7 +903,7 @@ function importC(){var v=$('#bk').value;if(!v.trim()){toast('Pega primero tu con
  try{var o=JSON.parse(v),d=o&&o.data&&(o.app==='conffussio'||o.app==='confucio')?o.data:o;if(!d||!Array.isArray(d.debts))throw 0;S=norm(d);IC=0;NC=PAL[S.debts.length%PAL.length];NG=PAL[(S.goals.length+3)%PAL.length];save();apply();render();toast('✅ Configuración importada')}catch(e){IC=0;render();toast('❌ Texto inválido, no se cambió nada')}}
 function pic(i,inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=()=>{var im=new Image();im.onload=()=>{var c=document.createElement('canvas'),k=Math.min(1,480/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.debts.forEach(d=>{if(d.id===i)d.img=c.toDataURL('image/jpeg',.6)});act0()};im.src=r.result};r.readAsDataURL(f)}
 const ets=x=>x.t||pd(x.date).getTime()+432e5,rate=x=>{var t=x.ct||'r';return (x.p||0)===1||t==='0'?0:t==='1'?.01:S.pl[x.p||0].c/100};
-function SM(){if(SMC)return SMC;var ev=[],tr={},B=[0,0],R=[0,0],loss=[],cov=[],CB={};
+function SM(){if(SMC)return SMC;var ev=[],tr={},B=[0,0,0],R=[0,0,0],loss=[],cov=[],CB={};
  S.inc.forEach(x=>ev.push({k:3,t:ets(x),x:x}));S.bon.forEach(x=>ev.push({k:1,t:ets(x),x:x}));S.rech.forEach(x=>ev.push({k:2,t:ets(x),x:x}));S.ref.forEach(x=>ev.push({k:2,t:ets(x),x:x,r:1}));(S.can||[]).forEach(x=>{if(x.c>0)ev.push({k:4,t:x.t,x:x})});(S.cadj||[]).forEach(x=>ev.push({k:5,t:x.t,x:x}));
  S.rb.forEach((b,p)=>{if(b)ev.push({k:0,t:pd(b.d).getTime(),x:{p:p,amt:b.a}})});
  ev.sort((a,b)=>a.t-b.t||a.k-b.k);
@@ -1001,7 +1001,7 @@ function secRep(){var m=RM,D={},sm={g:0,cr:0,bo:0,pl:0,ef:0};
  var h=`<div class="card noprint rvm"><button onclick="rvShift(-1)">‹</button><div><small>📊 Reporte de</small><b>${rvMon(m)}</b></div><button onclick="rvShift(1)">›</button></div>`;
  if(!sm.g&&!fu.length){h+=`<div class="card rve"><span>🙈</span><b>Nada registrado en ${rvMon(m)}</b><small>Cuando hagas viajes aquí verás tu mes contado bonito.</small></div>`}
  else{
-  h+=`<div class="card rvx"><small>Te quedó en el mes</small><b class="${net<0?'neg':''}">${fmt(net)}</b><span>de ${fmt(sm.g)} que cobraste</span>
+  h+=`<div class="card rvx"><div class="rvx2"><div><small>💵 Cobraste</small><b>${fmt(sm.g)}</b></div><div><small>✅ Te quedó</small><b class="${net<0?'neg':''}">${fmt(net)}</b></div></div><span>en el mes · lo que te quedó es después de comisión y combustible</span>
   <div class="rvf"><i style="width:${pc(net)}%;background:#22c55e"></i><i style="width:${pc(sm.cr)}%;background:#f97316"></i><i style="width:${pc(fuT)}%;background:#ef4444"></i></div>
   <div class="rvl"><span><i style="background:#22c55e"></i>Para ti <b>${fmt(net)}</b></span><span><i style="background:#f97316"></i>Comisión <b>${fmt(sm.cr)}</b></span><span><i style="background:#ef4444"></i>Combustible <b>${fmt(fuT)}</b></span></div>
   ${sm.bo>0?`<div class="rvn">🎁 El bono te ahorró <b>${fmt(sm.bo)}</b> de comisión</div>`:''}</div>
@@ -2336,7 +2336,7 @@ mvCard=function(){var W=S.wal,R=wRecs(),cur=MVD||today(),F={all:()=>1,in:x=>x.h>
  return h+`<button class="g" style="width:100%;margin-top:12px" onclick="wRe()">🔄 Recontar lo que tengo y empezar de nuevo</button><div class="mut" style="font-size:11px;margin-top:6px;text-align:center">Desde ${wHM(W.t0)} · toca un movimiento para corregirlo</div></div>`};
 var MCH={n:1};
 var _SMmc=SM;SM=function(){if(SMC)return SMC;var o=_SMmc();if(!(S.mch||[]).length)return o;
- SMC=null;var ev=[],tr={},B=[0,0],R=[0,0],loss=[],cov=[],CB={};
+ SMC=null;var ev=[],tr={},B=[0,0,0],R=[0,0,0],loss=[],cov=[],CB={};
  S.inc.forEach(x=>ev.push({k:3,t:ets(x),x:x}));S.mch.forEach(x=>ev.push({k:6,t:ets(x),x:x}));S.bon.forEach(x=>ev.push({k:1,t:ets(x),x:x}));S.rech.forEach(x=>ev.push({k:2,t:ets(x),x:x}));S.ref.forEach(x=>ev.push({k:2,t:ets(x),x:x,r:1}));(S.can||[]).forEach(x=>{if(x.c>0)ev.push({k:4,t:x.t,x:x})});(S.cadj||[]).forEach(x=>ev.push({k:5,t:x.t,x:x}));
  S.rb.forEach((b,p)=>{if(b)ev.push({k:0,t:pd(b.d).getTime(),x:{p:p,amt:b.a}})});
  ev.sort((a,b)=>a.t-b.t||a.k-b.k);
@@ -3324,7 +3324,7 @@ function morAsk(i,X,dt,go){var d=S.debts.find(z=>z.id===i);if(!d||d.mode!=='cuot
 function morYes(){var q=MORQ;MORQ=null;var d=S.debts.find(z=>z.id===q.i);if(!d)return hideM();var s0=snap('debts',d.id),k0=d.k||0,pr=Math.min(rem(d),q.pend),m=q.X-pr;d.paid+=pr;d.moraPaid=(d.moraPaid||0)+m;var k1=Math.min(d.n,Math.floor(d.paid/d.cuota+1e-9));if(k1===k0&&d.paid>=(k0+1)*d.cuota-.01)k1=k0+1;for(var j=k0;j<k1;j++)d.due=nd(d.due,d.f);d.k=k1;(d.hist=d.hist||[]).push([q.dt,pr,{m:m,x:q.X}]);try{LGs('debts',d.id,s0,'pago de cuota con mora')}catch(e){}save();hideM();render();alertM('✅ Cuota pagada','Cuota: '+fmt(pr)+' · mora o interés: '+fmt(m)+'<br>Próxima fecha: <b>'+pd(d.due).toLocaleDateString('es-PE',{day:'2-digit',month:'2-digit',year:'numeric'})+'</b>')}
 var _sPC6=savePayC;savePayC=function(i){var X=num('#pa'),dt=($('#pdt')||{}).value||today(),a=arguments,t=this;var keep=[X,dt];morAsk(i,X,dt,function(){var e=document.createElement('div');e.style.display='none';e.innerHTML='<input id="pa" value="'+keep[0]+'"><input id="pdt" value="'+keep[1]+'">';if(!$('#pa'))document.body.appendChild(e);try{_sPC6.apply(t,a)}finally{e.remove()}})};
 var _pay6=pay;pay=function(i){var X=num('#p'+i),a=arguments,t=this;if(!X)return _pay6.apply(t,a);morAsk(i,X,today(),function(){var e=document.createElement('div');e.style.display='none';e.innerHTML='<input id="p'+i+'" value="'+X+'">';if(!$('#p'+i))document.body.appendChild(e);try{_pay6.apply(t,a)}finally{e.remove()}})};
-function morFix(i){var d=S.debts.find(z=>z.id===i),c=d&&cinfo(d);if(!d||!c||!(c.part>.004))return;confirmM('ed','¿Esos '+fmt(c.part)+' fueron mora?','La cuota que pagaste queda como pagada, los <b>'+fmt(c.part)+'</b> se anotan como mora y la fecha pasa a la siguiente cuota.',()=>{var s0=snap('debts',d.id);d.paid-=c.part;d.moraPaid=(d.moraPaid||0)+c.part;if(dl(d.due)<0)d.due=nd(d.due,d.f);try{LGs('debts',d.id,s0,'mora corregida')}catch(e){}save();render();toast('✅ Listo: '+fmt(c.part)+' anotados como mora')})}
+function morFix(i){var d=S.debts.find(z=>z.id===i),c=d&&cinfo(d);if(!d||!c||!(c.part>.004))return;confirmM('ed','¿Esos '+fmt(c.part)+' fueron mora?','La cuota que pagaste queda como pagada, los <b>'+fmt(c.part)+'</b> se anotan como mora y la fecha pasa a la siguiente cuota.',()=>{var s0=snap('debts',d.id);d.paid-=c.part;d.moraPaid=(d.moraPaid||0)+c.part;(d.moraLog=d.moraLog||[]).push([today(),c.part]);if(dl(d.due)<0)d.due=nd(d.due,d.f);try{LGs('debts',d.id,s0,'mora corregida')}catch(e){}save();render();toast('✅ Listo: '+fmt(c.part)+' anotados como mora')})}
 var _dDt6=dDetail;dDetail=function(d){var h=_dDt6.apply(this,arguments);try{var c=d.mode==='cuota'?cinfo(d):null;if(c&&c.part>.004&&c.part<d.cuota*.5&&(d.k||0)>=1&&dl(d.due)<0)h=h.replace('<div class="ddp">',`<button class="morfx" onclick="morFix('${d.id}')">🤔 ¿Los ${fmt(c.part)} de más fueron mora? Toca para corregir</button><div class="ddp">`)}catch(e){}return h};
 function gaCalc(t){var r=(fuelRem()||[]).find(x=>x.t===t);return r&&r.q!=null?TN(t,r.q):null}
 function gaFresh(t){var L=S.fills.filter(x=>x.t===t).sort((a,b)=>(a.t2||0)-(b.t2||0)||(a.date<b.date?-1:1)),f=L[L.length-1];if(!f)return false;var tt=f.t2||pd(f.date).getTime();return Date.now()-tt<45*6e4&&(!f.odo||kmNow()-f.odo<15)}
@@ -3659,7 +3659,7 @@ window.prsGo=function(){var P=PX;if(!P)return;var a=$('#pxa');if(a)P.a=a.value;v
   var parts=pigTake(A,P.m);PL().push({id:id(),src:'pig',amt:A,m:P.m,t:t,date:today(),due:due,parts:parts,back:{}});PX=null;save();hideM();render();
   setTimeout(()=>alertM('🐷 Te prestaste '+fmt(A),'De tu chanchito a tu '+(WIC[P.m]||'')+' '+P.m+'.<br>Recuerda devolverlo: <b>'+fch(due)+'</b>.<br><br>Conffussio lo ordena solo por dentro. Cuando lo devuelvas, toca <b>🐷 Devolví</b> y todo vuelve a su sitio.'),380);return}
  if(P.src==='ext'){var who=(P.who||'').trim();if(!who){toast('⚠️ Escribe quién te prestó');$('#pxw')&&$('#pxw').focus();return}
-  var o={id:id(),t:'Préstamo',name:'Préstamo de '+who,phone:'',col:PAL[S.debts.length%PAL.length],mode:'fecha',f:'m',cuota:0,total:A,paid:0,due:due,prs:1};S.debts.push(o);
+  var o={id:id(),t:'Préstamo',name:'Préstamo de '+who,pn:who,phone:'',col:PAL[S.debts.length%PAL.length],mode:'fecha',f:'m',cuota:0,total:A,paid:0,due:due,prs:1};S.debts.push(o);
   if(wOn())S.wal.mv.push({id:id(),ts:t,k:'prs',m:P.m,h:A,l:'🤝 Préstamo de '+esc(who)+' · no es ganancia',auto:1,deb:o.id});
   PL().push({id:id(),src:'ext',amt:A,m:P.m,t:t,date:today(),due:due,who:who,deb:o.id});PX=null;save();hideM();render();
   setTimeout(()=>alertM('🤝 Préstamo registrado','Entraron <b>'+fmt(A)+'</b> a tu '+(WIC[P.m]||'')+' '+P.m+'. No cuenta como ganancia ni suma a tu meta.<br>Ya está en tus Deudas con fecha <b>'+fch(due)+'</b>.'),380)}};
@@ -3694,13 +3694,153 @@ setInterval(negChk,2500);setTimeout(negChk,2200);
 
 /* ---------- deuda nueva o deuda que ya tenías ---------- */
 var _aDp=addDebt;addDebt=function(){var n=S.debts.length;_aDp.apply(this,arguments);if(S.debts.length>n&&wOn()){var o=S.debts[S.debts.length-1];setTimeout(()=>dbAsk(o.id),450)}};
-window.DQ=null;
-window.dbAsk=function(i){var o=S.debts.find(z=>z.id===i);if(!o)return;var M=PMS();DQ={id:i,a:String(R2(rem(o))),m:M.indexOf('Plin')>=0?'Plin':M[0],y:0};dqR()};
-function dqR(){var Q=DQ,o=S.debts.find(z=>z.id===Q.id),M=PMS();MK=null;
+window.DBQ=null;
+window.dbAsk=function(i){var o=S.debts.find(z=>z.id===i);if(!o)return;var M=PMS();DBQ={id:i,a:String(R2(rem(o))),m:M.indexOf('Plin')>=0?'Plin':M[0],y:0};dqR()};
+function dqR(){var Q=DBQ,o=S.debts.find(z=>z.id===Q.id),M=PMS();MK=null;
  showM(`<div class="ptx"><div class="pth"><span class="tjbig" style="--c:#dc2626">💳</span><div><small>${esc(o.name)}</small><b>¿Te acaban de dar esta plata?</b></div></div><div class="mut" style="margin:-4px 0 8px">Si es un préstamo nuevo, la plata entra a tu billetera. Si es una deuda que ya tenías, solo la anoto y no toco tu billetera.</div>
- <div class="prsc"><button class="${Q.y?'on':'g'}" onclick="DQ.y=1;dqR()">🤝 Sí, me acaban de prestar</button><button class="g" onclick="DQ=null;hideM();toast('📝 Anotada como deuda que ya tenías')">📝 No, ya la tenía</button></div>
- ${Q.y?`<div class="pgst">¿Cuánto te dieron?</div><div class="tfa"><span>S/</span><input id="dqa" type="number" inputmode="decimal" value="${Q.a}" oninput="DQ.a=this.value"></div><div class="pgst">¿A dónde llegó?</div><div class="ptm">${M.map(m=>`<button class="${Q.m===m?'on':''}" onclick="DQ.a=$('#dqa').value;DQ.m='${m}';dqR()"><span>${WIC[m]||'💵'}</span><b>${m}</b></button>`).join('')}</div><button class="tfgo" style="margin-top:12px" onclick="dqGo()">✓ Listo</button>`:''}</div>`);try{mcX()}catch(e){}}
-window.dqGo=function(){var Q=DQ,o=S.debts.find(z=>z.id===Q.id),e=$('#dqa');if(e)Q.a=e.value;var A=R2(parseFloat(Q.a)||0);if(!(A>0)){toast('⚠️ Escribe el monto');return}S.wal.mv.push({id:id(),ts:Date.now(),k:'prs',m:Q.m,h:A,l:'🤝 '+esc(o.name)+' · préstamo, no es ganancia',auto:1,deb:o.id});o.prs=1;DQ=null;save();hideM();render();toast('🤝 +'+fmt(A)+' a tu '+Q.m+' · préstamo')};
+ <div class="prsc"><button class="${Q.y?'on':'g'}" onclick="DBQ.y=1;dqR()">🤝 Sí, me acaban de prestar</button><button class="g" onclick="DBQ=null;hideM();toast('📝 Anotada como deuda que ya tenías')">📝 No, ya la tenía</button></div>
+ ${Q.y?`<div class="pgst">¿Cuánto te dieron?</div><div class="tfa"><span>S/</span><input id="dqa" type="number" inputmode="decimal" value="${Q.a}" oninput="DBQ.a=this.value"></div><div class="pgst">¿A dónde llegó?</div><div class="ptm">${M.map(m=>`<button class="${Q.m===m?'on':''}" onclick="DBQ.a=$('#dqa').value;DBQ.m='${m}';dqR()"><span>${WIC[m]||'💵'}</span><b>${m}</b></button>`).join('')}</div><button class="tfgo" style="margin-top:12px" onclick="dqGo()">✓ Listo</button>`:''}</div>`);try{mcX()}catch(e){}}
+window.dqGo=function(){var Q=DBQ,o=S.debts.find(z=>z.id===Q.id),e=$('#dqa');if(e)Q.a=e.value;var A=R2(parseFloat(Q.a)||0);if(!(A>0)){toast('⚠️ Escribe el monto');return}S.wal.mv.push({id:id(),ts:Date.now(),k:'prs',m:Q.m,h:A,l:'🤝 '+esc(o.name)+' · préstamo, no es ganancia',auto:1,deb:o.id});o.prs=1;DBQ=null;save();hideM();render();toast('🤝 +'+fmt(A)+' a tu '+Q.m+' · préstamo')};
 })();
+
+</script>
+<script>
+/* v6.6 · cuentas por persona: préstamos, cruces, carreras a cuenta, stand-by y apoyo a la casa */
+(function(){
+var R2=x=>Math.round(x*100)/100;
+var NK=n=>nrmT(String(n||'').replace(/^préstamo de\s+/i,'')).trim();
+var FD=d=>pd(d).toLocaleDateString('es-PE',{day:'2-digit',month:'2-digit',year:'numeric'});
+var TS=x=>{try{return parseInt(String(x).slice(0,-3),36)||0}catch(e){return 0}};
+var st=document.createElement('style');st.textContent=`.ppc{margin-top:12px}.ppc .pph{display:flex;align-items:center;justify-content:space-between;gap:8px}.ppc .pph b{font-size:20px}.pps{margin:10px 0 6px}.ppr{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:16px;margin:6px 0;text-align:left;background:rgba(148,163,184,.07);border:1px solid var(--bd)}.ppr i.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;background:var(--lc);flex:none}.ppr .ppt{flex:1;min-width:0}.ppr .ppt b{display:block}.ppr .ppt small{opacity:.75}.ppr .ppv{text-align:right}.ppr .ppv b{display:block}.ppr .ppv small{opacity:.75}.ppv.dbt b{color:#f87171}.ppv.own b{color:#2dd4bf}.ppz{font-size:13px;opacity:.85;width:100%;margin-top:4px}.pphd{display:flex;align-items:center;gap:12px;margin-bottom:8px}.pphd i.av{width:48px;height:48px;font-size:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;background:var(--lc)}.ppnet{text-align:center;padding:12px;border-radius:18px;background:rgba(148,163,184,.08);margin:6px 0 10px}.ppnet b{display:block;font-size:26px}.ppnet small{opacity:.8}.ppgr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ppgr button{padding:11px 8px;border-radius:16px}.pphi{margin-top:12px;max-height:260px;overflow:auto;border-radius:14px}.pphr{display:flex;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--bd)}.pphr span{font-size:18px}.pphr div{flex:1}.pphr small{display:block;opacity:.7}.pphr b.in{color:#2dd4bf}.pphr b.out{color:#f87171}.ctab{margin-top:8px;padding:10px;border-radius:16px;border:1px dashed var(--bd)}.ctab .ppls{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ctab .ppls button{padding:6px 10px;border-radius:999px;font-size:13px}.ctab .ppls button.on{outline:2px solid var(--ac,#0d9488)}.cthint{font-size:12.5px;opacity:.85;margin-top:4px}.tcp.cta{background:rgba(168,85,247,.15)}`;document.head.appendChild(st);
+
+/* ---------- quién es quién ---------- */
+function debPN(d){return d.pn||(d.prs&&/^Préstamo de /.test(d.name)?d.name.replace(/^Préstamo de /,''):'')}
+function people(){var M={},add=(n,ts)=>{var k=NK(n);if(!k)return null;if(!M[k])M[k]={k:k,n:String(n).replace(/^Préstamo de /i,'').trim(),ts:0};if(ts>M[k].ts)M[k].ts=ts;return M[k]};
+ (S.ppl||[]).forEach(p=>add(p.n,p.t||0));lent().forEach(x=>add(x.name,x.t||0));S.debts.forEach(d=>{var n=debPN(d);if(n)add(n,TS(d.id))});S.inc.forEach(x=>{if(x.cta)add(x.cta,x.t||0)});
+ return Object.values(M)}
+function pLent(k){return lent().filter(x=>NK(x.name)===k)}
+function pDebts(k){return S.debts.filter(d=>NK(debPN(d))===k)}
+function meDebe(k){return R2(pLent(k).reduce((s,x)=>s+ldRem(x),0))}
+function leDebo(k){return R2(pDebts(k).reduce((s,d)=>s+rem(d),0))}
+function pNet(k){return R2(meDebe(k)-leDebo(k))}
+function pName(k){var p=people().find(z=>z.k===k);return p?p.n:k}
+function lastCta(k){var L=S.inc.filter(x=>x.cta&&NK(x.cta)===k).sort((a,b)=>(b.t||0)-(a.t||0));return L[0]}
+
+/* ---------- movimientos sin tocar la billetera ---------- */
+function snapAdd(a){if(wOn()){S.wal.snap=S.wal.snap||{};S.wal.snap.deb=R2((S.wal.snap.deb||0)+a)}}
+function debPayRaw(d,a,meta){var pr=R2(Math.min(rem(d),a));if(pr<=.004)return 0;var k0=d.k||0;d.paid=R2(d.paid+pr);(d.hist=d.hist||[]).push([today(),pr,meta||{}]);if(d.cuota>0){var k1=Math.min(d.n,Math.floor(d.paid/d.cuota+1e-9));for(var j=k0;j<k1;j++)d.due=nd(d.due,d.f);d.k=k1}else fixDue(d);return pr}
+function debUnRaw(d,j){var h=d.hist.splice(j,1)[0];d.paid=Math.max(0,R2(d.paid-h[1]));if(d.cuota>0){var k1=Math.min(d.n,Math.floor(d.paid/d.cuota+1e-9)),k0=d.k||0;for(var q=k1;q<k0;q++)d.due=nd(d.due,d.f,-1);d.k=k1}fixDue(d);return h[1]}
+/* paga deudas de esa persona, la que vence primero primero */
+function payPerson(k,a,meta,cash){var left=R2(a),out=0;pDebts(k).filter(d=>rem(d)>.004).sort((x,y)=>(x.due||'9')<(y.due||'9')?-1:1).forEach(d=>{if(left<=.004)return;var p=debPayRaw(d,left,meta);left=R2(left-p);out=R2(out+p);relSob(d)});
+ if(out>0){snapAdd(out);if(cash&&wOn()){var mv={id:id(),ts:Date.now(),k:'deb',auto:1,m:cash,h:-out,l:'💳 Abono a '+esc(pName(k))};S.wal.mv.push(mv);S.wal.pa=S.wal.pa||{};S.wal.pa[mv.id]=1}}return out}
+/* lo que te debe esa persona baja sin entrar plata */
+function lentPayRaw(k,a,m,extra){var left=R2(a),out=0;pLent(k).filter(x=>ldRem(x)>.004).sort((x,y)=>(x.t||0)-(y.t||0)).forEach(x=>{if(left<=.004)return;var p=R2(Math.min(left,ldRem(x)));(x.paid=x.paid||[]).push(Object.assign({id:id(),date:today(),t:Date.now(),amt:p,m:m},extra||{}));left=R2(left-p);out=R2(out+p)});return out}
+/* plata guardada en el chanchito para una deuda que ya bajó: pasa a Ahorro libre */
+function relSob(d){try{var k='deb:'+d.id,sep=R2(sobL().filter(x=>x.sk===k).reduce((s,x)=>s+x.amt,0)),ex=R2(sep-rem(d));if(ex<=.004)return;var t=Date.now(),a={id:id(),date:today(),t:t,amt:-ex,cat:'deb',sk:k,note:'Saqué · ya no hace falta para '+d.name},b={id:id(),date:today(),t:t+1,amt:ex,cat:'aho',note:'Liberado de '+d.name};PKN.add(a.id);PKN.add(b.id);S.sav.push(a,b);RELQ=R2(RELQ+ex)}catch(e){}}
+var RELQ=0;function relMsg(){if(RELQ>.004){var v=RELQ;RELQ=0;setTimeout(()=>toast('🐷 '+fmt(v)+' que tenías guardado para esa deuda pasó a Ahorro libre'),1600)}}
+
+/* ---------- carreras a cuenta ---------- */
+function ctaApplied(i){var a=0;S.debts.forEach(d=>(d.hist||[]).forEach(h=>{if(h[2]&&h[2].cta===i)a+=h[1]}));lent().forEach(x=>{if(x.cta===i)a+=x.amt});return R2(a)}
+function ctaUndo(i){S.debts.forEach(d=>{for(var j=(d.hist||[]).length-1;j>=0;j--){var h=d.hist[j];if(h[2]&&h[2].cta===i){snapAdd(-debUnRaw(d,j))}}});S.lent=lent().filter(x=>x.cta!==i)}
+function ctaApply(x){var k=NK(x.cta),p=payPerson(k,x.amt,{cta:x.id}),r=R2(x.amt-p);if(r>.004)lent().push({id:id(),name:pName(k)||x.cta,amt:r,date:x.date,t:x.t||Date.now(),m:'Cuenta',due:'',paid:[],cta:x.id});return{p:p,r:r}}
+var CSY=0;function ctaSync(){if(CSY)return;CSY=1;try{var ids={};S.inc.forEach(x=>{if(x.cta){ids[x.id]=1;var ap=ctaApplied(x.id);if(Math.abs(ap-x.amt)>.004){ctaUndo(x.id);ctaApply(x)}}});
+ S.debts.forEach(d=>{for(var j=(d.hist||[]).length-1;j>=0;j--){var h=d.hist[j];if(h[2]&&h[2].cta&&!ids[h[2].cta])snapAdd(-debUnRaw(d,j))}});S.lent=lent().filter(x=>!x.cta||ids[x.cta])}catch(e){}CSY=0}
+var _svP=save;save=function(){ctaSync();return _svP.apply(this,arguments)};
+/* Particular: tercera "app" sin comisión para las carreras a cuenta */
+function plFix(){if(S&&S.pl&&!S.pl[2])S.pl[2]={n:'Particular',c:0}}plFix();
+
+/* formulario de viaje: ¿Cómo te pagaron? → 🤝 A cuenta */
+window.CTN='';
+var _fTc=fTrip;fTrip=function(){plFix();var h=_fTc.apply(this,arguments); h=h.replace(/(<div class="tfs" id="tfm")>/,'$1 style="grid-template-columns:repeat(3,1fr)">');
+ var i=h.indexOf('</div>',h.indexOf('id="tfm"'));if(i>-1)h=h.slice(0,i)+`<button type="button" data-v="Cuenta" class="${TM==='Cuenta'?'on':''}" onclick="trSet('m','Cuenta')"><span>🤝</span><b>A cuenta</b><small>descuento de deuda</small></button>`+h.slice(i);
+ var j=h.indexOf('<div class="tfr" id="tfr">');if(j>-1)h=h.slice(0,j)+`<div id="ctab" class="ctab" style="${TM==='Cuenta'?'':'display:none'}">${ctaBox()}</div>`+h.slice(j);return h};
+function ctaBox(){var P=people().sort((a,b)=>Math.abs(pNet(b.k))-Math.abs(pNet(a.k))||b.ts-a.ts).slice(0,8),k=NK(CTN),lc=k?lastCta(k):null,ld=k?leDebo(k):0;
+ return`<div class="tfl" style="margin:0">¿Con quién es la cuenta?</div><div class="ppls">${P.map(p=>`<button type="button" class="${NK(CTN)===p.k?'on':'g'}" onclick="ctaPick(${JSON.stringify(p.n).replace(/"/g,'&quot;')})">${esc(p.n)}</button>`).join('')}</div><input id="ctn" placeholder="Nombre, ej. Mi hermano" value="${esc(CTN)}" oninput="CTN=this.value;ctaHint()" maxlength="24"><div id="cthint" class="cthint">${ctaHintTxt(k,lc,ld)}</div>`}
+function ctaHintTxt(k,lc,ld){if(!k)return'Precio de familia: pon tú cuánto le cobras. Sin comisión y sin entrar plata a tu billetera.';var a=[];if(ld>.004)a.push('Le debes '+fmt(ld)+': se descuenta de ahí.');else a.push('No le debes nada: queda como que te debe.');if(lc)a.push('La última vez le cobraste '+fmt(lc.amt)+'.');return a.join(' ')}
+window.ctaPick=function(n){CTN=n;var e=$('#ctn');if(e)e.value=n;document.querySelectorAll('#ctab .ppls button').forEach(b=>b.className=(b.textContent===n?'on':'g'));ctaHint()};
+window.ctaHint=function(){var k=NK(CTN),e=$('#cthint');if(e)e.textContent=ctaHintTxt(k,k?lastCta(k):null,k?leDebo(k):0);trPrev()};
+var _trS=trSet;trSet=function(k,v){if(k==='m'&&v==='Cuenta'){TM='Cuenta';document.querySelectorAll('#tfm button').forEach(b=>b.classList.toggle('on',b.dataset.v==='Cuenta'));var c=$('#ctab');if(c)c.style.display='';['tfp','tfc','tfz'].forEach(x=>{var e=$('#'+x);if(e)e.style.opacity='.35'});trPrev();return}
+ _trS.apply(this,arguments);if(k==='m'){var c=$('#ctab');if(c)c.style.display='none';['tfp','tfc','tfz'].forEach(x=>{var e=$('#'+x);if(e)e.style.opacity=''})}};
+var _trP=trPrev;trPrev=function(){if(TM!=='Cuenta')return _trP.apply(this,arguments);var a=num('#amt'),e=$('#tfr');if(!e)return;if(!a){e.className='tfr';e.textContent='Escribe tu precio de familia';return}var k=NK(CTN),ld=k?leDebo(k):0;e.className='tfr on';e.innerHTML='Ganas <b>'+fmt(a)+'</b> · sin comisión'+(k?(ld>.004?' · le debes '+fmt(Math.max(0,ld-a))+' después':' · te queda debiendo '+fmt(a)):'')};
+var _trG=trGo;trGo=function(){if(TM!=='Cuenta')return _trG.apply(this,arguments);var a=num('#amt'),n=(CTN||'').trim();if(!a){toast('⚠️ Escribe cuánto le cobras');$('#amt').focus();return}if(!n){toast('✍️ Elige con quién es la cuenta');$('#ctn')&&$('#ctn').focus();return}
+ plFix();var c0=CT,nn=S.inc.length;CT='0';try{addInc(2,'Cuenta')}finally{CT=c0}if(S.inc.length>nn){var x=S.inc[S.inc.length-1];x.cta=n;x.ct='0';var ld=leDebo(NK(n));save();render();setTimeout(()=>toast('🤝 Carrera a cuenta con '+n+': '+(ld>.004?'ahora le debes '+fmt(leDebo(NK(n))):'te debe '+fmt(meDebe(NK(n))))),900);relMsg()}CTN='';TM='Plin'};
+var _tRw=tripRow;tripRow=function(x){plFix();var h=_tRw.apply(this,arguments);if(x.m!=='Cuenta')return h;return h.replace(/<button class="tcp pm tgl[^>]*>[\s\S]*?<\/button>/,`<span class="tcp cta">🤝 A cuenta · ${esc(x.cta||'')}</span>`).replace(/<button class="tcp chg"[\s\S]*?<\/button>/,'')};
+var _tM=window.tripM;if(typeof _tM==='function')tripM=function(i){var x=S.inc.find(z=>z.id===i);if(x&&x.m==='Cuenta'){toast('🤝 Es una carrera a cuenta: si te pagaron, bórrala y regístrala de nuevo');return}return _tM.apply(this,arguments)};
+
+/* ---------- prestar a quien le debes / que te preste quien te debe ---------- */
+var _ldS=ldSave;ldSave=function(){var X=LD;if(!X)return _ldS.apply(this,arguments);var ae=$('#lda'),ne=$('#ldn');if(ae)X.a=ae.value;if(ne)X.n=ne.value;var a=R2(parseFloat(X.a)||0),n=(X.n||'').trim(),k=NK(n),ld=k?leDebo(k):0;
+ if(X.okx||!(a>0)||!n||ld<=.004)return _ldS.apply(this,arguments);MK=null;
+ showM(`<div style="text-align:center"><div class="avbig" style="width:60px">${CONF('banco','ask')}</div><h1 class="mh">Le debes ${fmt(ld)} a ${esc(n)}</h1><div class="mut" style="margin-bottom:12px">¿Estos ${fmt(a)} se descuentan de esa deuda? Por ejemplo, si te dijo "cóbrate de ahí".</div><button style="width:100%" onclick="ldCross()">🔁 Sí, se descuenta de lo que le debo</button><button class="g" style="width:100%;margin-top:8px" onclick="LD.okx=1;ldSave()">💸 No, es un préstamo aparte</button></div>`)};
+window.ldCross=function(){var X=LD;if(!X)return;var a=R2(parseFloat(X.a)||0),k=NK(X.n),p=payPerson(k,a,{cruce:1},X.m),r=R2(a-p);if(r>.004){X.a=String(r);X.okx=1;save();ldSave();setTimeout(()=>toast('🔁 '+fmt(p)+' descontados de tu deuda · '+fmt(r)+' quedan como préstamo'),700)}else{LD=null;save();hideM();render();vib();toast('🔁 Listo: ahora le debes '+fmt(leDebo(k))+' a '+X.n)}relMsg()};
+var _pG=window.prsGo;window.prsGo=function(){var P=PX;if(!P||P.src!=='ext'||P.okx)return _pG.apply(this,arguments);var ae=$('#pxa'),we=$('#pxw');if(ae)P.a=ae.value;if(we)P.who=we.value;var a=R2(parseFloat(P.a)||0),n=(P.who||'').trim(),k=NK(n),md=k?meDebe(k):0;
+ if(!(a>0)||!n||md<=.004)return _pG.apply(this,arguments);MK=null;
+ showM(`<div style="text-align:center"><div class="avbig" style="width:60px">${CONF('banco','ask')}</div><h1 class="mh">${esc(n)} te debe ${fmt(md)}</h1><div class="mut" style="margin-bottom:12px">¿Estos ${fmt(a)} son que te está pagando lo que te debe?</div><button style="width:100%" onclick="pxCross()">✅ Sí, me está pagando</button><button class="g" style="width:100%;margin-top:8px" onclick="PX.okx=1;prsGo()">🤝 No, es un préstamo nuevo</button></div>`)};
+window.pxCross=function(){var P=PX;if(!P)return;var a=R2(parseFloat(P.a)||0),k=NK(P.who),p=lentPayRaw(k,a,P.m),r=R2(a-p);if(r>.004){P.a=String(r);P.okx=1;save();prsGo();setTimeout(()=>toast('✅ '+fmt(p)+' eran lo que te debía · '+fmt(r)+' quedan como préstamo nuevo'),700)}else{PX=null;save();hideM();render();toast('✅ '+P.who+' te pagó '+fmt(p))}};
+/* los préstamos de alguien quedan con su nombre */
+(function(){var n=S.debts.length;var o=window.prsGo;window.prsGo=function(){var P=PX,who=P&&P.who,c=S.debts.length,r=o.apply(this,arguments);if(S.debts.length>c&&who){var d=S.debts[S.debts.length-1];d.pn=String(who).trim();save()}return r}})();
+
+/* ---------- stand-by y apoyo a la casa ---------- */
+var _ldW=ldWhen;ldWhen=function(x){if(x.m==='Cuenta'&&!x.due)return'carrera a cuenta';return x.due?_ldW.apply(this,arguments):'en stand-by · sin apuro'};
+var _ldN=ldNew;ldNew=function(){var r=_ldN.apply(this,arguments);document.querySelectorAll('#md .tgh button').forEach(b=>{if(/No sé/.test(b.textContent))b.innerHTML='<span>⏸️</span>Stand-by'});return r};
+var _wGs=wGs;wGs=function(x){return x&&x.nw?false:_wGs.apply(this,arguments)};
+window.ldApoyo=function(i){var x=lent().find(z=>z.id===i);if(!x)return;var r=ldRem(x);confirmM('ed','¿Pasar a Apoyo a la casa?',esc(x.name)+' ya no te devuelve '+fmt(r)+'. Lo anoto como 🏠 Apoyo a la casa. Tu billetera no cambia: esa plata ya había salido.',()=>{(x.paid=x.paid||[]).push({id:id(),date:today(),t:Date.now(),amt:r,m:'apoyo'});S.gs.push({id:id(),date:today(),cat:'personal',name:'Apoyo a la casa',ic:'🏠',amt:r,f:'',nw:1,dsc:'Préstamo a '+x.name+' que no volvió'});save();render();toast('🏠 '+fmt(r)+' como Apoyo a la casa');if($('#md').style.display==='flex'&&PPK)ppOpen(PPK)})};
+window.ldWait=function(i){var x=lent().find(z=>z.id===i);if(x){x.ask30=Date.now();save();render()}};
+var _sLq=stkList;stkList=function(){var A=_sLq();try{lent().filter(x=>!x.due&&x.m!=='Cuenta'&&ldRem(x)>.004&&Date.now()-(x.ask30||x.t||0)>30*864e5).slice(0,2).forEach(x=>A.push({k:'ld30',r:'banco',lv:1,t:esc(x.name)+' tiene '+fmt(ldRem(x))+' en stand-by hace un mes',d:'¿Lo pasamos a 🏠 Apoyo a la casa o sigues esperando?',a:[['🏠 Pasarlo',`ldApoyo('${x.id}')`],['Sigo esperando',`ldWait('${x.id}')`]]}))}catch(e){}return A};
+
+/* ---------- cruzar cuentas ---------- */
+window.ppCross=function(k){var a=Math.min(meDebe(k),leDebo(k));if(a<=.004)return;confirmM('ed','¿Cruzar cuentas?','Te debe '+fmt(meDebe(k))+' y le debes '+fmt(leDebo(k))+'. Se cancelan '+fmt(a)+' de cada lado, sin mover plata.',()=>{lentPayRaw(k,a,'cruce');payPerson(k,a,{cruce:1});save();render();relMsg();toast('🔁 Cuentas cruzadas: '+fmt(a));ppOpen(k)})};
+
+/* ---------- tarjeta y ventana de cada persona ---------- */
+window.PPK=null;var PPX=0;
+function ppStat(k){var n=pNet(k);return n>.004?{c:'own',t:'Te debe',v:n}:n<-.004?{c:'dbt',t:'Le debes',v:-n}:{c:'',t:'En paz',v:0}}
+function ppRow(p){var s=ppStat(p.k);return`<button class="ppr" data-n="${esc(p.k)}" onclick="ppOpen(${JSON.stringify(p.k).replace(/"/g,'&quot;')})"><i class="av" style="--lc:${ldCol(p.n)}">${ldIni(p.n)}</i><span class="ppt"><b>${esc(p.n)}</b><small>${s.v?'':'todo saldado'}${meDebe(p.k)>.004&&leDebo(p.k)>.004?'te debe '+fmt(meDebe(p.k))+' · le debes '+fmt(leDebo(p.k)):''}</small></span><span class="ppv ${s.c}"><small>${s.t}</small><b>${s.v?fmt(s.v):'✓'}</b></span></button>`}
+function ppCard(){var P=people(),act=P.filter(p=>pNet(p.k)!==0||(meDebe(p.k)>.004&&leDebo(p.k)>.004)).sort((a,b)=>Math.abs(pNet(b.k))-Math.abs(pNet(a.k))),ok=P.filter(p=>act.indexOf(p)<0).sort((a,b)=>b.ts-a.ts);if(!P.length)return'';
+ return`<div class="card ppc"><div class="pph"><div><small>👥 Cuentas con personas</small><b>${act.length?act.length+(act.length===1?' cuenta abierta':' cuentas abiertas'):'Todo en paz'}</b></div><button class="g" onclick="ppNew()">➕ Persona</button></div>
+ <input class="pps" placeholder="🔎 Buscar por nombre" oninput="ppFind(this.value)">${act.map(ppRow).join('')}${ok.length?`<button class="g ppz" onclick="PPX=PPX?0:1;render()">${PPX?'▲ Ocultar':'▾ En paz'} · ${ok.length}</button>${PPX?ok.map(ppRow).join(''):'<div id="ppok" style="display:none">'+ok.map(ppRow).join('')+'</div>'}`:''}</div>`}
+window.ppFind=function(q){var Q=nrmT(q).trim(),h=$('#ppok');if(h)h.style.display=Q?'':'none';document.querySelectorAll('.ppc .ppr').forEach(b=>{b.style.display=!Q||b.dataset.n.indexOf(Q)>-1?'':'none'})};
+window.ppNew=function(){MK=null;showM(`<h1 class="mh">👥 Nueva persona</h1><input id="ppn" placeholder="Nombre, ej. Mamá" maxlength="24"><button class="tfgo" style="margin-top:10px" onclick="ppAdd()">Guardar</button><button class="tfx" onclick="hideM()">Cancelar</button>`);setTimeout(()=>$('#ppn')&&$('#ppn').focus(),200)};
+window.ppAdd=function(){var n=($('#ppn').value||'').trim();if(!n){toast('✍️ Escribe el nombre');return}if(!people().some(p=>p.k===NK(n)))(S.ppl=S.ppl||[]).push({n:n,t:Date.now()});save();render();ppOpen(NK(n))};
+function ppHist(k){var A=[];pLent(k).forEach(x=>{A.push({t:x.t||pd(x.date).getTime(),d:x.date,ic:x.m==='Cuenta'?'🚗':'💸',l:x.m==='Cuenta'?'Carrera a cuenta · quedó debiéndote':'Le prestaste',s:x.m==='Cuenta'?'':x.m,a:x.amt,c:'out',hm:!!x.t});(x.paid||[]).forEach(p=>A.push({t:p.t||pd(p.date).getTime(),d:p.date,ic:p.m==='cruce'?'🔁':p.m==='apoyo'?'🏠':'✅',l:p.m==='cruce'?'Cruce de cuentas':p.m==='apoyo'?'Pasó a Apoyo a la casa':'Te pagó',s:p.m==='cruce'||p.m==='apoyo'?'':p.m,a:p.amt,c:'in',hm:!!p.t}))});
+ pDebts(k).forEach(d=>{var t0=TS(d.id);A.push({t:t0,d:t0?ds(new Date(t0)):'',ic:'🤝',l:d.prs?'Te prestó':'Deuda: '+esc(d.name),s:'',a:d.total,c:'in',hm:!!t0});(d.hist||[]).forEach(h=>{var m=h[2]||{},x=m.cta&&S.inc.find(z=>z.id===m.cta);A.push({t:x?x.t:pd(h[0]).getTime()+1,d:h[0],ic:m.cta?'🚗':m.cruce?'🔁':'✅',l:m.cta?'Carrera a cuenta':m.cruce?'Cruce de cuentas':'Le pagaste',s:'',a:h[1],c:'out',hm:!!x})})});
+ return A.sort((a,b)=>b.t-a.t)}
+window.ppOpen=function(k){PPK=k;var n=pName(k),s=ppStat(k),md=meDebe(k),ld=leDebo(k),H=ppHist(k),L=pLent(k).filter(x=>ldRem(x)>.004),D=pDebts(k).filter(d=>rem(d)>.004),c0=JSON.stringify(n).replace(/"/g,'&quot;'),kk=JSON.stringify(k).replace(/"/g,'&quot;');MK=null;
+ showM(`<div class="pphd"><i class="av" style="--lc:${ldCol(n)}">${ldIni(n)}</i><div><small>Cuenta con</small><h1 class="mh" style="margin:0">${esc(n)}</h1></div></div>
+ <div class="ppnet"><small>${s.t}</small><b style="color:${s.c==='own'?'#2dd4bf':s.c==='dbt'?'#f87171':'inherit'}">${s.v?fmt(s.v):'✓ Todo saldado'}</b>${md>.004&&ld>.004?`<small>te debe ${fmt(md)} · le debes ${fmt(ld)}</small>`:''}</div>
+ ${md>.004&&ld>.004?`<button style="width:100%;margin-bottom:8px" onclick="ppCross(${kk})">🔁 Cruzar cuentas · ${fmt(Math.min(md,ld))}</button>`:''}
+ <div class="ppgr"><button class="g" onclick="LD={a:'',n:${c0},m:(S.wal&&S.wal.def)||'Efectivo',w:'no',d:''};ldNew()">💸 Le presté</button><button class="g" onclick="prsNew({src:'ext'});PX.who=${c0};prsR2()">🤝 Me prestó</button>
+ ${L.map(x=>`<button class="g" onclick="LDP=null;ldPay('${x.id}')">✅ Me pagó · ${fmt(ldRem(x))}</button>`).join('')}${D.map(d=>`<button class="g" onclick="debOpen('${d.id}')">✅ Le pagué · ${fmt(rem(d))}</button>`).join('')}
+ ${L.filter(x=>x.m!=='Cuenta').map(x=>`<button class="g" onclick="ldApoyo('${x.id}')">🏠 Ya no me devuelve ${fmt(ldRem(x))}</button>`).join('')}</div>
+ <div class="pgst" style="margin-top:12px">Historial</div><div class="pphi">${H.length?H.map(h=>`<div class="pphr"><span>${h.ic}</span><div><b>${h.l}</b><small>${h.hm?FD(ds(new Date(h.t))):h.d?FD(h.d):''}${h.hm?' · '+new Date(h.t).toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'}):''}${h.s?' · '+h.s:''}</small></div><b class="${h.c}">${fmt(h.a)}</b></div>`).join(''):'<div class="mut" style="padding:10px;text-align:center">Aún no hay movimientos con '+esc(n)+'.</div>'}</div>`);try{mcX()}catch(e){}};
+window.prsR2=function(){var w=$('#pxw');if(w)w.value=PX.who};
+var _sDp=secDeb;secDeb=function(){var h=_sDp.apply(this,arguments);try{var c=ppCard(),i=h.indexOf('<div class="ldc"');h=i>-1?h.slice(0,i)+c+h.slice(i):h+c}catch(e){}return h};
+/* deudas unidas a una persona por su nombre */
+var _aDq=addDebt;addDebt=function(){var n=S.debts.length,r=_aDq.apply(this,arguments);if(S.debts.length>n){var d=S.debts[S.debts.length-1];if(people().some(p=>p.k===NK(d.name)))d.pn=d.name}return r};
+
+/* ---- v6.7 · una sola tarjeta de préstamos y cuentas ---- */
+var st7=document.createElement('style');st7.textContent=`.ldc .ldt small{white-space:normal;overflow:visible;line-height:1.35}.ldc .ldt .ldln{display:block;font-size:12px;color:var(--tx);opacity:.9;margin-top:2px}.ldc .ldt .ldln b{display:inline;font-size:12px}.ldc .ldb{grid-template-columns:1.2fr 1fr 34px}.ldc .ldb .ldrm{background:rgba(45,212,191,.12);color:#5eead4;border:1px solid rgba(45,212,191,.35)}.ldc .ldb .ldx{width:34px;min-height:34px;align-self:center;font-size:12px;opacity:.6;background:transparent;border:1px solid var(--bd)}.ldc .ldnew{font-size:15px}.ldsec{margin-top:14px;padding-top:10px;border-top:1px dashed var(--bd)}.ldsec>small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}.ldc .ppr{background:rgba(127,127,127,.06)}.ldc .pps{margin:4px 0 6px}.ldtop{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}.ldtop span{font-size:12.5px;color:var(--mut)}.ldtop b{color:#f87171}.ldname{cursor:pointer}.ldc .ppr{color:var(--tx)}.ldc .ldk{display:inline-flex;flex-direction:row;white-space:nowrap}.ldk.nf{background:rgba(168,85,247,.12);border-color:rgba(168,85,247,.4)}`;document.head.appendChild(st7);
+ldCard=function(){var O=ldOpen_(),D=lent().filter(x=>ldRem(x)<=.004).slice(-3).reverse(),T=ldTot(),P=people(),deb=P.filter(p=>leDebo(p.k)>.004).sort((a,b)=>leDebo(b.k)-leDebo(a.k)),LD2=R2(deb.reduce((s,p)=>s+leDebo(p.k),0)),ok=P.filter(p=>meDebe(p.k)<=.004&&leDebo(p.k)<=.004).sort((a,b)=>b.ts-a.ts);
+ var lt=0,wk=0,nf=0,e=pd(wkStart(0));e.setDate(e.getDate()+6);var we=ds(e);O.forEach(x=>{var r=ldRem(x);if(!x.due)nf+=r;else if(dl(x.due)<0)lt+=r;else if(x.due<=we)wk+=r});
+ var ch=[[lt,'⚠️','Atrasado','late'],[wk,'📆','Te devuelven esta semana:','wk'],[nf,'⏸️','En stand-by','nf']].filter(c=>c[0]>.004).map(c=>`<span class="ldk ${c[3]}"><i>${c[1]}</i>${c[2]}<b>${fmt(c[0])}</b></span>`).join('');
+ var fd=d=>pd(d).toLocaleDateString('es-PE',{day:'2-digit',month:'2-digit'});
+ var row=x=>{var r=ldRem(x),pg=ldPaid(x),p=x.amt>0?Math.min(100,pg/x.amt*100):0,late=x.due&&dl(x.due)<0,fi=x.m==='Cuenta',kk=JSON.stringify(NK(x.name)).replace(/"/g,'&quot;');
+  return`<div class="ldr${late?' late':''}" style="--lc:${ldCol(x.name)}"><i class="ldav ldname" onclick="ppOpen(${kk})">${ldIni(x.name)}</i><div class="ldt"><b class="ldname" onclick="ppOpen(${kk})">${esc(x.name)}</b><span class="ldln">${fi?'Carrera a cuenta de <b>'+fmt(x.amt)+'</b>':'Le prestaste <b>'+fmt(x.amt)+'</b>'}${pg>.004?' · te devolvió <b>'+fmt(pg)+'</b>':''}</span><small>${ldWhen(x)} · el ${fd(x.date)}</small><i class="ldbar"><u style="width:${p}%"></u></i></div><div class="ldv"><small>faltan</small><b>${fmt(r)}</b></div><div class="ldb"><button onclick="LDP=null;ldPay('${x.id}')">✅ Me pagó</button><button class="ldrm" onclick="ldWa('${x.id}')">💬 Recordar</button><button class="ldx" onclick="ldDel('${x.id}')" aria-label="Borrar">🗑️</button></div></div>`};
+ return`<div class="ldc"><div class="ldch"><div><small>🤝 Me deben</small><b>${fmt(T)}</b><span>${O.length?O.length+(O.length===1?' préstamo abierto':' préstamos abiertos'):'Nadie te debe ahora'}</span></div><button class="ldnew" onclick="LD=null;ldNew()">💸 Prestar</button></div>
+ ${LD2>.004?`<div class="ldtop"><span>Tú le debes a ${deb.length===1?'1 persona':deb.length+' personas'}: <b>${fmt(LD2)}</b></span></div>`:''}
+ ${ch?'<div class="ldks">'+ch+'</div>':''}
+ ${O.length?`<div class="ldl">${O.sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1).map(row).join('')}</div>`:`<div class="lde">Cuando le prestes a alguien, anótalo aquí y te aviso cuándo te toca cobrar.</div>`}
+ ${deb.length?`<div class="ldsec"><small>A quién le debes</small>${deb.map(ppRow).join('')}</div>`:''}
+ ${P.length?`<div class="ldsec"><small>👥 Todas tus cuentas</small><input class="pps" placeholder="🔎 Buscar por nombre" oninput="ppFind(this.value)"><div id="ppok" style="display:none">${P.map(ppRow).join('')}</div><button class="g ppz" onclick="ppNew()">➕ Agregar persona</button></div>`:''}
+ ${D.length?`<button class="ldhist" onclick="LDX=LDX?0:1;render()">${LDX?'▲ Ocultar':'▾ Ya te pagaron'} · ${D.length}</button>${LDX?`<div class="ldl done">${D.map(x=>`<div class="ldr ok" style="--lc:${ldCol(x.name)}"><i class="ldav">${ldIni(x.name)}</i><div class="ldt"><b>${esc(x.name)}</b><small>✅ pagado · ${fmt(x.amt)}</small></div></div>`).join('')}</div>`:''}`:''}</div>`};
+window.ppFind=function(q){var Q=nrmT(q).trim(),h=$('#ppok');if(h)h.style.display=Q?'':'none';if(h)h.querySelectorAll('.ppr').forEach(b=>{b.style.display=!Q||b.dataset.n.indexOf(Q)>-1?'':'none'})};
+ppCard=function(){return''};
+
+morMonth=function(){var mo=today().slice(0,7),t=0,n=0,all=0,dt=0;(S.debts||[]).forEach(d=>{all+=+d.moraPaid||0;(d.hist||[]).forEach(h=>{if(h[2]&&h[2].m>0){dt+=h[2].m;if(String(h[0]).slice(0,7)===mo){t+=h[2].m;n++}}});(d.moraLog||[]).forEach(l=>{dt+=l[1];if(String(l[0]).slice(0,7)===mo){t+=l[1];n++}})});var un=R2(all-dt);if(un>.004&&mo==='2026-12'){t+=un;n++}return{t:R2(t),n:n,all:R2(all)}};
+morCard=function(){var m=morMonth();if(!(m.all>.004))return'';var ok=!(m.t>.004);return`<div class="morc${ok?' ok':''}"><div class="morh"><span>${ok?'👏':'⏰'}</span><div><small>Moras por pagar tarde</small><b>${ok?'Este mes no pagaste moras':'Este mes pagaste '+fmt(m.t)+' de moras'}</b></div></div><p>${ok?'Vas pagando a tiempo. Así esa plata se queda contigo.':(m.n===1?'Fue en 1 pago atrasado. ':'Fueron '+m.n+' pagos atrasados. ')+'Pagando puntual, esa plata se queda contigo.'}</p><div class="morf"><span>Desde que usas Monffussio</span><b>${fmt(m.all)}</b><span>de moras</span></div></div>`};
+var st8=document.createElement('style');st8.textContent='.rvx2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 6px}.rvx2>div{padding:10px 6px;border-radius:16px;background:rgba(127,127,127,.08)}.rvx2 small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}.rvx2>div:last-child small{color:#22c55e}.rvx2 b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em;margin-top:2px;animation:pop .5s both}.rvx2>div:last-child b{color:#22c55e}.rvx2 b.neg{color:#ef4444!important}';document.head.appendChild(st8);
+
+/* lo que no es plata real nunca entra a la billetera */
+var _wRk=wRecs;wRecs=function(){var a=_wRk.apply(this,arguments);return a.filter(r=>!(typeof r.m==='string'&&['Efectivo','Plin','Yape'].indexOf(r.m)<0))};
+})();
+
 
 </script></body></html>
