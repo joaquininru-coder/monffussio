@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="12 dic 2026 · v7.0">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="12 dic 2026 · v7.1 Uber beta">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -902,8 +902,8 @@ function exportC(){var t=JSON.stringify({app:'conffussio',v:2,at:new Date().toIS
 function importC(){var v=$('#bk').value;if(!v.trim()){toast('Pega primero tu configuración');return}if(!IC){IC=1;render();$('#bk').value=v;return}
  try{var o=JSON.parse(v),d=o&&o.data&&(o.app==='conffussio'||o.app==='confucio')?o.data:o;if(!d||!Array.isArray(d.debts))throw 0;S=norm(d);IC=0;NC=PAL[S.debts.length%PAL.length];NG=PAL[(S.goals.length+3)%PAL.length];save();apply();render();toast('✅ Configuración importada')}catch(e){IC=0;render();toast('❌ Texto inválido, no se cambió nada')}}
 function pic(i,inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=()=>{var im=new Image();im.onload=()=>{var c=document.createElement('canvas'),k=Math.min(1,480/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.debts.forEach(d=>{if(d.id===i)d.img=c.toDataURL('image/jpeg',.6)});act0()};im.src=r.result};r.readAsDataURL(f)}
-const ets=x=>x.t||pd(x.date).getTime()+432e5,rate=x=>{var t=x.ct||'r';return (x.p||0)===1||t==='0'?0:t==='1'?.01:S.pl[x.p||0].c/100};
-function SM(){if(SMC)return SMC;var ev=[],tr={},B=[0,0,0],R=[0,0,0],loss=[],cov=[],CB={};
+const ets=x=>x.t||pd(x.date).getTime()+432e5,rate=x=>{var t=x.ct||'r';if((x.p||0)===3)return (x.uc!=null?x.uc:((S.pl[3]||{}).c||25))/100;return (x.p||0)===1||t==='0'?0:t==='1'?.01:S.pl[x.p||0].c/100};
+function SM(){if(SMC)return SMC;var ev=[],tr={},B=[0,0,0,0],R=[0,0,0,0],loss=[],cov=[],CB={};
  S.inc.forEach(x=>ev.push({k:3,t:ets(x),x:x}));S.bon.forEach(x=>ev.push({k:1,t:ets(x),x:x}));S.rech.forEach(x=>ev.push({k:2,t:ets(x),x:x}));S.ref.forEach(x=>ev.push({k:2,t:ets(x),x:x,r:1}));(S.can||[]).forEach(x=>{if(x.c>0)ev.push({k:4,t:x.t,x:x})});(S.cadj||[]).forEach(x=>ev.push({k:5,t:x.t,x:x}));(S.badj||[]).forEach(x=>ev.push({k:7,t:x.t||parseInt(String(x.id).slice(0,-3),36)||pd(x.date).getTime()+432e5,x:x}));
  S.rb.forEach((b,p)=>{if(b)ev.push({k:0,t:pd(b.d).getTime(),x:{p:p,amt:b.a}})});
  ev.sort((a,b)=>a.t-b.t||a.k-b.k);
@@ -2339,7 +2339,7 @@ mvCard=function(){var W=S.wal,R=wRecs(),cur=MVD||today(),F={all:()=>1,in:x=>x.h>
  return h+`<button class="g" style="width:100%;margin-top:12px" onclick="wRe()">🔄 Recontar lo que tengo y empezar de nuevo</button><div class="mut" style="font-size:11px;margin-top:6px;text-align:center">Desde ${wHM(W.t0)} · toca un movimiento para corregirlo</div></div>`};
 var MCH={n:1};
 var _SMmc=SM;SM=function(){if(SMC)return SMC;var o=_SMmc();if(!(S.mch||[]).length)return o;
- SMC=null;var ev=[],tr={},B=[0,0,0],R=[0,0,0],loss=[],cov=[],CB={};
+ SMC=null;var ev=[],tr={},B=[0,0,0,0],R=[0,0,0,0],loss=[],cov=[],CB={};
  S.inc.forEach(x=>ev.push({k:3,t:ets(x),x:x}));S.mch.forEach(x=>ev.push({k:6,t:ets(x),x:x}));S.bon.forEach(x=>ev.push({k:1,t:ets(x),x:x}));S.rech.forEach(x=>ev.push({k:2,t:ets(x),x:x}));S.ref.forEach(x=>ev.push({k:2,t:ets(x),x:x,r:1}));(S.can||[]).forEach(x=>{if(x.c>0)ev.push({k:4,t:x.t,x:x})});(S.cadj||[]).forEach(x=>ev.push({k:5,t:x.t,x:x}));(S.badj||[]).forEach(x=>ev.push({k:7,t:x.t||parseInt(String(x.id).slice(0,-3),36)||pd(x.date).getTime()+432e5,x:x}));
  S.rb.forEach((b,p)=>{if(b)ev.push({k:0,t:pd(b.d).getTime(),x:{p:p,amt:b.a}})});
  ev.sort((a,b)=>a.t-b.t||a.k-b.k);
@@ -4883,6 +4883,137 @@ window.vwGo=function(k){if(VIEW)return;var real=S,c;try{if(k==='gnv'){c=JSON.par
  try{apply()}catch(e){}tab='ini';render();toast(k==='gnv'?'⛽ Así lo ve alguien con GNV':'🌱 Así lo ve alguien nuevo')};
 window.vwOff=function(){if(!VIEW)return;S=VIEW.real;VIEW=null;FX=null;RQ=null;try{SMC=null}catch(e){}var b=$('#vwb');if(b)b.remove();document.body.classList.remove('vwon');try{PAYQ.length=0;PAY=null}catch(e){}hideM();try{apply()}catch(e){}render();toast('✅ De vuelta en tus datos');setTimeout(()=>{try{if(isOwn())crOpen()}catch(e){}},400)};
 var _aI70=addInc;addInc=function(){if(VIEW){MK=null;showM(`<div style="text-align:center"><div style="font-size:46px">👀</div><h1 class="mh">Estás en modo vista</h1><div class="mut" style="margin-bottom:12px">Este viaje no se va a guardar. Si es un viaje de verdad, sal y regístralo en tus datos.</div></div><button class="rpgo" onclick="vwOff()">Salir del modo vista</button><button class="nmno" onclick="hideM()">Seguir probando</button>`);return}return _aI70.apply(this,arguments)};
+})();
+</script>
+<script>
+/* v7.1 · Uber beta, colores por app y A cuenta solo en Callefy */
+(function(){
+var R2=x=>Math.round(x*100)/100;
+var MES=['ene','feb','mar','abr','may','jun','jul','ago','set','oct','nov','dic'],DSM=['dom','lun','mar','mié','jue','vie','sáb'];
+var DL=d=>DSM[d.getDay()]+' '+d.getDate();
+var UP=3;
+function APS(){S.apps=S.apps||null;return S.apps||{indrive:1,callefy:1,uber:0}}
+function uOn(){return!!APS().uber}
+function iOn(){return APS().indrive!==0}
+window.uOn=uOn;
+function ensure(){try{plFix()}catch(e){}if(!S.pl[UP])S.pl[UP]={n:'Uber',c:25};S.ubx=S.ubx||[]}
+ensure();
+function UC(){return dark()?'#f8fafc':'#111827'}
+function APC(p){return p===0?'#22c55e':p===1?'#a855f7':p===UP?UC():'#64748b'}
+function APT(p){return p===0?'#04210f':p===1?'#ffffff':p===UP?(dark()?'#0b0b0c':'#ffffff'):'#fff'}
+window.APC=APC;
+function car(c,w){return`<svg class="apcar" viewBox="0 0 64 36" width="${w||40}" height="${Math.round((w||40)*.57)}" aria-hidden="true"><path d="M8 24 L11 14 Q13 9 19 9 L41 9 Q46 9 49 13 L54 19 Q60 20 60 25 L60 27 Q60 29 58 29 L6 29 Q4 29 4 27 L4 26 Q4 24 8 24Z" fill="${c}" stroke="rgba(127,127,127,.45)" stroke-width=".8"/><path d="M15 15 L17 11.5 Q18 11 20 11 L29 11 L29 18 L14 18Z M32 11 L40 11 Q43 11 45 13.5 L48 18 L32 18Z" fill="#0f172a" opacity=".55"/><circle cx="17" cy="29" r="5.5" fill="#111827"/><circle cx="17" cy="29" r="2.4" fill="#cbd5e1"/><circle cx="48" cy="29" r="5.5" fill="#111827"/><circle cx="48" cy="29" r="2.4" fill="#cbd5e1"/><rect x="55" y="21" width="4" height="2.5" rx="1" fill="#fde68a"/></svg>`}
+window.apCar=car;
+PC[UP]=UC();
+
+var st=document.createElement('style');st.textContent=`
+#md .mc.tint{border:2px solid var(--ac)!important;box-shadow:0 0 0 1px var(--ac),0 18px 60px color-mix(in srgb,var(--ac) 30%,transparent)!important;transition:border-color .25s,box-shadow .25s}
+#md .tint .tfh b.apn{color:var(--ac);font-size:34px;letter-spacing:-.02em;line-height:1.05}
+#md .tint .tfs button.on{border-color:var(--ac)!important;background:color-mix(in srgb,var(--ac) 15%,transparent)!important;box-shadow:0 0 0 1px var(--ac)!important}
+#md .tint #tfp button.on{border-color:var(--apc)!important;background:color-mix(in srgb,var(--apc) 15%,transparent)!important;box-shadow:0 0 0 1px var(--apc)!important}
+#md .tint #tfp button{border-color:color-mix(in srgb,var(--apc) 55%,transparent)!important}
+#md .tint #tfp button b{color:var(--apc)}
+#md .tint #tfp .apcar{display:block;margin:0 auto 2px}
+#md .tint .tfgo{background:var(--ac)!important;color:var(--at)!important}
+#md .tint .tfr b{color:var(--ac)}
+#md .tint .tfa{border-bottom-color:var(--ac)!important}
+.tfu{display:none}
+.trf.up3 .tfq{display:none}
+.trf.up3 .tfab{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px;margin:6px 0 4px}.trf.up3 .tfab>*{min-width:0}
+.trf.up3 .tfab .tfa{margin:0!important;display:flex!important;flex-wrap:wrap;align-items:baseline;gap:4px;height:auto!important;min-height:0!important;border:1.5px solid color-mix(in srgb,var(--ac) 55%,transparent)!important;border-radius:18px;padding:6px 12px!important}
+.trf.up3 .tfab .tfa:before{content:'Cobraste';display:block;width:100%;font-size:12px;font-weight:700;opacity:.75}
+.trf.up3 .tfab .tfa span{font-size:26px!important;position:static!important;margin:0!important;transform:none!important}
+.trf.up3 .tfab .tfa input{flex:1;min-width:0;width:0!important;font-size:30px!important;height:auto!important;padding:0!important;margin:0!important;text-align:left!important;line-height:1.1!important}
+.trf.up3 #tfm~.mut{display:none}
+.tfu input{height:auto!important;line-height:1.1!important;font-size:30px!important;font-weight:800!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;-webkit-appearance:none;appearance:none}
+.trf.up3 .tfu{display:block;border:1.5px solid color-mix(in srgb,var(--ac) 55%,transparent);border-radius:18px;padding:6px 12px}
+.tfu small{display:block;font-size:12px;font-weight:700;opacity:.75}.tfu span{display:flex;align-items:baseline;gap:4px}.tfu input{flex:1;width:0;min-width:0;background:none;border:0;padding:0;margin:0;font:inherit;font-size:30px;font-weight:800;color:inherit;outline:none}.tfu b{font-size:22px}
+.tfun{display:none;font-size:12.5px;color:var(--mut);margin:2px 0 6px}.trf.up3 .tfun{display:block}
+#tfm button.hid{display:none!important}
+.tr2.apx{box-shadow:inset 4px 0 0 var(--apc)}.tr2.apx .tri .apcar{width:30px;height:auto}
+.ubc{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin:0 0 10px;border-radius:20px;border:1.5px solid color-mix(in srgb,var(--uc) 45%,transparent);background:color-mix(in srgb,var(--uc) 7%,transparent);color:inherit;font:inherit;text-align:left}
+.ubc .apcar{flex:none;width:44px;height:auto}.ubc span{flex:1;min-width:0;line-height:1.3}.ubc b{display:block;font-size:17px}.ubc small{font-size:12.5px;color:var(--mut)}.ubc em{font-style:normal;font-weight:800;font-size:13px;padding:7px 12px;border-radius:99px;background:var(--uc);color:var(--ut)}
+.apsp{margin:0 0 12px;padding:12px 14px;border-radius:20px;background:rgba(127,127,127,.08)}.apsp h3{margin:0 0 8px;font-size:15px}
+.apsb{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:0 0 10px;background:rgba(127,127,127,.15)}.apsb i{display:block;height:100%}
+.apsr{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:14px}.apsr .apcar{width:28px;height:auto}.apsr span{flex:1}.apsr small{color:var(--mut)}
+.apt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.apt button{padding:12px 6px;border-radius:18px;border:1.5px solid color-mix(in srgb,var(--apc) 55%,transparent);background:none;color:inherit;font:inherit}.apt button.on{background:color-mix(in srgb,var(--apc) 16%,transparent);box-shadow:0 0 0 1px var(--apc)}.apt b{display:block;color:var(--apc);font-size:14px}.apt small{font-size:11.5px;color:var(--mut)}.apt .apcar{display:block;margin:0 auto 3px}
+`;document.head.appendChild(st);
+
+/* ---------- saldo Uber ---------- */
+function ubSaldo(){if(!uOn())return 0;var s=+(S.ub0||0);S.inc.forEach(x=>{if((x.p||0)!==UP||(S.ubt0&&(x.t||0)<S.ubt0))return;var c=x.amt*rate(x);s+=x.m==='App'?x.amt-c:-c});(S.ubx||[]).forEach(x=>{s-=(+x.amt||0)+(+x.fee||0)});return R2(s)}
+window.ubSaldo=ubSaldo;
+function nextMon(){var d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));return d}
+function monTxt(){return'te llega el '+DL(nextMon())}
+
+/* ---------- formulario de viaje ---------- */
+function apList(){var L=[];if(iOn())L.push(0);if(uOn())L.push(UP);L.push(1);return L}
+function apSub(p){return p===UP?'beta':p===1?'comisión 0%':'comisión '+S.pl[0].c+'%'}
+function okM(p,m){return p===UP?(m==='App'||m==='Efectivo'):p===1?(m!=='App'):(m!=='App'&&m!=='Cuenta')}
+function defM(p){return p===UP?'App':'Plin'}
+var _fT71=fTrip;fTrip=function(){ensure();var L=apList();if(L.indexOf(TP)<0)TP=L[0];if(!okM(TP,TM))TM=defM(TP);var h=_fT71.apply(this,arguments);try{
+ h=h.replace(/<div class="tfs" id="tfp"[^>]*>[\s\S]*?<\/div>\s*<div id="tfc"/,`<div class="tfs" id="tfp" style="grid-template-columns:repeat(${L.length},minmax(0,1fr))">${L.map(p=>`<button type="button" data-v="${p}" class="${TP===p?'on':''} p${p}" style="--apc:${APC(p)}" onclick="trSet('p',${p})">${car(APC(p),40)}<b>${esc(S.pl[p].n)}</b><small>${apSub(p)}</small></button>`).join('')}</div>\n <div id="tfc"`);
+ h=h.replace(/<b>¿Cuánto cobraste\?<\/b>/,'<b class="apn" id="apn">'+esc(S.pl[TP].n)+'</b>').replace(/<small>Nuevo viaje<\/small>/,'<small>Nuevo viaje · ¿cuánto cobraste?</small>');
+ h=h.replace(/(<label class="tfa">[\s\S]*?<\/label>)/,`<div class="tfab">$1<label class="tfu"><small>Comisión</small><span><input id="ucm" type="number" inputmode="decimal" value="${S.pl[UP].c}" oninput="trPrev()" onfocus="this.select()"><b>%</b></span></label></div><div class="tfun">La comisión se queda con la última que usaste. Tócala si cambió.</div>`);
+ var i=h.indexOf('>',h.indexOf('id="tfm"'))+1;if(i>0)h=h.slice(0,i)+`<button type="button" data-v="App" class="${TM==='App'?'on':''}" onclick="trSet('m','App')"><span>💳</span><b>Con app</b><small>va a tu saldo Uber</small></button>`+h.slice(i)}catch(e){}return h};
+function tfSync(){var f=$('#md .trf'),mc=$('#md .mc');if(!f||!mc)return;var p=TP,c=APC(p);mc.classList.add('tint');mc.style.setProperty('--ac',c);mc.style.setProperty('--at',APT(p));f.classList.toggle('up3',p===UP);
+ var n=$('#apn');if(n)n.textContent=S.pl[p].n;var g=$('#md .tfgo');if(g)g.textContent='Registrar viaje de '+S.pl[p].n;
+ var tc=$('#tfc'),tz=$('#tfz');if(p===UP){if(tc)tc.style.display='none';if(tz)tz.style.display='none'}
+ var B=[...document.querySelectorAll('#tfm button')],vis=B.filter(b=>{var ok=okM(p,b.dataset.v);b.classList.toggle('hid',!ok);return ok});var tm=$('#tfm');if(tm)tm.style.gridTemplateColumns='repeat('+vis.length+',1fr)';
+ var pl=B.find(b=>b.dataset.v==='Plin');if(pl){var s=pl.querySelector('small');if(s)s.textContent='al toque'}
+ var ef=B.find(b=>b.dataset.v==='Efectivo');if(ef){var s2=ef.querySelector('small');if(s2)s2.textContent=p===UP?'en tu mano':'te pregunto el vuelto'}}
+var _oA71=openAdd;openAdd=function(k){var r=_oA71.apply(this,arguments);if(k==='trip')setTimeout(tfSync,0);return r};
+new MutationObserver(()=>{var f=$('#md .trf');if(f&&!f.dataset.sy){f.dataset.sy=1;tfSync();trPrev()}}).observe($('#md'),{childList:true,subtree:true});
+var _tS71=trSet;trSet=function(k,v){if(k==='p'){TP=v;if(!okM(v,TM)){TM=defM(v);document.querySelectorAll('#tfm button').forEach(b=>b.classList.toggle('on',b.dataset.v===TM));if(TM!=='Cuenta'){var c=$('#ctab');if(c)c.style.display='none';['tfp','tfc','tfz'].forEach(x=>{var e=$('#'+x);if(e)e.style.opacity=''})}}var r=_tS71.call(this,k,v);tfSync();trPrev();return r}
+ if(k==='m'&&TP===UP&&$('#md .trf')){TM=v;document.querySelectorAll('#tfm button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));trPrev();if(num('#amt')>0)trGo();return}
+ return _tS71.apply(this,arguments)};
+function ucmV(){var e=$('#ucm');var v=e?parseFloat(e.value):S.pl[UP].c;return isNaN(v)?NaN:v}
+var _tP71=trPrev;trPrev=function(){if(TP!==UP)return _tP71.apply(this,arguments);var a=num('#amt'),e=$('#tfr');if(!e)return;var r=ucmV();if(!a||isNaN(r)){e.className='tfr';e.textContent='Escribe cuánto cobraste y la comisión';return}
+ var c=R2(a*r/100),q=R2(a-c);e.className='tfr on';e.innerHTML=TM==='Efectivo'?`Recibiste <b>${fmt(a)}</b> en la mano<br>Uber te descuenta ${fmt(c)} de tu saldo · te quedan ${fmt(q)}`:`Te quedan <b>${fmt(q)}</b> · Uber se queda ${fmt(c)}<br>💳 Va a tu saldo Uber · ${monTxt()}`+(r>35?'<br>⚠️ Más de 35 %: revisa lo que te mostró Uber':'')};
+var UCOK=0;
+var _tG71=trGo;trGo=function(){if(TP!==UP)return _tG71.apply(this,arguments);var a=num('#amt'),r=ucmV();if(!a){toast('⚠️ Escribe cuánto cobraste');$('#amt')&&$('#amt').focus();return}if(isNaN(r)||r<0||r>60){toast('⚠️ Pon la comisión entre 0 y 60 %');$('#ucm')&&$('#ucm').focus();return}
+ if(r>35&&!UCOK){UCOK=1;toast('⚠️ Comisión de '+r+' %. Si es correcta, toca otra vez');setTimeout(()=>UCOK=0,6000);return}UCOK=0;
+ S.pl[UP].c=r;var n=S.inc.length;addInc(UP,TM==='Efectivo'?'Efectivo':'App');if(S.inc.length>n){var x=S.inc[S.inc.length-1];x.uc=r;x.ct='r';SMC=null;save();render()}};
+var _tR71=tripRow;tripRow=function(x){var h=_tR71.apply(this,arguments);try{var p=x.p||0;h=h.replace('<div class="tr2 ','<div style="--apc:'+APC(p)+'" class="tr2 apx ').replace('<span class="tri">🚗</span>','<span class="tri">'+car(APC(p),30)+'</span>');
+ if(p===UP&&x.m==='App')h=h.replace(/💵 Efectivo ⇄/,'💳 App ⇄')}catch(e){}return h};
+var _tM71=tripM;tripM=function(i){var x=S.inc.find(z=>z.id===i);if(x&&(x.p||0)===UP){var s0=snap('inc',i);x.m=x.m==='App'?'Efectivo':'App';LGs('inc',i,s0,'pago Uber → '+x.m);save();render();toast(x.m==='App'?'💳 Ahora con app · va a tu saldo Uber':'💵 Ahora en efectivo');return}return _tM71.apply(this,arguments)};
+var _dpD71=dpData;dpData=function(d){var o=_dpD71.apply(this,arguments);try{(o.I||[]).forEach(it=>{var m=String(it.ed||'').match(/dpEdit\('inc','([^']+)'\)/);if(!m)return;var x=S.inc.find(z=>z.id===m[1]);if(!x)return;var p=x.p||0;it.col=APC(p);if(p===UP&&x.m==='App')it.s=String(it.s).replace('💵 Efectivo','💳 Con app · saldo Uber')})}catch(e){}return o};
+
+/* ---------- billetera e inicio ---------- */
+var _wR71=wRow;wRow=function(){var h=_wR71.apply(this,arguments);if(!uOn()||!wOn())return h;return h.replace('<button class="pg" onclick="openTj()">','<button onclick="goS(\'bil\')"><span>'+car(UC(),22)+'</span><b>'+fmt(ubSaldo())+'</b><small>en Uber</small></button><button class="pg" onclick="openTj()">')};
+function ubCard(){if(!uOn())return'';var v=ubSaldo();return`<button class="ubc" style="--uc:${UC()};--ut:${APT(UP)}" onclick="ubDep()">${car(UC(),44)}<span><small>Tu saldo en Uber</small><b>${v<0?'Le debes '+fmt(-v):fmt(v)}</b><small>${v<0?'se descuenta de tus próximos viajes con app':monTxt()}</small></span><em>💸 Me depositó</em></button>`}
+var _sB71=secBil;secBil=function(){var h=_sB71.apply(this,arguments);if(!uOn())return h;var c=ubCard(),i=h.indexOf('<div class="prsw">');return i>-1?h.slice(0,i)+c+h.slice(i):c+h};
+window.UBD=null;
+window.ubDep=function(){var v=Math.max(0,ubSaldo()),M=PMS();UBD={a:String(v),m:M.indexOf('Plin')>=0?'Plin':M[0],ad:new Date().getDay()!==1?1:0};ubR()};
+function ubR(){var U=UBD,M=PMS(),v=ubSaldo();MK=null;showM(`<div class="ptx"><div class="pth"><span style="width:64px">${car(UC(),64)}</span><div><small>Saldo en Uber ${fmt(v)}</small><b>Uber me depositó</b></div></div>
+ <div class="tfa"><span>S/</span><input id="uba" type="number" inputmode="decimal" value="${U.a}" oninput="UBD.a=this.value"></div>
+ <div class="pgst">¿A dónde te llegó?</div><div class="ptm">${M.map(m=>`<button class="${U.m===m?'on':''}" onclick="UBD.a=$('#uba').value;UBD.m='${m}';ubR()"><span>${WIC[m]||'💵'}</span><b>${m==='Efectivo'?'Lo retiré':m}</b></button>`).join('')}</div>
+ <div class="pgst">¿Cómo fue?</div><div class="prsc"><button class="${U.ad?'g':'on'}" onclick="UBD.a=$('#uba').value;UBD.ad=0;ubR()">📅 El del lunes<br><small>gratis</small></button><button class="${U.ad?'on':'g'}" onclick="UBD.a=$('#uba').value;UBD.ad=1;ubR()">⚡ Retiro adelantado<br><small>te cobran S/ 1</small></button></div>
+ ${U.ad?'<div class="mut" style="font-size:12.5px;margin:6px 0 0">Te cobran S/ 1. Si esperas al lunes, es gratis.</div>':''}
+ <button class="tfgo" style="margin-top:12px" onclick="ubGo()">✓ Registrar depósito</button><button class="tfx" onclick="UBD=null;S.ubw=today();save();hideM()">Todavía no me llega</button></div>`)}
+window.ubR=ubR;
+window.ubGo=function(){var U=UBD;if(!U)return;var e=$('#uba');if(e)U.a=e.value;var a=R2(parseFloat(U.a)||0);if(!(a>0)){toast('⚠️ Escribe el monto');return}var fee=U.ad?1:0,t=Date.now();
+ S.ubx.push({id:id(),t:t,date:today(),amt:a,fee:fee,m:U.m});if(wOn())S.wal.mv.push({id:id(),ts:t,k:'ub',m:U.m,h:a,l:'🖤 Depósito de Uber'+(fee?' · adelantado':'')});S.ubw=today();UBD=null;save();hideM();render();toast('💸 '+fmt(a)+' de Uber a tu '+U.m)};
+var _sL71=stkList;stkList=function(){var A=_sL71.apply(this,arguments);try{if(uOn()){var v=ubSaldo(),d=new Date().getDay();
+ if(v<-.004)A.push({k:'ubn',r:'banco',lv:1,t:'Le debes '+fmt(-v)+' a Uber',d:'Hiciste más viajes en efectivo. Se descuenta de tus próximos viajes con app.',a:[['🖤 Ver saldo Uber',"goS('bil')"]]});
+ else if((d===1||d===2)&&v>.004&&!(S.ubw&&S.ubw>=wkStart(0)))A.push({k:'ubd',r:'banco',lv:1,t:'¿Ya te cayó el depósito de Uber?',d:'Tu saldo en Uber es '+fmt(v)+'.',a:[['✅ Sí, me llegó','ubDep()'],['Todavía no',"S.ubw=today();save();render()"]]})}}catch(e){}return A};
+var _sc71=saldoCrit;saldoCrit=function(){if(!iOn())return null;return _sc71.apply(this,arguments)};
+var _bo71=botOn;botOn=function(){if(!iOn())return false;return _bo71.apply(this,arguments)};
+
+/* ---------- reportes: por app ---------- */
+function apSplit(a,b,lb){var T={},C={};S.inc.forEach(x=>{if(x.date<a||x.date>b||x.m==='Cuenta')return;var p=x.p||0,c=x.amt*rate(x);T[p]=(T[p]||0)+x.amt-c;C[p]=(C[p]||0)+c});var P=Object.keys(T).map(Number).filter(p=>T[p]>.004).sort((x,y)=>T[y]-T[x]);if(!P.length)return'';var tot=P.reduce((s,p)=>s+T[p],0);
+ return`<div class="apsp"><h3>🚗 Por app · ${lb}</h3><div class="apsb">${P.map(p=>`<i style="width:${T[p]/tot*100}%;background:${APC(p)}"></i>`).join('')}</div>${P.map(p=>`<div class="apsr">${car(APC(p),28)}<span><b>${esc((S.pl[p]||{}).n||'')}</b> ${fmt(T[p])}</span><small>${C[p]>.004?'comisión '+fmt(C[p]):'sin comisión'}</small></div>`).join('')}</div>`}
+var _sR71=secRep;secRep=function(){var h=_sR71.apply(this,arguments);try{var t=today(),c;if(RVP==='sem')c=apSplit(wkStart(0),t,'esta semana');else if(RVP==='ano')c=apSplit(t.slice(0,4)+'-01-01',t,'este año');else c=apSplit(t.slice(0,7)+'-01',t,'este mes');var k=rvTabs();if(c&&h.indexOf(k)===0)h=k+c+h.slice(k.length);else if(c)h=c+h}catch(e){}return h};
+
+/* ---------- mis apps y anuncio ---------- */
+window.MA=null;
+window.appsOpen=function(fromAd){var a=APS();MA={indrive:a.indrive!==0?1:0,uber:a.uber?1:0,callefy:1,ad:fromAd};maR()};
+function maR(){var L=[['indrive',0,'InDrive'],['uber',UP,'Uber'],['callefy',1,'Callefy']];MK=null;showM(`<h1 class="mh">🚗 Mis apps</h1><div class="mut" style="text-align:center;margin-bottom:6px">Solo te muestro lo de las apps que uses.</div><div class="apt">${L.map(x=>`<button class="${MA[x[0]]?'on':''}" style="--apc:${APC(x[1])}" ${x[0]==='callefy'?'':`onclick="MA['${x[0]}']=MA['${x[0]}']?0:1;maR()"`}>${car(APC(x[1]),40)}<b>${x[2]}</b><small>${x[0]==='callefy'?'calle · siempre':MA[x[0]]?'✓ la uso':'no la uso'}${x[0]==='uber'?' · beta':''}</small></button>`).join('')}</div>${MA.uber&&!uOn()?`<label class="fl2">¿Cuánto tienes ahorita en tu saldo de Uber?<input id="ub0" type="number" inputmode="decimal" placeholder="0"></label>`:''}<button class="tfgo" onclick="maOk()">Guardar</button><button class="tfx" onclick="MA=null;hideM()">Cancelar</button>`)}
+window.maR=maR;
+window.maOk=function(){var m=MA;if(!m)return;var was=uOn(),e=$('#ub0');S.apps={indrive:m.indrive,callefy:1,uber:m.uber,asked:1};if(m.uber&&!was){S.ub0=e?R2(parseFloat(e.value)||0):0;S.ubt0=Date.now()}MA=null;save();hideM();render();toast(m.uber&&!was?'🖤 ¡Uber activado! Ya aparece al registrar viajes':'🚗 Apps guardadas')};
+var _aj71=secAj;secAj=function(){var h=_aj71.apply(this,arguments),k='<div class="ajg"><div class="ajgt">💡 Ayuda</div>',r=ajRow('🚗','#22c55e','Mis apps',[iOn()?'InDrive':'',uOn()?'Uber':'','Callefy'].filter(Boolean).join(' · '),'','appsOpen()');return h.indexOf(k)>-1?h.replace(k,'<div class="ajg"><div class="ajgt">🚗 Apps</div>'+r+'</div>'+k):h};
+var _fsA71=fsApps;fsApps=function(){var r=_fsA71.apply(this,arguments);try{if(!S.apps){S.apps={indrive:1,callefy:1,uber:0,asked:1};save()}var g=$('#md .mc');if(g&&!$('#md .fsub'))g.insertAdjacentHTML('beforeend',`<button class="g fsub" style="width:100%;margin-top:8px" onclick="hideM();setTimeout(()=>appsOpen(),250)">🖤 ¿Trabajas con Uber? Toca aquí · beta</button>`)}catch(e){}return r};
+window.ubAd=function(){if(S.apps&&S.apps.asked)return;MK=null;showM(`<div style="text-align:center"><div class="avbig" style="width:86px;margin:0 auto">${CONF('coach','ok')}</div><div style="display:inline-block;margin:6px 0 4px;padding:4px 12px;border-radius:99px;background:rgba(127,127,127,.14);border:1px solid rgba(127,127,127,.4);font-weight:800;font-size:12px">🆕 NUEVO · BETA</div><h1 class="mh" style="margin:4px 0 6px">¡Llegó Uber a Monffussio!</h1><div class="mut" style="margin-bottom:12px;line-height:1.45">Ahora puedo llevar tus viajes de Uber: tu saldo en Uber, la comisión de cada viaje y el depósito de los lunes.</div><div style="width:110px;margin:0 auto 6px">${car(UC(),110)}</div><b style="font-size:20px;display:block;margin:6px 0 12px">¿Trabajas con Uber?</b></div><button class="tfgo" style="background:${UC()};color:${APT(UP)}" onclick="S.apps={indrive:1,callefy:1,uber:0,asked:1};save();hideM();setTimeout(()=>{MA={indrive:1,uber:1,callefy:1};maR()},260)">✅ Sí, activar Uber</button><button class="nmno" style="margin-top:8px" onclick="S.apps={indrive:1,callefy:1,uber:0,asked:1};save();hideM();toast('👍 Listo. Si un día usas Uber, actívalo en Ajustes · Mis apps')">No, no uso Uber</button><div class="mut" style="text-align:center;font-size:12px;margin-top:6px">Puedes cambiarlo cuando quieras en Ajustes · Mis apps</div>`)};
+setTimeout(function adT2(){try{if(S.apps&&S.apps.asked)return;if(S.demo||!(S.inc||[]).length)return;var md=$('#md');if((md&&md.style.display==='flex')||(typeof vwOn==='function'&&vwOn())||$('#mfg')){setTimeout(adT2,4000);return}ubAd()}catch(e){}},4500);
 })();
 </script>
 </body></html>
