@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="12 dic 2026 · v6.9.2">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="12 dic 2026 · v6.9.3">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -4299,7 +4299,7 @@ var hCap=d=>(d.hist||[]).reduce((t,h)=>t+(+h[1]||0),0);
 var hMora=d=>(d.hist||[]).reduce((t,h)=>t+((h[2]&&+h[2].m)||0),0);
 window.dPre=function(d){return Math.max(0,R2(d.paid-hCap(d)))};
 window.dInt=function(d){if(!(d.lent>0))return null;var c=R2((d.total||0)+(d.moraPaid||0)-d.lent);return{v:c,p:d.lent>0?Math.round(c/d.lent*100):0,ap:!!d.lap}};
-var urgC=d=>{if(rem(d)<=.004)return'#22c55e';var n=dl(d.due);return n<0?'#ef4444':n<=7?'#f59e0b':'#22c55e'};
+var urgC=d=>{if(rem(d)<=.004)return'#22c55e';var n=dl(d.due);return n<0?'#ef4444':n<=7?'#f59e0b':'#8b5cf6'};
 
 var st=document.createElement('style');st.textContent=`
 .v9{text-align:left}
@@ -4347,11 +4347,11 @@ dDetail=function(d){var r=rem(d),n=dl(d.due),x=dly(d),g=dGrp(d),C=DGN[g][2],U=d.
  var big=paid?`<div class="v9f ok"><b>🎉 ¡Deuda terminada!</b><em>Pagaste <b>${fmt(d.paid)}</b></em></div>`
   :`<div class="v9f"><small>Te falta</small><b data-cu="${R2(r)}">${fmt(r)}</b><em>Pagaste <b>${fmt(d.paid)}</b> de ${fmt(d.total)}</em></div>`;
  var path='';
- var nLate=0;if(d.mode==='cuota'&&d.n>0){var pre=kOf(d,dPre(d)),cells=[];
+ var nLate=0;if(d.mode==='cuota'&&d.n>0){var pre=preK(d),cells=[];
   for(var j=0;j<d.n;j++){var dt=j===k?d.due:nd(d.due,d.f||'m',j-k),x2=pd(dt),lb=(d.f||'m')==='m'?MES[x2.getMonth()]+(x2.getFullYear()!==pd(today()).getFullYear()&&x2.getMonth()===0?' '+String(x2.getFullYear()).slice(2):''):x2.getDate()+' '+MES[x2.getMonth()];
    var lt=!paid&&j>=k&&dl(dt)<0,cl=(j<k?(j<pre?'pre':'pd'):j===k?'cur':'')+(lt?' late':''),tb=d.tbd&&d.tbd.j===j;if(lt)nLate++;
    cells.push(`<div class="v9s ${cl}" style="--i:${Math.min(j,24)}" ${j===k?'id="v9cur"':''}><small>${lb}</small><i>${j<k?'✓':j+1}</i><b>${tb?'¿?':fmt(cAt(d,j)).replace('S/ ','')}</b></div>`)}
-  path=`<div class="v9r" style="--uc:${U};--gl:${GL}">${cells.join('')}</div><div class="v9lg">${pre?'<span><u style="background:rgba(127,127,127,.5)"></u>Antes de Monffussio</span>':''}${k>pre?`<span><u style="background:${U}"></u>Pagadas aquí</span>`:''}${nLate?'<span><u style="background:#ef4444"></u>Atrasadas</span>':''}${!paid&&!nLate?`<span><u style="background:${GL}"></u>Toca ahora</span>`:''}</div>`}
+  path=`<div class="v9r" style="--uc:${U};--gl:${GL}">${cells.join('')}</div><div class="v9lg">${pre?'<span><u style="background:rgba(127,127,127,.5)"></u>Antes de Monffussio</span>':''}${k>pre?`<span><u style="background:#22c55e"></u>Pagadas aquí</span>`:''}${nLate?'<span><u style="background:#ef4444"></u>Atrasadas</span>':''}${!paid&&!nLate?`<span><u style="background:#8b5cf6"></u>Toca ahora</span>`:''}</div>`}
  else{var p=d.total>0?Math.min(1,d.paid/d.total):0,on=Math.round(p*12);path=`<div class="v9g" style="--uc:${U}">${Array.from({length:12},(_,j)=>`<i class="${j<on?'on':''}" style="--i:${j}"></i>`).join('')}</div><div class="v9gl"><span>${Math.round(p*100)} % pagado</span><span>${paid?'':d.mode==='diario'?'Terminas el '+FDL(d.due):'Hasta el '+FDL(d.due)}</span></div>`}
  var it=dInt(d),K=[];
  if(!paid){if(d.mode==='cuota')K.push([isTj(d)?'Esta cuota':'Cuota',fmt(cAt(d,k))]);else if(d.mode==='diario')K.push(['Al día',fmt(d.daily||0)]);K.push(['Separa',fmt(x)+'/día'])}
@@ -4393,7 +4393,7 @@ window.paidRep=function(){var L=S.debts.filter(d=>(d.paid||0)>.004||(d.moraPaid|
  ${ni?`<div class="mut" style="font-size:12px;margin:-4px 2px 6px">Intereses de ${ni} ${ni===1?'deuda':'deudas'}: lo que pagas en total menos lo que te prestaron.</div>`:''}${sinL?`<div class="mut" style="font-size:12px;margin:0 2px 6px">💡 ${sinL===1?'1 deuda no tiene':sinL+' deudas no tienen'} el monto prestado. Ponlo en Editar para saber sus intereses.</div>`:''}
  ${tp.length>1?`<div class="pdt">Por tipo</div><div class="pdsp" style="height:12px">${tp.map(t=>`<i style="flex:${T[t]||.01};background:${TC[t]||'#64748b'}"></i>`).join('')}</div><div class="v9lg" style="justify-content:flex-start;margin:0 2px">${tp.map(t=>`<span><u style="background:${TC[t]||'#64748b'}"></u>${esc(t)} <b style="color:var(--tx)">${fmt(T[t])}</b></span>`).join('')}</div>`:''}
  <div class="pdt">Deuda por deuda</div><div class="pdl">${L.length?L.sort((a,b)=>(b.paid+(b.moraPaid||0))-(a.paid+(a.moraPaid||0))).map(d=>{var it=dInt(d),p=d.total>0?Math.min(100,d.paid/d.total*100):0,c=d.col||'#64748b';return`<div class="pdi" style="--c:${c}" onclick="hideM();setTimeout(()=>debOpen('${d.id}'),240)"><div><b>${esc(d.name.replace(' (ejemplo)',''))}</b><small>${esc(d.t||'Deuda')} · ${Math.round(p)} % de ${fmt(d.total)}</small><u><i style="width:${p}%"></i></u></div><em>${fmt(R2(d.paid+(d.moraPaid||0)))}${it?`<small class="in"><br>intereses ${it.ap?'≈ ':''}${fmt(it.v)}</small>`:''}</em></div>`}).join(''):'<div class="mut">Aún no has pagado ninguna deuda.</div>'}</div></div>`)};
-var _sDb91=secDeb;secDeb=function(){var h=_sDb91.apply(this,arguments);try{if(!S.debts.length)return h;var t=S.debts.reduce((s,d)=>s+(d.paid||0)+(d.moraPaid||0),0);var b=`<button class="dpb" onclick="paidRep()"><span>🧾</span><div><b>Lo que has pagado en deudas</b><small>Antes y con Monffussio, mora e intereses</small></div><b>${fmt(R2(t))}</b><i>›</i></button>`;
+var _sDb91=secDeb;secDeb=function(){var h=_sDb91.apply(this,arguments);try{var AL=window.DALL||S.debts;if(!AL.length)return h;var t=AL.reduce((s,d)=>s+(d.paid||0)+(d.moraPaid||0),0);var b=`<button class="dpb" onclick="paidRep()"><span>🧾</span><div><b>Lo que has pagado</b><small>Tu muro de deudas liquidadas y todo lo que pagaste</small></div><b>${fmt(R2(t))}</b><i>›</i></button>`;
  var r=h.replace(/(<div class="dsum">[\s\S]*?<\/em><\/div><\/div>)/,'$1'+b);return r===h?b+h:r}catch(e){return h}};
 })();
 </script>
@@ -4455,6 +4455,75 @@ var _aD92=addDebt;addDebt=function(){var e=$('#dd'),keep=e?e.value:null;try{if(P
 var _pv92=prev;prev=function(){_pv92.apply(this,arguments);try{if(PM!=='cuota')return;var el=$('#pv');if(!el||!$('.nf'))return;var c=num('#dc'),n=Math.round(num('#dnn')),k=Math.round(num('#dk')),f=($('#df')||{}).value||'m',d0=($('#dd')||{}).value;if(!(c&&n&&d0))return;
  var nx=addP(d0,f,k),late=0;for(var j=k;j<n;j++){if(dl(addP(d0,f,j))>=0)break;late++}
  el.innerHTML='✅ Cuota de '+fmt(c)+' × '+n+' = '+fmt(c*n)+(k?' · ya pagaste '+k:'')+(k<n?' · '+(late?'<b style="color:#f87171">te atrasaste desde el '+FDL(nx)+' · debes '+(late===1?'1 cuota':late+' cuotas')+'</b>':'próxima el '+FDL(nx)):'');el.style.display=''}catch(x){}};
+})();
+</script>
+<script>
+/* v6.9.3 · colores fijos en el camino, antes de Monffussio exacto, un solo lugar para lo que has pagado */
+(function(){
+var R2=x=>Math.round(x*100)/100;
+var MES=['ene','feb','mar','abr','may','jun','jul','ago','set','oct','nov','dic'];
+var FDL=d=>{if(!d)return'';var x=pd(d);return x.getDate()+' '+MES[x.getMonth()]+' '+x.getFullYear()};
+var hCap=d=>(d.hist||[]).reduce((t,h)=>t+(+h[1]||0),0);
+window.preK=function(d){if(d.mode!=='cuota')return 0;var j=d.k||0,left=hCap(d);while(j>0&&left>cAt(d,j-1)*.5){left-=cAt(d,j-1);j--}return j};
+window.dPre=function(d){if(d.mode==='cuota')return R2(Math.min(d.paid,cSum(d,preK(d))));return Math.max(0,R2(d.paid-hCap(d)))};
+var fin=d=>d.fin||((d.hist||[]).length?d.hist[d.hist.length-1][0]:d.due)||today();
+
+var st=document.createElement('style');st.textContent=`
+.v9s.pd{background:rgba(34,197,94,.16)!important;border-color:transparent!important}.v9s.pd i{background:#22c55e!important;color:#fff!important}
+.v9s.cur:not(.late){--gl:#8b5cf6;border:2px solid #8b5cf6!important;background:rgba(139,92,246,.15)!important}.v9s.cur:not(.late) i{background:#8b5cf6!important;color:#fff!important}
+.mw{text-align:left}.mwh{text-align:center;margin-bottom:12px}.mwh small{display:block;font-size:12.5px;font-weight:700;color:var(--mut)}.mwh>b{display:block;font-size:clamp(34px,11vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.1}.mwh em{display:inline-block;margin-top:6px;padding:5px 12px;border-radius:99px;background:rgba(34,197,94,.14);color:#4ade80;font-style:normal;font-size:13px;font-weight:800}
+.mwg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mwc{position:relative;overflow:hidden;padding:12px 12px 10px;border-radius:18px;color:#fff;text-align:left;min-height:104px;background:linear-gradient(150deg,var(--c),color-mix(in srgb,var(--c) 40%,#05070b));border:0;box-shadow:0 6px 16px color-mix(in srgb,var(--c) 25%,transparent);animation:v9pop .45s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i)*70ms)}
+.mwc small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.85}.mwc b{display:block;font-size:16px;line-height:1.15;margin:2px 0 4px;word-break:break-word}.mwc em,.mwc span{padding-right:58px}.mwc em{display:block;font-style:normal;font-size:15px;font-weight:800}.mwc span{display:block;font-size:11px;opacity:.85}
+.mwc i{position:absolute;right:-4px;bottom:12px;transform:rotate(-14deg);padding:3px 9px;border:2.5px solid rgba(255,255,255,.9);border-radius:8px;font-style:normal;font-size:12px;font-weight:900;letter-spacing:.08em;color:#fff;background:rgba(22,163,74,.55);animation:mwst .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*70ms + .25s)}@keyframes mwst{from{opacity:0;transform:rotate(-14deg) scale(2.2)}}
+.mwe{padding:14px;border-radius:18px;border:1.5px dashed var(--bd);text-align:center;font-size:13px;color:var(--mut)}
+.mwadd{display:block;width:100%;margin:10px 0 2px;min-height:48px!important;border-radius:16px!important;background:transparent;border:1.5px dashed #22c55e;color:var(--tx);font-weight:800;font-size:14px}
+.mwq{display:grid;gap:8px;margin-top:8px}.mwq button{display:flex;align-items:center;gap:12px;width:100%;min-height:58px!important;padding:10px 14px;border-radius:18px!important;background:var(--card);border:1.5px solid var(--bd);color:var(--tx);text-align:left}.mwq button span{font-size:22px}.mwq button b{display:block;font-size:15px}.mwq button small{display:block;font-size:12px;color:var(--mut);font-weight:600}.mwq button.bad{border-color:rgba(239,68,68,.5)}.mwq button.bad b{color:#f87171}
+@media (prefers-reduced-motion:reduce){.mwc,.mwc i{animation:none}}
+`;document.head.appendChild(st);
+
+/* ---------- la lista de deudas ya no repite las pagadas: viven en tu muro ---------- */
+var _sDb93=secDeb;secDeb=function(){var all=S.debts;window.DALL=all;S.debts=all.filter(d=>rem(d)>.004);var h;try{h=_sDb93.apply(this,arguments)}finally{S.debts=all;window.DALL=null}return h};
+
+/* ---------- lo que has pagado: un solo lugar para todo ---------- */
+window.paidRep=function(){var A=S.debts,D=A.filter(d=>rem(d)<=.004&&(d.total||0)>0),O=A.filter(d=>rem(d)>.004);
+ var app=0,pre=0,mo=0,iv=0,ni=0,nL=0;A.forEach(d=>{app+=hCap(d);pre+=dPre(d);mo+=d.moraPaid||0;var it=dInt(d);if(it){iv+=it.v;ni++;if(it.ap)nL++}});
+ var tot=R2(app+pre+mo),lib=R2(D.reduce((t,d)=>t+(d.total||0),0)),sinL=A.filter(d=>!(d.lent>0)&&d.t!=='Mini deuda').length;
+ var T={};A.forEach(d=>{var t=d.t||'Deuda';T[t]=(T[t]||0)+(d.paid||0)+(d.moraPaid||0)});var tp=Object.keys(T).filter(t=>T[t]>.004).sort((a,b)=>T[b]-T[a]),TC={'Préstamo':'#3b82f6','Tarjeta':'#8b5cf6','Deuda':'#06b6d4','Renta':'#f59e0b','Servicio':'#22c55e','Mini deuda':'#ec4899'};
+ var ph=D.length>=5?'¡Eres una máquina de liquidar deudas!':D.length>=2?'Mira todo lo que ya cerraste. Tu esfuerzo sí vale.':D.length===1?'Tu primera deuda liquidada. Vamos por la siguiente.':'Aquí van a ir apareciendo las deudas que termines.';
+ MK=null;showM(`<div class="mw"><div class="mwh"><div class="avbig" style="width:60px;margin:0 auto 4px">${typeof CONF==='function'?CONF('banco','ask'):''}</div><small>Lo que has pagado</small><b>${fmt(tot)}</b>${D.length?`<em>🔓 Te liberaste de ${D.length===1?'1 deuda':D.length+' deudas'} · ${fmt(lib)}</em>`:''}<div class="mut" style="margin-top:8px;font-size:12.5px">${ph}</div></div>
+ ${tot>0?`<div class="pdsp">${[[app,'#2dd4bf'],[pre,'#94a3b8'],[mo,'#f59e0b']].filter(z=>z[0]>.004).map(z=>`<i style="flex:${z[0]};background:${z[1]}"></i>`).join('')}</div>`:''}
+ <div class="pdg"><div><small>🐵 Con Monffussio</small><b>${fmt(app)}</b></div><div><small>⏮️ Antes de Monffussio</small><b>${pre>0?'≈ ':''}${fmt(pre)}</b></div><div><small>⏰ Mora pagada</small><b>${fmt(mo)}</b></div><div class="in"><small>💸 Intereses en total</small><b>${ni?(nL?'≈ ':'')+fmt(iv):'—'}</b></div></div>
+ ${sinL?`<div class="mut" style="font-size:12px;margin:-4px 2px 6px">💡 ${sinL===1?'1 deuda no tiene':sinL+' deudas no tienen'} el monto prestado. Ponlo en Editar para saber sus intereses.</div>`:''}
+ <div class="pdt">🏁 Muro de deudas liquidadas</div>${D.length?`<div class="mwg">${D.sort((a,b)=>fin(b)>fin(a)?1:-1).map((d,i)=>`<button class="mwc" style="--c:${d.col||'#22c55e'};--i:${Math.min(i,12)}" onclick="hideM();setTimeout(()=>debOpen('${d.id}'),240)"><i>PAGADA</i><small>${esc(d.t||'Deuda')}</small><b>${esc(d.name.replace(' (ejemplo)',''))}</b><em>${fmt(R2((d.total||0)+(d.moraPaid||0)))}</em><span>Terminaste el ${FDL(fin(d))}</span></button>`).join('')}</div>`:'<div class="mwe">Todavía no terminas ninguna deuda aquí. Cuando pagues la última cuota, aparece en tu muro con su sello.</div>'}
+ <button class="mwadd" onclick="oldOpen()">➕ Agregar una deuda que ya pagué antes</button>
+ ${O.length?`<div class="pdt">🛣️ Deudas en camino</div><div class="pdl">${O.sort((a,b)=>(b.paid+(b.moraPaid||0))-(a.paid+(a.moraPaid||0))).map(d=>{var it=dInt(d),p=d.total>0?Math.min(100,d.paid/d.total*100):0,c=d.col||'#64748b';return`<div class="pdi" style="--c:${c}" onclick="hideM();setTimeout(()=>debOpen('${d.id}'),240)"><div><b>${esc(d.name.replace(' (ejemplo)',''))}</b><small>${esc(d.t||'Deuda')} · ${Math.round(p)} % de ${fmt(d.total)}</small><u><i style="width:${p}%"></i></u></div><em>${fmt(R2(d.paid+(d.moraPaid||0)))}${it?`<small class="in"><br>intereses ${it.ap?'≈ ':''}${fmt(it.v)}</small>`:''}</em></div>`}).join('')}</div>`:''}
+ ${tp.length>1?`<div class="pdt">Por tipo</div><div class="pdsp" style="height:12px">${tp.map(t=>`<i style="flex:${T[t]};background:${TC[t]||'#64748b'}"></i>`).join('')}</div><div class="v9lg" style="justify-content:flex-start;margin:0 2px">${tp.map(t=>`<span><u style="background:${TC[t]||'#64748b'}"></u>${esc(t)} <b style="color:var(--tx)">${fmt(T[t])}</b></span>`).join('')}</div>`:''}</div>`)};
+
+/* ---------- agregar una deuda que ya pagué ---------- */
+var OQ=null;
+window.oldOpen=function(){OQ={t:'Préstamo',lap:true,col:PAL[(S.debts.length+3)%PAL.length]};MK=null;
+ showM(`<div class="de" style="--c:#22c55e"><div class="deh"><span class="dei">🏁</span><div><small>Deuda que ya pagué</small><b>Súmala a tu muro</b></div></div>
+ <div class="mut" style="margin:-6px 0 4px">Solo para tu historial. No toca tu billetera ni tus metas del día.</div>
+ <div class="del">¿A quién o qué era?</div><input class="den" id="oqn" placeholder="Ej: Caja Arequipa, la moto">
+ <div class="del">Tipo</div><div class="dech" id="oqt">${NFT.map(x=>`<button type="button" class="${x[1]==='Préstamo'?'on':''}" onclick="OQ.t='${x[1]}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))">${x[0]} ${x[1]}</button>`).join('')}</div>
+ <div class="del">¿Cuánto pagaste en total?</div><label class="dem"><small>S/</small><input id="oqa" type="number" inputmode="decimal" placeholder="0" oninput="oqP()"></label>
+ <div class="del">¿En cuántas cuotas? <em>· si fue de una, deja 1</em></div><div class="dech">${[1,3,6,12,18,24].map(v=>`<button type="button" class="${v===1?'on':''}" onclick="$('#oqc').value=${v};this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this));oqP()">${v}</button>`).join('')}</div><input id="oqc" type="number" inputmode="numeric" value="1" class="den" style="margin-top:8px" oninput="this.previousElementSibling.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.textContent===this.value));oqP()">
+ <div class="del">¿Cuándo la terminaste de pagar?</div><input id="oqd" class="ded" type="date" value="${today()}">
+ <div class="del">¿Cuánto te prestaron? <em>· opcional, para saber cuánto pagaste de intereses</em></div><div class="dels"><label class="dem"><small>S/</small><input id="oql" type="number" inputmode="decimal" placeholder="0" oninput="oqP()"></label><button type="button" class="deap on" onclick="OQ.lap=!OQ.lap;this.classList.toggle('on',OQ.lap)">≈ Es aproximado</button></div>
+ <div class="depv" id="oqp"><small>Así quedará</small><div class="l2">Escribe cuánto pagaste en total.</div></div>
+ <button class="tfgo" onclick="oldSave()">🏁 Agregar a mi muro</button></div>`);var m=$('#md .mc');if(m)m.classList.add('dmc')};
+window.oqP=function(){var e=$('#oqp');if(!e)return;var a=parseFloat(($('#oqa')||{}).value)||0,n=Math.max(1,Math.round(parseFloat(($('#oqc')||{}).value)||1)),l=parseFloat(($('#oql')||{}).value)||0;
+ e.innerHTML='<small>Así quedará</small>'+(a>0?`<div class="l1">${n>1?n+' cuotas de '+fmt(R2(a/n))+' = ':''}${fmt(a)} <span style="color:#4ade80">✓ pagada</span></div>`+(l>0?`<div class="l3" style="color:${a-l>0?'#fb7185':'var(--mut)'}">💸 ${a-l>0?'Intereses ≈ '+fmt(R2(a-l))+' · '+Math.round((a-l)/l*100)+' % más de lo que te prestaron':'Sin intereses'}</div>`:''):'<div class="l2">Escribe cuánto pagaste en total.</div>')};
+window.oldSave=function(){var nm=(($('#oqn')||{}).value||'').trim(),a=R2(parseFloat(($('#oqa')||{}).value)||0),n=Math.max(1,Math.round(parseFloat(($('#oqc')||{}).value)||1)),dt=($('#oqd')||{}).value||today(),l=R2(parseFloat(($('#oql')||{}).value)||0);
+ if(!nm){toast('⚠️ Escribe a quién o qué era');return}if(!(a>0)){toast('⚠️ Escribe cuánto pagaste en total');return}
+ var o={id:id(),t:OQ.t,name:nm,phone:'',col:OQ.col,mode:'cuota',f:'m',cuota:R2(a/n),n:n,k:n,total:a,paid:a,due:dt,fin:dt,old:1,mora:0};if(l>0){o.lent=l;o.lap=!!OQ.lap}
+ S.debts.push(o);OQ=null;MDD=0;save();render();paidRep();setTimeout(()=>toast('🏁 '+nm+' sumada a tu muro'),250)};
+
+/* ---------- quitar una deuda ya pagada: avisa que sale de tu muro ---------- */
+var _del93=del;del=function(k,i){if(k==='debts'){var d=S.debts.find(z=>z.id===i);if(d&&rem(d)<=.004&&(d.total||0)>0){MK=null;
+ showM(`<div style="text-align:center"><div class="avbig" style="width:60px">${typeof CONF==='function'?CONF('banco','ask'):''}</div><h1 class="mh">Esta deuda ya está pagada</h1><div class="mut" style="margin-bottom:4px">Está en tu <b>muro de deudas liquidadas</b> y suma en lo que has pagado. Si la borras, se pierde de tu historial.</div></div>
+ <div class="mwq"><button onclick="hideM()"><span>🏁</span><div><b>Dejarla en mi muro</b><small>No cambia nada, ya no sale en tu lista de deudas</small></div></button><button class="bad" onclick="hideM();setTimeout(()=>delGo('${i}'),240)"><span>🗑️</span><div><b>Borrarla igual</b><small>Te voy a preguntar otra vez para estar seguros</small></div></button></div>`);return}}return _del93.apply(this,arguments)};
+window.delGo=function(i){_del93('debts',i)};
 })();
 </script>
 </body></html>
