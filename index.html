@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="12 dic 2026 · v6.8.3">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="12 dic 2026 · v6.8.4">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -4039,5 +4039,29 @@ try{render()}catch(e){}
 var HAT='<g><path d="M73 17Q90 2 84 19Q80 14 73 17Z" fill="#e9d5ff" stroke="#c084fc" stroke-width=".6"/><path d="M74 17Q82 10 84 19" stroke="#a855f7" stroke-width=".6" fill="none"/><ellipse cx="60" cy="23" rx="27" ry="5" fill="#3b0764" stroke="#facc15" stroke-width="1"/><path d="M45 23Q44.5 6 60 5.5Q75.5 6 75 23Z" fill="#581c87"/><path d="M51 8Q60 13 69 8" stroke="#3b0764" stroke-width="1.6" fill="none"/><rect x="45.3" y="16" width="29.4" height="4.5" fill="#facc15"/><g transform="translate(69,18.3) scale(.36)"><path d="M-5 -6h10l4 5-9 11-9-11z" fill="#9333ea" stroke="#4c1d95" stroke-width=".6"/><path d="M-5 -6h10l-5 5z" fill="#e9d5ff"/></g></g>';
 cfSVG=function(lv,rest){var s=PREV(lv,rest);if(!rest&&lv===6)s=s.replace(/<\/svg>\s*$/,HAT+'</svg>');return s};
 try{render()}catch(e){}})();
+
+</script>
+<script>
+/* v6.8.4 · el calendario brilla más mientras más vale el día */
+(function(){
+var SH=(c)=>`linear-gradient(110deg,transparent 38%,${c} 50%,transparent 62%)`;
+var ST=(x,y)=>`radial-gradient(circle at ${x}% ${y}%,#fff 0 1.4px,rgba(255,255,255,.55) 2.2px,transparent 3.6px)`;
+var T={
+ 4:{b:'linear-gradient(145deg,#f1f5f9,#94a3b8)',sh:SH('rgba(255,255,255,.45)'),d:'5s',st:[]},
+ 5:{b:'linear-gradient(145deg,#fde047,#ca8a04)',sh:SH('rgba(255,251,220,.85)'),d:'3.2s',st:[],g:['rgba(250,204,21,.45)','rgba(250,204,21,.8)'],gd:'2.4s'},
+ 6:{b:'linear-gradient(145deg,#c084fc,#7e22ce)',sh:SH('rgba(243,232,255,.8)'),d:'3s',st:[[82,20]],g:['rgba(168,85,247,.4)','rgba(192,132,252,.95)'],gd:'2.6s'},
+ 7:{b:'linear-gradient(145deg,#34d399,#047857)',sh:SH('rgba(209,250,229,.85)'),d:'2.8s',st:[[82,18],[18,80]],g:['rgba(16,185,129,.45)','rgba(52,211,153,1)'],gd:'2.2s'},
+ 8:{b:'linear-gradient(145deg,#f0f9ff,#7dd3fc)',sh:'linear-gradient(110deg,transparent 30%,rgba(244,114,182,.55) 42%,rgba(255,255,255,.95) 50%,rgba(103,232,249,.6) 58%,transparent 70%)',d:'2.4s',st:[[80,18],[20,78],[70,72]],g:['rgba(125,211,252,.55)','rgba(255,255,255,1)'],gd:'1.8s'}};
+var css='.hc2.lg4:before{content:none!important;animation:none!important;transform:none!important}.hc2.lg4.cash:before{content:"💰"!important}';
+for(var k in T){var t=T[k],L=[t.sh].concat(t.st.map(s=>ST(s[0],s[1]))).concat([t.b]),S=['300% 100%'].concat(t.st.map(()=>'100% 100%')).concat(['100% 100%']),
+  P0=['100% 0'].concat(t.st.map(()=>'0 0')).concat(['0 0']),P1=['0% 0'].concat(t.st.map(()=>'0 0')).concat(['0 0']),PH=['50% 0'].concat(t.st.map(()=>'-400px 0')).concat(['0 0']);
+ css+=`.hc2.lg${k}{background:${L.join(',')}!important;background-size:${S.join(',')}!important;background-repeat:no-repeat!important;animation:lgm${k} ${t.d} linear infinite${t.g?`,lgg${k} ${t.gd} ease-in-out infinite`:''}!important}`;
+ css+=`@keyframes lgm${k}{0%{background-position:${P0.join(',')}}45%{background-position:${PH.join(',')}}60%{background-position:${P1.join(',')}}100%{background-position:${P1.join(',')}}}`;
+ if(t.g)css+=`@keyframes lgg${k}{0%,100%{box-shadow:0 0 8px ${t.g[0]}}50%{box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 0 18px ${t.g[1]}}}`}
+css+=`.hc2.lg9{background:radial-gradient(circle at 50% 80%,#fff 0 2px,rgba(255,255,255,.4) 3px,transparent 6px),#000!important;background-size:100% 100%!important;animation:lgm9 1.6s ease-in-out infinite!important}
+@keyframes lgm9{0%,100%{box-shadow:0 0 0 1px #f8fafc inset,0 0 8px rgba(255,255,255,.3);background-size:100% 100%}50%{box-shadow:0 0 0 1px #fff inset,0 0 0 4px rgba(255,255,255,.12),0 0 20px rgba(224,242,254,.75);background-size:130% 130%}}
+@media (prefers-reduced-motion:reduce){.hc2[class*="lg"]{animation:none!important}}`;
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+})();
 
 </script></body></html>
