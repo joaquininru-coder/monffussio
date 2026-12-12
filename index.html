@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="12 dic 2026 · v6.9.1">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="12 dic 2026 · v6.9.2">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -2522,7 +2522,7 @@ function nfMode(k){var n=$('#dn'),t=$('#dty'),nv=n?n.value:'',tv=t?t.value:'Deud
 function nfChips(id,L,sel,suf){return`<div class="nfc">${L.map(v=>`<span class="${v===sel?'on':''}" onclick="nfCh('${id}',${v},this)">${v}${suf||''}</span>`).join('')}</div>`}
 function nfBig(id,ph,lab){return`<div class="nfl">${lab}</div><label class="nfm"><small>S/</small><input id="${id}" type="number" inputmode="decimal" data-q="1" placeholder="${ph}" oninput="prev()"></label>`}
 fDeb=function(){var T=PM,F;
- if(T==='cuota')F=nfBig('dc','0','¿De cuánto es cada cuota?')+`<div class="nfl">¿Cuántas cuotas son?</div>${nfChips('dnn',[3,6,9,12,18,24],null)}<div class="nf2"><input id="dnn" type="number" inputmode="numeric" data-q="1" placeholder="Otro número" oninput="document.querySelectorAll('.nfc span').forEach(s=>{if(s.getAttribute('onclick').indexOf('dnn')>0)s.classList.remove('on')});prev()"><input id="dk" type="number" inputmode="numeric" data-q="1" placeholder="Ya pagadas" oninput="prev()"></div><div class="nfl">¿Cada cuánto pagas?</div><div class="nfc nfseg">${[['7','Semanal'],['15','Quincenal'],['m','Mensual']].map(x=>`<span class="${x[0]==='m'?'on':''}" onclick="$('#df').value='${x[0]}';this.parentNode.querySelectorAll('span').forEach(s=>s.classList.toggle('on',s===this))">${x[1]}</span>`).join('')}</div><input id="df" type="hidden" value="m"><div class="nfl">Próximo pago <em> · puede estar vencido</em></div><input id="dd" class="nfd" type="date" value="${addD(30)}" onchange="prev()">`;
+ if(T==='cuota')F=nfBig('dc','0','¿De cuánto es cada cuota?')+`<div class="nfl">¿Cuántas cuotas son?</div>${nfChips('dnn',[3,6,9,12,18,24],null)}<div class="nf2"><input id="dnn" type="number" inputmode="numeric" data-q="1" placeholder="Otro número" oninput="document.querySelectorAll('.nfc span').forEach(s=>{if(s.getAttribute('onclick').indexOf('dnn')>0)s.classList.remove('on')});prev()"><input id="dk" type="number" inputmode="numeric" data-q="1" placeholder="Ya pagadas" oninput="prev()"></div><div class="nfl">¿Cada cuánto pagas?</div><div class="nfc nfseg">${[['7','Semanal'],['15','Quincenal'],['m','Mensual']].map(x=>`<span class="${x[0]==='m'?'on':''}" onclick="$('#df').value='${x[0]}';this.parentNode.querySelectorAll('span').forEach(s=>s.classList.toggle('on',s===this))">${x[1]}</span>`).join('')}</div><input id="df" type="hidden" value="m"><div class="nfl">¿Cuándo fue tu primera cuota?</div><input id="dd" class="nfd" type="date" value="${today()}" onchange="prev()">`;
  else if(T==='fecha')F=nfBig('dt','0','¿Cuánto es en total?')+`<div class="nfc">${[50,100,500,1000].map(v=>`<span onclick="nfAdd('dt',${v})">+${v}</span>`).join('')}</div><div class="nfl">¿Ya pagaste algo?</div><input id="dpd" type="number" inputmode="decimal" data-q="1" placeholder="S/ 0 (opcional)" oninput="prev()"><div class="nfl">¿En cuánto tiempo la pagas?</div>${nfChips('dmo',[1,2,3,6,12],3,' m')}<input id="dmo" type="hidden" value="3"><div class="nfl">…o elige la fecha</div><input id="dd" class="nfd" type="date" value="${addD(90)}" onchange="$('#dmo').value='';this.parentNode.querySelectorAll('.nfc span').forEach(s=>{if(/'dmo'/.test(s.getAttribute('onclick')))s.classList.remove('on')});prev()">`;
  else if(T==='diario')F=nfBig('dt','0','¿Cuánto es en total?')+`<div class="nfc">${[50,100,500,1000].map(v=>`<span onclick="nfAdd('dt',${v})">+${v}</span>`).join('')}</div><div class="nfl">¿Ya pagaste algo?</div><input id="dpd" type="number" inputmode="decimal" data-q="1" placeholder="S/ 0 (opcional)" oninput="prev()"><div class="nfl">¿Cuánto le das al día?</div>${nfChips('ddl',[5,10,15,20,30,50],null,'')}<input id="ddl" type="number" inputmode="decimal" data-q="1" placeholder="Otro monto al día" oninput="prev()">`;
  else F=nfBig('dt','0','¿Cuánto debes?')+`<div class="nfc">${[10,20,50,100].map(v=>`<span onclick="nfCh('dt',${v},this)">S/ ${v}</span>`).join('')}</div><div class="nfl">¿En cuántos días le pagas?</div>${nfChips('ddy',[1,2,3,7,15,30],3,' d')}<input id="ddy" type="hidden" value="3">`;
@@ -4189,7 +4189,7 @@ function deHtml(){var D=DE,tj=D.mode==='cuota'&&D.t==='Tarjeta',F='';
   <div class="dex${D.nxm==='nose'?' on':''}" id="denxs"><div class="del">¿Qué día del mes te aviso para que lo revises?</div><div class="dedy">${[1,2,3,4,5,6,7,8,9,10].map(x=>chip(D.tday===x,"deDay("+x+",this)",x)).join('')}</div></div>`:'')
   +`<div class="degr"><div class="dest"><small>Cuotas en total</small><div><button type="button" onclick="deSt('n',-1)">−</button><b id="deN">${D.n}</b><button type="button" onclick="deSt('n',1)">+</button></div></div><div class="dest"><small>Ya pagadas</small><div><button type="button" onclick="deSt('k',-1)">−</button><b id="deK">${D.k}</b><button type="button" onclick="deSt('k',1)">+</button></div></div></div>
   <div class="del">¿Cada cuánto pagas?</div><div class="dech" id="def">${[['7','Semanal'],['15','Quincenal'],['m','Mensual']].map(x=>chip(D.f===x[0],"deF('"+x[0]+"',this)",x[1])).join('')}</div>
-  <div class="del">¿Cuándo es tu próximo pago?</div><input id="ded" class="ded" type="date" value="${D.due}" onchange="DE.due=this.value;deP()">`}
+  <div class="del">¿Cuándo fue tu primera cuota?</div><input id="ded" class="ded" type="date" value="${D.first||D.due}" onchange="DE.first=this.value;deDue();deP()">`}
  else{
   var lt=D.mode==='chica'?'¿Cuánto le debes?':'¿Cuánto debías en total?';
   F=`<div class="del">${lt}</div><label class="dem"><small>S/</small><input id="det" type="number" inputmode="decimal" value="${D.total||''}" placeholder="0" oninput="DE.total=parseFloat(this.value)||0;deP()"></label>
@@ -4206,9 +4206,9 @@ function deHtml(){var D=DE,tj=D.mode==='cuota'&&D.t==='Tarjeta',F='';
 window.deT=function(t){var tj0=DE.mode==='cuota'&&DE.t==='Tarjeta';DE.t=t;var tj1=DE.mode==='cuota'&&t==='Tarjeta';$('#dei').textContent=TIC(t);if(tj0!==tj1){var sc=$('#md .mc').scrollTop;showM(deHtml());var m=$('#md .mc');if(m){m.classList.add('dmc');m.scrollTop=sc}MDD=1}else document.querySelectorAll('#dety button').forEach(b=>b.classList.toggle('on',b.textContent.indexOf(t)>0));deP()};
 window.deNx=function(v){DE.nxm=v;document.querySelectorAll('#denxc button').forEach((b,j)=>b.classList.toggle('on',['igual','otro','nose'][j]===v));$('#denxo').classList.toggle('on',v==='otro');$('#denxs').classList.toggle('on',v==='nose');MDD=1;deP()};
 window.deDay=function(x,el){DE.tday=x;el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));MDD=1;deP()};
-window.deF=function(f,el){DE.f=f;el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));MDD=1;deP()};
+window.deF=function(f,el){DE.f=f;deDue();el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));MDD=1;deP()};
 window.deC=function(c,el){DE.col=c;el.parentNode.querySelectorAll('span').forEach(s=>s.classList.toggle('on',s===el));$('#md .de').style.setProperty('--c',c);MDD=1};
-window.deSt=function(w,s){var D=DE;if(w==='n'){D.n=Math.max(1,Math.min(360,D.n+s));if(D.k>D.n){D.k=D.n;$('#deK').textContent=D.k}}else{var k=Math.max(0,Math.min(D.n,D.k+s));if(k===D.k)return;D.due=nd(D.due,D.f,k>D.k?1:-1);D.k=k;var e=$('#ded');if(e)e.value=D.due}
+window.deSt=function(w,s){var D=DE;if(w==='n'){D.n=Math.max(1,Math.min(360,D.n+s));if(D.k>D.n){D.k=D.n;$('#deK').textContent=D.k}}else{var k=Math.max(0,Math.min(D.n,D.k+s));if(k===D.k)return;D.k=k;deDue()}
  $('#deN').textContent=D.n;$('#deK').textContent=D.k;MDD=1;deP()};
 function deSched(){var D=DE,d=S.debts.find(z=>z.id===D.id),A=[],tj=D.t==='Tarjeta',nx=D.nxm==='otro'&&D.nx>0?D.nx:D.c;
  for(var j=0;j<D.n;j++)A.push(j<D.k?(tj&&d&&d.mode==='cuota'&&j<d.n?cAt(d,j):D.c):j===D.k?D.c:(tj?nx:D.c));return A}
@@ -4342,16 +4342,16 @@ var st=document.createElement('style');st.textContent=`
 
 /* ---------- la ventana de la deuda ---------- */
 dDetail=function(d){var r=rem(d),n=dl(d.due),x=dly(d),g=dGrp(d),C=DGN[g][2],U=d.col||C,GL=urgC(d),nm=d.name.replace(' (ejemplo)',''),paid=r<=.004,ci=d.mode==='cuota'?cinfo(d):null,k=d.k||0;
- var st=paid?'Pagada':n<0?'vencida':n===0?'vence hoy':n===1?'día':'días',num=paid?'✓':n===0?'HOY':Math.abs(n);
+ var st=paid?'Pagada':n<0?(n===-1?'día vencida':'días vencida'):n===0?'vence hoy':n===1?'día':'días',num=paid?'✓':n===0?'HOY':Math.abs(n);
  var head=`<div class="v9c" style="--uc:${U};--gl:${GL}"><div class="v9t"><span class="v9chip"></span><small>${esc(d.t||'Deuda')}</small></div><div class="v9n">${esc(nm)}</div><div class="v9b"><small>${d.mode==='cuota'?'Cuota '+Math.min(k+1,d.n)+' de '+d.n+'<br>':''}${paid?'¡Terminada!':'Vence el '+FDL(d.due)}</small><span class="v9d"><i></i><b>${num}</b>${paid?'':st}</span></div></div>`;
  var big=paid?`<div class="v9f ok"><b>🎉 ¡Deuda terminada!</b><em>Pagaste <b>${fmt(d.paid)}</b></em></div>`
   :`<div class="v9f"><small>Te falta</small><b data-cu="${R2(r)}">${fmt(r)}</b><em>Pagaste <b>${fmt(d.paid)}</b> de ${fmt(d.total)}</em></div>`;
  var path='';
- if(d.mode==='cuota'&&d.n>0){var pre=kOf(d,dPre(d)),cells=[];
+ var nLate=0;if(d.mode==='cuota'&&d.n>0){var pre=kOf(d,dPre(d)),cells=[];
   for(var j=0;j<d.n;j++){var dt=j===k?d.due:nd(d.due,d.f||'m',j-k),x2=pd(dt),lb=(d.f||'m')==='m'?MES[x2.getMonth()]+(x2.getFullYear()!==pd(today()).getFullYear()&&x2.getMonth()===0?' '+String(x2.getFullYear()).slice(2):''):x2.getDate()+' '+MES[x2.getMonth()];
-   var cl=j<k?(j<pre?'pre':'pd'):j===k?'cur':'',tb=d.tbd&&d.tbd.j===j;
+   var lt=!paid&&j>=k&&dl(dt)<0,cl=(j<k?(j<pre?'pre':'pd'):j===k?'cur':'')+(lt?' late':''),tb=d.tbd&&d.tbd.j===j;if(lt)nLate++;
    cells.push(`<div class="v9s ${cl}" style="--i:${Math.min(j,24)}" ${j===k?'id="v9cur"':''}><small>${lb}</small><i>${j<k?'✓':j+1}</i><b>${tb?'¿?':fmt(cAt(d,j)).replace('S/ ','')}</b></div>`)}
-  path=`<div class="v9r" style="--uc:${U};--gl:${GL}">${cells.join('')}</div><div class="v9lg">${pre?'<span><u style="background:rgba(127,127,127,.5)"></u>Antes de Monffussio</span>':''}${k>pre?`<span><u style="background:${U}"></u>Pagadas aquí</span>`:''}${!paid?`<span><u style="background:${GL}"></u>Toca ahora</span>`:''}</div>`}
+  path=`<div class="v9r" style="--uc:${U};--gl:${GL}">${cells.join('')}</div><div class="v9lg">${pre?'<span><u style="background:rgba(127,127,127,.5)"></u>Antes de Monffussio</span>':''}${k>pre?`<span><u style="background:${U}"></u>Pagadas aquí</span>`:''}${nLate?'<span><u style="background:#ef4444"></u>Atrasadas</span>':''}${!paid&&!nLate?`<span><u style="background:${GL}"></u>Toca ahora</span>`:''}</div>`}
  else{var p=d.total>0?Math.min(1,d.paid/d.total):0,on=Math.round(p*12);path=`<div class="v9g" style="--uc:${U}">${Array.from({length:12},(_,j)=>`<i class="${j<on?'on':''}" style="--i:${j}"></i>`).join('')}</div><div class="v9gl"><span>${Math.round(p*100)} % pagado</span><span>${paid?'':d.mode==='diario'?'Terminas el '+FDL(d.due):'Hasta el '+FDL(d.due)}</span></div>`}
  var it=dInt(d),K=[];
  if(!paid){if(d.mode==='cuota')K.push([isTj(d)?'Esta cuota':'Cuota',fmt(cAt(d,k))]);else if(d.mode==='diario')K.push(['Al día',fmt(d.daily||0)]);K.push(['Separa',fmt(x)+'/día'])}
@@ -4395,6 +4395,66 @@ window.paidRep=function(){var L=S.debts.filter(d=>(d.paid||0)>.004||(d.moraPaid|
  <div class="pdt">Deuda por deuda</div><div class="pdl">${L.length?L.sort((a,b)=>(b.paid+(b.moraPaid||0))-(a.paid+(a.moraPaid||0))).map(d=>{var it=dInt(d),p=d.total>0?Math.min(100,d.paid/d.total*100):0,c=d.col||'#64748b';return`<div class="pdi" style="--c:${c}" onclick="hideM();setTimeout(()=>debOpen('${d.id}'),240)"><div><b>${esc(d.name.replace(' (ejemplo)',''))}</b><small>${esc(d.t||'Deuda')} · ${Math.round(p)} % de ${fmt(d.total)}</small><u><i style="width:${p}%"></i></u></div><em>${fmt(R2(d.paid+(d.moraPaid||0)))}${it?`<small class="in"><br>intereses ${it.ap?'≈ ':''}${fmt(it.v)}</small>`:''}</em></div>`}).join(''):'<div class="mut">Aún no has pagado ninguna deuda.</div>'}</div></div>`)};
 var _sDb91=secDeb;secDeb=function(){var h=_sDb91.apply(this,arguments);try{if(!S.debts.length)return h;var t=S.debts.reduce((s,d)=>s+(d.paid||0)+(d.moraPaid||0),0);var b=`<button class="dpb" onclick="paidRep()"><span>🧾</span><div><b>Lo que has pagado en deudas</b><small>Antes y con Monffussio, mora e intereses</small></div><b>${fmt(R2(t))}</b><i>›</i></button>`;
  var r=h.replace(/(<div class="dsum">[\s\S]*?<\/em><\/div><\/div>)/,'$1'+b);return r===h?b+h:r}catch(e){return h}};
+})();
+</script>
+<script>
+/* v6.9.2 · cuotas atrasadas: camino en rojo, aviso, ponerme al día y fecha de la primera cuota */
+(function(){
+var R2=x=>Math.round(x*100)/100;
+var MES=['ene','feb','mar','abr','may','jun','jul','ago','set','oct','nov','dic'];
+var FDL=d=>{var x=pd(d);return x.getDate()+' '+MES[x.getMonth()]+(x.getFullYear()!==pd(today()).getFullYear()?' '+x.getFullYear():'')};
+window.addP=function(dt,f,j){return j?nd(dt,f||'m',j):dt};
+window.lateOf=function(d){if(!d||d.mode!=='cuota'||rem(d)<=.004)return null;var k=d.k||0,ci=cinfo(d),L=[];
+ for(var j=k;j<d.n;j++){var dt=addP(d.due,d.f,j-k);if(dl(dt)>=0)break;L.push({j:j,dt:dt,a:j===k?ci.pend:cAt(d,j)})}
+ if(!L.length)return null;return{n:L.length,a:R2(L.reduce((t,x)=>t+x.a,0)),from:L[0].dt,L:L}};
+
+var st=document.createElement('style');st.textContent=`
+.v9s.late{border:2px solid #ef4444!important;background:rgba(239,68,68,.13)!important}.v9s.late i{background:#ef4444!important;color:#fff!important}.v9s.late small{color:#f87171!important}
+.v9lt{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:11px 13px;border-radius:18px;background:linear-gradient(110deg,rgba(239,68,68,.2),rgba(239,68,68,.06));border:1.5px solid rgba(239,68,68,.55);animation:dsP 2.2s ease-in-out infinite}.v9lt>span{font-size:24px}.v9lt div{flex:1;min-width:0;line-height:1.25}.v9lt b{display:block;font-size:15px}.v9lt small{display:block;font-size:12px;color:#fca5a5}
+.v9up{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px!important;margin-bottom:8px;border-radius:20px!important;font-size:16px!important;font-weight:800;color:#fff;background:linear-gradient(120deg,#dc2626,#f97316);box-shadow:0 10px 24px rgba(220,38,38,.35);border:0}.v9up:active{transform:scale(.97)}
+.pud{text-align:left}.pudh{text-align:center;margin-bottom:10px}.pudh small{display:block;font-size:12.5px;font-weight:700;color:var(--mut)}.pudh b{display:block;font-size:clamp(34px,11vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.1;color:#f87171}
+.pudl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 12px}.pudl span{padding:5px 10px;border-radius:99px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);font-size:12px;font-weight:700}.pudl b{color:#fca5a5;margin-left:3px}
+.pudt{margin:12px 0 10px;padding:11px 14px;border-radius:16px;background:rgba(127,127,127,.08);border:1px solid var(--bd);text-align:center;font-size:13.5px;color:var(--mut)}.pudt b{display:block;font-size:22px;color:var(--tx)}
+.pud .tfgo{background:linear-gradient(120deg,#16a34a,#0d9488)}
+@media (prefers-reduced-motion:reduce){.v9lt{animation:none}}
+`;document.head.appendChild(st);
+
+/* ---------- ventana de la deuda: aviso y botón ---------- */
+var _dD92=dDetail;dDetail=function(d){var h=_dD92.apply(this,arguments);try{var L=lateOf(d);if(L){
+ var bn=`<div class="v9lt"><span>🚨</span><div><b>${L.n===1?'Tienes 1 cuota atrasada':'Tienes '+L.n+' cuotas atrasadas'} · ${fmt(L.a)}</b><small>Desde el ${FDL(L.from)} · sin contar la mora</small></div></div>`;
+ var up=L.n>=2?`<button class="v9up" onclick="upOpen('${d.id}')">🏃 Ponerme al día · ${fmt(L.a)}</button>`:'';
+ h=h.replace(/<div class="ddw">⏰[^<]*(<br>)?/,function(m0,br){return br?'<div class="ddw">':'<div class="ddw" style="display:none">'});h=h.replace('<button class="v9go"',bn+up+'<button class="v9go"');
+ if(L.n>=2)h=h.replace('class="v9go"','class="v9go" style="background:transparent;color:var(--tx);border:1.5px solid var(--bd);box-shadow:none;min-height:48px!important;font-size:15px!important"').replace('💵 Pagar cuota ·','💵 Pagar solo 1 cuota ·')}}catch(e){}return h};
+
+/* ---------- ponerme al día ---------- */
+var UPQ=null;
+window.upOpen=function(i){var d=S.debts.find(z=>z.id===i),L=lateOf(d);if(!L)return;UPQ={id:i,a:L.a};MK=null;
+ showM(`<div class="pud"><div class="pudh"><div class="avbig" style="width:58px;margin:0 auto 4px">${typeof CONF==='function'?CONF('banco','ask'):''}</div><small>Ponerme al día con ${esc(d.name)}</small><b>${fmt(L.a)}</b></div>
+ <div class="pudl">${L.L.map(x=>`<span>${MES[pd(x.dt).getMonth()]}<b>${fmt(x.a)}</b></span>`).join('')}</div>
+ <div class="del">¿Te cobraron mora o interés por el atraso?</div><label class="dem" style="--c:#ef4444"><small>S/</small><input id="upm" type="number" inputmode="decimal" placeholder="0" oninput="upT()"></label>
+  <div class="pudt" id="upt"></div><button class="tfgo" onclick="upGo()">✓ Ya pagué todo lo atrasado</button></div>`);
+ var m=$('#md .mc');if(m)m.classList.add('dmc');upT()};
+window.upT=function(){var e=$('#upt');if(!e||!UPQ)return;var m=parseFloat(($('#upm')||{}).value)||0;e.innerHTML='Pagas en total<b>'+fmt(R2(UPQ.a+m))+'</b>'+(m>0?fmt(UPQ.a)+' de cuotas + '+fmt(m)+' de mora':'')};
+window.upGo=function(){var Q=UPQ,d=Q&&S.debts.find(z=>z.id===Q.id);if(!d){hideM();return}var m=R2(parseFloat(($('#upm')||{}).value)||0),dt=($('#upd')||{}).value||today(),s0=snap('debts',d.id),k0=d.k||0,pr=R2(Math.min(rem(d),Q.a));
+ d.paid=R2(d.paid+pr);if(m>0)d.moraPaid=R2((d.moraPaid||0)+m);var k1=Math.min(d.n,kOf(d));for(var j=k0;j<k1;j++)d.due=nd(d.due,d.f||'m');d.k=k1;(d.hist=d.hist||[]).push([dt,pr,{m:m,x:R2(pr+m),up:1}]);
+ try{LGs('debts',d.id,s0,'ponerme al día')}catch(e){}UPQ=null;save();render();
+ alertM('🎉 ¡Te pusiste al día!','Pagaste <b>'+(k1-k0)+' cuotas</b> · '+fmt(pr)+(m>0?'<br>Mora o interés: '+fmt(m):'')+(rem(d)>.004?'<br>Tu próxima cuota es el <b>'+FDL(d.due)+'</b>':'<br>¡Y la deuda quedó terminada!'))};
+
+/* ---------- editar: fecha de la primera cuota ---------- */
+window.deDue=function(){var D=DE;if(!D||D.mode!=='cuota')return;if(!D.first)D.first=D.k?nd(D.due,D.f,-D.k):D.due;D.due=addP(D.first,D.f,D.k)};
+var _dE92=dEdit;dEdit=function(i){var d=S.debts.find(z=>z.id===i);if(d&&d.mode==='cuota'){var r;DE=null;r=_dE92.apply(this,arguments);if(DE){DE.first=(d.k||0)?nd(d.due,d.f||'m',-(d.k||0)):d.due;var e=$('#ded');if(e)e.value=DE.first;deP()}return r}return _dE92.apply(this,arguments)};
+var _deP92=deP;window.deP=deP=function(){var D=DE;if(D&&D.mode==='cuota')deDue();_deP92.apply(this,arguments);var el=$('#dePv');if(!D||!el||D.mode!=='cuota'||!(D.c>0))return;
+ var l3=el.querySelector('.l3');if(l3&&D.first)l3.insertAdjacentHTML('beforebegin',`<div class="l3">Primera el <b>${FDL(D.first)}</b></div>`);
+ var n=0,a=0;for(var j=D.k;j<D.n;j++){var dt=addP(D.due,D.f,j-D.k);if(dl(dt)>=0)break;n++;a+=D.c}
+ if(n)el.insertAdjacentHTML('beforeend',`<div class="l3" style="color:#f87171;font-weight:800">🚨 Te atrasaste desde el ${FDL(D.due)} · debes ${n===1?'1 cuota':n+' cuotas'} · ${fmt(a)}</div>`)};
+var _deS92=deSave;window.deSave=deSave=function(){if(DE&&DE.mode==='cuota')deDue();return _deS92.apply(this,arguments)};
+
+/* ---------- nueva deuda: la fecha es la de la primera cuota ---------- */
+var _aD92=addDebt;addDebt=function(){var e=$('#dd'),keep=e?e.value:null;try{if(PM==='cuota'&&e&&e.value){var k=Math.round(num('#dk')),f=($('#df')||{}).value||'m';e.value=addP(e.value,f,k)}}catch(x){}
+ var r=_aD92.apply(this,arguments);if(e&&document.body.contains(e)&&keep!=null)e.value=keep;return r};
+var _pv92=prev;prev=function(){_pv92.apply(this,arguments);try{if(PM!=='cuota')return;var el=$('#pv');if(!el||!$('.nf'))return;var c=num('#dc'),n=Math.round(num('#dnn')),k=Math.round(num('#dk')),f=($('#df')||{}).value||'m',d0=($('#dd')||{}).value;if(!(c&&n&&d0))return;
+ var nx=addP(d0,f,k),late=0;for(var j=k;j<n;j++){if(dl(addP(d0,f,j))>=0)break;late++}
+ el.innerHTML='✅ Cuota de '+fmt(c)+' × '+n+' = '+fmt(c*n)+(k?' · ya pagaste '+k:'')+(k<n?' · '+(late?'<b style="color:#f87171">te atrasaste desde el '+FDL(nx)+' · debes '+(late===1?'1 cuota':late+' cuotas')+'</b>':'próxima el '+FDL(nx)):'');el.style.display=''}catch(x){}};
 })();
 </script>
 </body></html>
