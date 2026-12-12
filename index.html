@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="12 dic 2026 · v6.7">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="12 dic 2026 · v6.7.1">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -904,7 +904,7 @@ function importC(){var v=$('#bk').value;if(!v.trim()){toast('Pega primero tu con
 function pic(i,inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=()=>{var im=new Image();im.onload=()=>{var c=document.createElement('canvas'),k=Math.min(1,480/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.debts.forEach(d=>{if(d.id===i)d.img=c.toDataURL('image/jpeg',.6)});act0()};im.src=r.result};r.readAsDataURL(f)}
 const ets=x=>x.t||pd(x.date).getTime()+432e5,rate=x=>{var t=x.ct||'r';return (x.p||0)===1||t==='0'?0:t==='1'?.01:S.pl[x.p||0].c/100};
 function SM(){if(SMC)return SMC;var ev=[],tr={},B=[0,0,0],R=[0,0,0],loss=[],cov=[],CB={};
- S.inc.forEach(x=>ev.push({k:3,t:ets(x),x:x}));S.bon.forEach(x=>ev.push({k:1,t:ets(x),x:x}));S.rech.forEach(x=>ev.push({k:2,t:ets(x),x:x}));S.ref.forEach(x=>ev.push({k:2,t:ets(x),x:x,r:1}));(S.can||[]).forEach(x=>{if(x.c>0)ev.push({k:4,t:x.t,x:x})});(S.cadj||[]).forEach(x=>ev.push({k:5,t:x.t,x:x}));
+ S.inc.forEach(x=>ev.push({k:3,t:ets(x),x:x}));S.bon.forEach(x=>ev.push({k:1,t:ets(x),x:x}));S.rech.forEach(x=>ev.push({k:2,t:ets(x),x:x}));S.ref.forEach(x=>ev.push({k:2,t:ets(x),x:x,r:1}));(S.can||[]).forEach(x=>{if(x.c>0)ev.push({k:4,t:x.t,x:x})});(S.cadj||[]).forEach(x=>ev.push({k:5,t:x.t,x:x}));(S.badj||[]).forEach(x=>ev.push({k:7,t:x.t||parseInt(String(x.id).slice(0,-3),36)||pd(x.date).getTime()+432e5,x:x}));
  S.rb.forEach((b,p)=>{if(b)ev.push({k:0,t:pd(b.d).getTime(),x:{p:p,amt:b.a}})});
  ev.sort((a,b)=>a.t-b.t||a.k-b.k);
  ev.forEach(e=>{var x=e.x,p=x.p||0;
@@ -912,7 +912,7 @@ function SM(){if(SMC)return SMC;var ev=[],tr={},B=[0,0,0],R=[0,0,0],loss=[],cov=
   else if(e.k===2&&e.r&&x.can&&CB[x.can]){var bb=Math.min(CB[x.can],x.amt);CB[x.can]-=bb;B[p]+=bb;R[p]+=x.amt-bb}
   else if(e.k===2){if(!e.r&&R[p]<0)cov.push({d:x.date,p:p,red:Math.min(x.amt,-R[p]),id:x.id});R[p]+=x.amt}
   else if(e.k===4){var cb=Math.min(B[p],x.c);B[p]-=cb;R[p]-=x.c-cb;CB[x.id]=cb}
-  else if(e.k===5)R[p]+=x.amt;
+  else if(e.k===5)R[p]+=x.amt;else if(e.k===7){B[p]+=x.amt;if(B[p]<0){R[p]+=B[p];B[p]=0}}
   else{var c=x.amt*rate(x),b=Math.min(B[p],c);B[p]-=b;R[p]-=c-b;tr[x.id]={c:c,b:b,r:c-b,rb:R[p],bb:B[p]}}});
  return SMC={tr:tr,B:B,R:R,loss:loss,cov:cov}}
 const ctSel=x=>`<select onchange="editCt('${x.id}',this.value)" style="width:auto;margin:0;padding:6px;font-size:13px">${[['r','Reg'],['1','1%']].concat((x.ct||'r')==='0'?[['0','0%']]:[]).map(c=>`<option value="${c[0]}"${(x.ct||'r')===c[0]?' selected':''}>${c[1]}</option>`).join('')}</select>`;
@@ -2337,7 +2337,7 @@ mvCard=function(){var W=S.wal,R=wRecs(),cur=MVD||today(),F={all:()=>1,in:x=>x.h>
 var MCH={n:1};
 var _SMmc=SM;SM=function(){if(SMC)return SMC;var o=_SMmc();if(!(S.mch||[]).length)return o;
  SMC=null;var ev=[],tr={},B=[0,0,0],R=[0,0,0],loss=[],cov=[],CB={};
- S.inc.forEach(x=>ev.push({k:3,t:ets(x),x:x}));S.mch.forEach(x=>ev.push({k:6,t:ets(x),x:x}));S.bon.forEach(x=>ev.push({k:1,t:ets(x),x:x}));S.rech.forEach(x=>ev.push({k:2,t:ets(x),x:x}));S.ref.forEach(x=>ev.push({k:2,t:ets(x),x:x,r:1}));(S.can||[]).forEach(x=>{if(x.c>0)ev.push({k:4,t:x.t,x:x})});(S.cadj||[]).forEach(x=>ev.push({k:5,t:x.t,x:x}));
+ S.inc.forEach(x=>ev.push({k:3,t:ets(x),x:x}));S.mch.forEach(x=>ev.push({k:6,t:ets(x),x:x}));S.bon.forEach(x=>ev.push({k:1,t:ets(x),x:x}));S.rech.forEach(x=>ev.push({k:2,t:ets(x),x:x}));S.ref.forEach(x=>ev.push({k:2,t:ets(x),x:x,r:1}));(S.can||[]).forEach(x=>{if(x.c>0)ev.push({k:4,t:x.t,x:x})});(S.cadj||[]).forEach(x=>ev.push({k:5,t:x.t,x:x}));(S.badj||[]).forEach(x=>ev.push({k:7,t:x.t||parseInt(String(x.id).slice(0,-3),36)||pd(x.date).getTime()+432e5,x:x}));
  S.rb.forEach((b,p)=>{if(b)ev.push({k:0,t:pd(b.d).getTime(),x:{p:p,amt:b.a}})});
  ev.sort((a,b)=>a.t-b.t||a.k-b.k);
  ev.forEach(e=>{var x=e.x,p=x.p||0;
@@ -2345,7 +2345,7 @@ var _SMmc=SM;SM=function(){if(SMC)return SMC;var o=_SMmc();if(!(S.mch||[]).lengt
   else if(e.k===2&&e.r&&x.can&&CB[x.can]){var bb=Math.min(CB[x.can],x.amt);CB[x.can]-=bb;B[p]+=bb;R[p]+=x.amt-bb}
   else if(e.k===2){if(!e.r&&R[p]<0)cov.push({d:x.date,p:p,red:Math.min(x.amt,-R[p]),id:x.id});R[p]+=x.amt}
   else if(e.k===4){var cb=Math.min(B[p],x.c);B[p]-=cb;R[p]-=x.c-cb;CB[x.id]=cb}
-  else if(e.k===5)R[p]+=x.amt;
+  else if(e.k===5)R[p]+=x.amt;else if(e.k===7){B[p]+=x.amt;if(B[p]<0){R[p]+=B[p];B[p]=0}}
   else if(e.k===6){var c6=x.amt*x.n*rate(x),b6=Math.min(B[p],c6);B[p]-=b6;R[p]-=c6-b6}
   else{var c=x.amt*rate(x),b=Math.min(B[p],c);B[p]-=b;R[p]-=c-b;tr[x.id]={c:c,b:b,r:c-b,rb:R[p],bb:B[p]}}});
  return SMC={tr:tr,B:B,R:R,loss:loss,cov:cov}};
@@ -2614,7 +2614,7 @@ var _hd5=head;head=function(){return _hd5().replace('<button class="tg" onclick=
 var _aj5=secAj;secAj=function(){return _aj5().replace('<div class="ajg"><div class="ajgt">💾 Tus datos</div>','<div class="ajg"><div class="ajgt">💡 Ayuda</div>'+ajRow('💡','#0ea5e9','Guía de la app','Vuelve a ver cómo funciona Monffussio','','openHelp()')+'</div><div class="ajg"><div class="ajgt">💾 Tus datos</div>')};
 var WRO=0,_wr6=wRow;wRow=function(){var h=_wr6();if(!wOn())return h;h=h.replace('class="tpl noprint"','class="tpl noprint'+(WRO?' on':'')+'"').replace('<button class="tph" onclick="goS(\'bil\')">','<button class="tph" onclick="WRO=WRO?0:1;render()">');if(!WRO)h=h.replace(/<div class="tpg">[\s\S]*<\/div><\/div>$/,'</div>');return h};
 LGM.badj='badj';
-var _SMbj=SM;SM=function(){var o=_SMbj();if(o._bj)return o;(S.badj||[]).forEach(a=>{var p=a.p||0;o.B[p]+=a.amt;if(o.B[p]<0){o.R[p]+=o.B[p];o.B[p]=0}});o._bj=1;return o};
+var _SMbj=SM;SM=function(){var o=_SMbj();if(o._bj)return o;o._bj=1;return o};
 var RC2={R:0,B:0,hb:0};
 function rc2(p,next){var o=SM(),R=o.R[p],B=o.B[p],hb=B>.005,nm=esc(S.pl[p].n);RC2={R:R,B:B,hb:hb};RCX=next||null;RCP=p;MK=null;
  showM(`<div style="text-align:center"><div class="avbig" style="width:64px">${CONF('banco','ask')}</div>${roleChip('banco')}<h1 class="mh">¿Cuadra tu ${nm}?</h1><div class="mut" style="margin-bottom:10px">Esto es lo que calcula Conffussio. Compáralo con lo que marca la app de ${nm}.</div></div>
