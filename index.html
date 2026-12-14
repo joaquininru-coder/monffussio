@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="12 dic 2026 · v7.2">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="13 dic 2026 · v7.3">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -949,7 +949,7 @@ function cinfo(d,dt){var k=d.k||0,part=Math.max(0,d.paid-cSum(d,k)),pend=Math.ma
 function cst(d){var c=cinfo(d);return(c.part>0?'<br>Abono parcial de la cuota: '+fmt(c.part)+' · pendiente '+fmt(c.pend):'')+(c.late>0?'<br><b style="color:var(--bad)">'+c.late+' días de atraso'+(d.mora?' · mora acumulada '+fmt(c.mora):'')+'</b>':'')+(d.moraPaid?'<br>Mora pagada: '+fmt(d.moraPaid):'')}
 function calcPay(i){var d=S.debts.find(z=>z.id===i),dt=$('#pdt').value||today(),c=cinfo(d,dt),X=num('#pa'),m=Math.min(X,c.mora),pr=Math.min(rem(d),X-m),ex=Math.max(0,pr-c.pend);$('#pm').innerHTML='Atraso: '+c.late+' días · mora '+fmt(c.mora)+' · cuota pendiente '+fmt(c.pend)+'<br><b>Sugerido: '+fmt(c.pend+c.mora)+'</b>'+(X?'<br>Aplica: mora '+fmt(m)+' · cuota '+fmt(Math.min(pr,c.pend))+(ex>0?' · extra a capital '+fmt(ex):'')+(pr<c.pend?' · <span style="color:var(--am)">pago parcial: quedan '+fmt(c.pend-pr)+'</span>':''):'')}
 function askPayC(i){var d=S.debts.find(z=>z.id===i),c=cinfo(d);mod('💵 Pago de cuota · '+esc(d.name),`<div class="mut">Monto pagado · puede ser parcial, o con extra:</div><input id="pa" type="number" inputmode="decimal" value="${Math.round((c.pend+c.mora)*100)/100}" oninput="calcPay('${i}')"><div class="mut">Fecha del pago · puede ser atrasada:</div><input id="pdt" type="date" value="${today()}" onchange="calcPay('${i}')"><div id="pm" class="mut" style="margin-bottom:8px"></div>`,`savePayC('${i}')`);calcPay(i)}
-function savePayC(i){var d=S.debts.find(z=>z.id===i),X=num('#pa'),dt=$('#pdt').value||today();if(!d||!X)return;var c=cinfo(d,dt),m=Math.min(X,c.mora),pr=Math.min(rem(d),X-m),k0=d.k||0;d.paid+=pr;d.moraPaid=(d.moraPaid||0)+m;var k1=Math.min(d.n,kOf(d));for(var j=k0;j<k1;j++)d.due=nd(d.due,d.f);d.k=k1;(d.hist=d.hist||[]).push([dt,pr,{m:m,x:X}]);save();render();var c2=cinfo(d);alertM('✅ Pago registrado','Capital: '+fmt(pr)+(m>0?' · mora: '+fmt(m):'')+'<br>'+(k1>k0?'Cuotas cubiertas: '+(k1-k0)+' · próxima fecha '+d.due:'Cuota pendiente: '+fmt(c2.pend)))}
+function savePayC(i){var d=S.debts.find(z=>z.id===i),X=num('#pa'),dt=$('#pdt').value||today();if(!d||!X)return;var c=cinfo(d,dt),m=Math.min(X,c.mora),pr=Math.min(rem(d),X-m),k0=d.k||0;d.paid+=pr;d.moraPaid=(d.moraPaid||0)+m;var k1=Math.min(d.n,kOf(d));for(var j=k0;j<k1;j++)d.due=nd(d.due,d.f);d.k=k1;(d.hist=d.hist||[]).push([dt,pr,{m:m,x:X,w:1}]);save();render();var c2=cinfo(d);alertM('✅ Pago registrado','Capital: '+fmt(pr)+(m>0?' · mora: '+fmt(m):'')+'<br>'+(k1>k0?'Cuotas cubiertas: '+(k1-k0)+' · próxima fecha '+d.due:'Cuota pendiente: '+fmt(c2.pend)))}
 function askUse(i){var g=S.goals.find(z=>z.id===i);mod('🆘 Usé dinero de '+esc(g.name),'<div class="mut" style="margin-bottom:8px">Para un imprevisto. Te digo cómo reponerlo.</div><input id="ma" type="number" inputmode="decimal" placeholder="Monto usado (S/)"><input id="mw" placeholder="¿En qué? (opcional)">',`saveUse('${i}')`)}
 function saveUse(i){var g=S.goals.find(z=>z.id===i),a=Math.min(num('#ma'),g.saved);if(!a)return;var d0=gdly(g);g.saved-=a;(g.hist=g.hist||[]).push([today(),-a]);gfix(g);S.gs.push({id:id(),date:today(),cat:'imp',name:($('#mw').value||'Imprevisto')+' (de '+g.name+')',amt:a,f:''});save();render();var d1=gdly(g);alertM('🆘 Imprevisto registrado','Sacaste '+fmt(a)+' de <b>'+esc(g.name)+'</b>.<br>'+(d1>d0?'Tu aporte diario pasa de '+fmt(d0)+' a <b>'+fmt(d1)+'</b>.<br>':'')+'Para reponerlo: separa <b>'+fmt(a/7)+'</b> extra al día durante 7 días.')}
 function fixDaily(){var dm=new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate();return S.gs.filter(x=>x.cat==='fijo').reduce((t,x)=>t+(x.f==='7'?x.amt/7:x.amt/dm),0)}
@@ -1227,7 +1227,8 @@ function WAL(s){return`<svg class="walic" viewBox="0 0 64 46" width="${s}" heigh
 function wOn(){return!!(S.wal&&S.wal.t0)}
 function wT(x){return typeof x.t==='number'?x.t:parseInt(String(x.id).slice(0,-3),36)||0}
 function wHM(t){var d=new Date(t);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
-function wPaid(){var d=0,f=0;S.debts.forEach(x=>(x.hist||[]).forEach(h=>d+=+h[1]||0));S.gs.filter(x=>x.cat==='fijo').forEach(x=>(x.hist||[]).forEach(h=>f+=+h[1]||0));(S.cards||[]).forEach(x=>(x.hist||[]).forEach(h=>f+=+h[1]||0));return{deb:d,fij:f}}
+function hMo(h){return h&&h[2]&&h[2].w&&+h[2].m>0?+h[2].m:0}
+function wPaid(){var d=0,f=0;S.debts.forEach(x=>(x.hist||[]).forEach(h=>d+=(+h[1]||0)+hMo(h)));S.gs.filter(x=>x.cat==='fijo').forEach(x=>(x.hist||[]).forEach(h=>f+=+h[1]||0));(S.cards||[]).forEach(x=>(x.hist||[]).forEach(h=>f+=+h[1]||0));return{deb:d,fij:f}}
 function wGs(x){return x.cat!=='fijo'&&!(x.cat==='imp'&&/ \(de /.test(x.name||''))}
 function wSync(){if(!wOn())return;var W=S.wal,t0=W.t0;[S.fills,S.gs.filter(wGs),S.rech].forEach(L=>L.forEach(x=>{if(!x.wm&&!x.wb&&!W.mm[x.id]&&wT(x)>=t0)W.mm[x.id]=W.def}));
  var p=wPaid();[['deb','💳 Abono a deudas'],['fij','📌 Pago de fijos y tarjetas']].forEach(k=>{var d=p[k[0]]-(W.snap[k[0]]||0);if(Math.abs(d)>.004){W.mv.push({id:id(),ts:Date.now(),k:k[0],auto:1,m:W.def,h:-d,l:d>0?k[1]:'↩️ '+k[1]+' (deshecho)'});W.snap[k[0]]=p[k[0]]}})}
@@ -3323,8 +3324,9 @@ function morAsk(i,X,dt,go){var d=S.debts.find(z=>z.id===i);if(!d||d.mode!=='cuot
  if(!(ex>.004&&ex<d.cuota&&c.pend>.004)){go();return}MORQ={i:i,X:X,dt:dt,go:go,ex:ex,pend:c.pend,mo:c.mora};MK=null;
  showM(`<div style="text-align:center"><div class="avbig" style="width:60px">${CONF('banco','ask')}</div><h1 class="mh">Pagaste ${fmt(ex)} más que la cuota</h1><div class="mut" style="margin-bottom:12px">Tu cuota era <b>${fmt(base)}</b> y pagaste <b>${fmt(X)}</b>. ¿Ese extra fue mora o interés por atraso?</div></div>
  <button class="tgb pri" onclick="morYes()">✅ Sí, fue mora o interés</button><div class="mut" style="font-size:12px;text-align:center;margin:-2px 0 10px">La cuota queda pagada y la próxima no cambia.</div>
+ <button class="tgb" onclick="morLater()">⏳ Me cobraron mora, pero la pago después</button><div class="mut" style="font-size:12px;text-align:center;margin:-2px 0 10px">Pagas solo la cuota y la mora queda como deuda aparte.</div>
  <button class="tgb" onclick="var f=MORQ.go;MORQ=null;hideM();f()">➕ No, es adelanto de la siguiente cuota</button>`)}
-function morYes(){var q=MORQ;MORQ=null;var d=S.debts.find(z=>z.id===q.i);if(!d)return hideM();var s0=snap('debts',d.id),k0=d.k||0,pr=Math.min(rem(d),q.pend),m=q.X-pr;d.paid+=pr;d.moraPaid=(d.moraPaid||0)+m;var k1=Math.min(d.n,kOf(d));if(k1===k0&&d.paid>=cSum(d,k0+1)-.01)k1=k0+1;for(var j=k0;j<k1;j++)d.due=nd(d.due,d.f);d.k=k1;(d.hist=d.hist||[]).push([q.dt,pr,{m:m,x:q.X}]);try{LGs('debts',d.id,s0,'pago de cuota con mora')}catch(e){}save();hideM();render();alertM('✅ Cuota pagada','Cuota: '+fmt(pr)+' · mora o interés: '+fmt(m)+'<br>Próxima fecha: <b>'+pd(d.due).toLocaleDateString('es-PE',{day:'2-digit',month:'2-digit',year:'numeric'})+'</b>')}
+function morYes(){var q=MORQ;MORQ=null;var d=S.debts.find(z=>z.id===q.i);if(!d)return hideM();var s0=snap('debts',d.id),k0=d.k||0,pr=Math.min(rem(d),q.pend),m=q.X-pr;d.paid+=pr;d.moraPaid=(d.moraPaid||0)+m;var k1=Math.min(d.n,kOf(d));if(k1===k0&&d.paid>=cSum(d,k0+1)-.01)k1=k0+1;for(var j=k0;j<k1;j++)d.due=nd(d.due,d.f);d.k=k1;(d.hist=d.hist||[]).push([q.dt,pr,{m:m,x:q.X,w:1}]);try{LGs('debts',d.id,s0,'pago de cuota con mora')}catch(e){}save();hideM();render();alertM('✅ Cuota pagada','Cuota: '+fmt(pr)+' · mora o interés: '+fmt(m)+(wOn()?'<br>Salieron <b>'+fmt(q.X)+'</b> de tu billetera':'')+'<br>Próxima fecha: <b>'+pd(d.due).toLocaleDateString('es-PE',{day:'2-digit',month:'2-digit',year:'numeric'})+'</b>')}
 var _sPC6=savePayC;savePayC=function(i){var X=num('#pa'),dt=($('#pdt')||{}).value||today(),a=arguments,t=this;var keep=[X,dt];morAsk(i,X,dt,function(){var e=document.createElement('div');e.style.display='none';e.innerHTML='<input id="pa" value="'+keep[0]+'"><input id="pdt" value="'+keep[1]+'">';if(!$('#pa'))document.body.appendChild(e);try{_sPC6.apply(t,a)}finally{e.remove()}})};
 var _pay6=pay;pay=function(i){var X=num('#p'+i),a=arguments,t=this;if(!X)return _pay6.apply(t,a);morAsk(i,X,today(),function(){var e=document.createElement('div');e.style.display='none';e.innerHTML='<input id="p'+i+'" value="'+X+'">';if(!$('#p'+i))document.body.appendChild(e);try{_pay6.apply(t,a)}finally{e.remove()}})};
 function morFix(i){var d=S.debts.find(z=>z.id===i),c=d&&cinfo(d);if(!d||!c||!(c.part>.004))return;confirmM('ed','¿Esos '+fmt(c.part)+' fueron mora?','La cuota que pagaste queda como pagada, los <b>'+fmt(c.part)+'</b> se anotan como mora y la fecha pasa a la siguiente cuota.',()=>{var s0=snap('debts',d.id);d.paid-=c.part;d.moraPaid=(d.moraPaid||0)+c.part;(d.moraLog=d.moraLog||[]).push([today(),c.part]);if(dl(d.due)<0)d.due=nd(d.due,d.f);try{LGs('debts',d.id,s0,'mora corregida')}catch(e){}save();render();toast('✅ Listo: '+fmt(c.part)+' anotados como mora')})}
@@ -4437,7 +4439,7 @@ window.upOpen=function(i){var d=S.debts.find(z=>z.id===i),L=lateOf(d);if(!L)retu
  var m=$('#md .mc');if(m)m.classList.add('dmc');upT()};
 window.upT=function(){var e=$('#upt');if(!e||!UPQ)return;var m=parseFloat(($('#upm')||{}).value)||0;e.innerHTML='Pagas en total<b>'+fmt(R2(UPQ.a+m))+'</b>'+(m>0?fmt(UPQ.a)+' de cuotas + '+fmt(m)+' de mora':'')};
 window.upGo=function(){var Q=UPQ,d=Q&&S.debts.find(z=>z.id===Q.id);if(!d){hideM();return}var m=R2(parseFloat(($('#upm')||{}).value)||0),dt=($('#upd')||{}).value||today(),s0=snap('debts',d.id),k0=d.k||0,pr=R2(Math.min(rem(d),Q.a));
- d.paid=R2(d.paid+pr);if(m>0)d.moraPaid=R2((d.moraPaid||0)+m);var k1=Math.min(d.n,kOf(d));for(var j=k0;j<k1;j++)d.due=nd(d.due,d.f||'m');d.k=k1;(d.hist=d.hist||[]).push([dt,pr,{m:m,x:R2(pr+m),up:1}]);
+ d.paid=R2(d.paid+pr);if(m>0)d.moraPaid=R2((d.moraPaid||0)+m);var k1=Math.min(d.n,kOf(d));for(var j=k0;j<k1;j++)d.due=nd(d.due,d.f||'m');d.k=k1;(d.hist=d.hist||[]).push([dt,pr,{m:m,x:R2(pr+m),up:1,w:1}]);
  try{LGs('debts',d.id,s0,'ponerme al día')}catch(e){}UPQ=null;save();render();
  alertM('🎉 ¡Te pusiste al día!','Pagaste <b>'+(k1-k0)+' cuotas</b> · '+fmt(pr)+(m>0?'<br>Mora o interés: '+fmt(m):'')+(rem(d)>.004?'<br>Tu próxima cuota es el <b>'+FDL(d.due)+'</b>':'<br>¡Y la deuda quedó terminada!'))};
 
@@ -4664,7 +4666,7 @@ function dhMap(){var W=W_(),M={},used={};if(!wOn())return M;
  var C=(W.mv||[]).filter(x=>x.k==='deb'&&x.auto&&!x.sp&&(x.h||0)<0);
  var E=[];(window.DALL||S.debts).forEach(d=>(d.hist||[]).forEach((h,j)=>E.push([d,h,j])));
  [1,0].forEach(pass=>E.forEach(e=>{var d=e[0],h=e[1],k=d.id+'|'+e[2];if(M[k])return;
-  var m=C.find(x=>!used[x.id]&&(pass?x.dn===d.id:!x.dn)&&ymd(x.ts)===h[0]&&Math.abs(mvTot(x)-(+h[1]||0))<.011);if(m){used[m.id]=1;M[k]=m}}));
+  var m=C.find(x=>!used[x.id]&&(pass?x.dn===d.id:!x.dn)&&ymd(x.ts)===h[0]&&Math.abs(mvTot(x)-((+h[1]||0)+hMo(h)))<.011);if(m){used[m.id]=1;M[k]=m}}));
  return M}
 window.dhMv=function(d,j){return dhMap()[d.id+'|'+j]||null};
 function sobOf(m){if(!m)return[];var L=S.sav.filter(x=>x.amt<0&&/^Usé · pago de deuda/.test(x.note||'')),own=L.filter(x=>x.pref===m.id);if(own.length)return own;
@@ -4675,7 +4677,7 @@ function mLbl(m){if(!m)return null;var W=W_(),sp=(W.mv||[]).find(z=>z.sp===m.id)
 
 /* nombre de la deuda en Movimientos y unión directa al crearse */
 var _wS95=wSync;wSync=function(){var W=S.wal,n=W&&W.mv?W.mv.length:0,ld=typeof LASTDEB!=='undefined'?LASTDEB:null;_wS95.apply(this,arguments);try{if(!W||!ld)return;var d=S.debts.find(z=>z.id===ld);if(!d||!d.hist||!d.hist.length)return;var h=d.hist[d.hist.length-1];
- W.mv.slice(n).forEach(x=>{if(x.k==='deb'&&x.auto&&(x.h||0)<0&&!x.dn&&h[0]===ymd(x.ts)&&Math.abs(-x.h-(+h[1]||0))<.011){x.dn=d.id;x.l='📌 Abono · '+esc(d.name.replace(' (ejemplo)',''))}})}catch(e){}};
+ W.mv.slice(n).forEach(x=>{if(x.k==='deb'&&x.auto&&(x.h||0)<0&&!x.dn&&h[0]===ymd(x.ts)&&Math.abs(-x.h-((+h[1]||0)+hMo(h)))<.011){x.dn=d.id;x.l='📌 Abono · '+esc(d.name.replace(' (ejemplo)',''))}})}catch(e){}};
 
 /* 4 · el sobre del chanchito ya no se usa solo: tú decides */
 var CURP=null;
@@ -4703,9 +4705,9 @@ var st=document.createElement('style');st.textContent=`
 `;document.head.appendChild(st);
 
 function hRows(d){var H=(d.hist||[]).map((y,j)=>[y,j]).reverse();if(!H.length)return'';var M=dhMap();
- return'<div class="dhl">'+H.map(z=>{var h=z[0],j=z[1],m=M[d.id+'|'+j],l=mLbl(m),sb=m?sobOf(m):[],sv=R2(-sb.reduce((t,x)=>t+x.amt,0)),mo=h[2]&&h[2].m?' · más mora '+fmt(h[2].m):'';
+ return'<div class="dhl">'+H.map(z=>{var h=z[0],j=z[1],m=M[d.id+'|'+j],l=mLbl(m),sb=m?sobOf(m):[],sv=R2(-sb.reduce((t,x)=>t+x.amt,0)),mo=h[2]&&h[2].m?' · incluye mora '+fmt(h[2].m):'';
   var sub=l?(l.t+(sv>.004?' · <span class="pg">🐷 '+fmt(sv)+' del chanchito</span>':'')):(wOn()&&h[0]>=ymd(W_().t0||0)?'Toca para ver cómo pagaste':'Antes de tu billetera');
-  return`<button type="button" class="dhr" onclick="dhEd('${d.id}',${j})"><span class="dhi">${sv>.004?'🐷':l?l.ic:'🧾'}</span><span class="dht"><b>${DL(h[0])}</b><small>${sub}${mo}</small></span><span class="dha">${fmt(+h[1]||0)}</span><i>›</i></button>`}).join('')+'</div>'}
+  return`<button type="button" class="dhr" onclick="dhEd('${d.id}',${j})"><span class="dhi">${sv>.004?'🐷':l?l.ic:'🧾'}</span><span class="dht"><b>${DL(h[0])}</b><small>${sub}${mo}</small></span><span class="dha">${fmt(R2((+h[1]||0)+(h[2]&&+h[2].m||0)))}</span><i>›</i></button>`}).join('')+'</div>'}
 var _dD95=dDetail;dDetail=function(d){var h=_dD95.apply(this,arguments);try{var a=h.indexOf('<div class="v9hl">'),b=h.lastIndexOf('</div></details>');if(a<0||b<a)return h;
  var inner=h.slice(a+18,b),nt=(inner.match(/<div class="nt">[\s\S]*?<\/div>/g)||[]).join('');return h.slice(0,a+18)+hRows(d)+nt+h.slice(b)}catch(e){return h}};
 
@@ -5014,6 +5016,101 @@ var _aj71=secAj;secAj=function(){var h=_aj71.apply(this,arguments),k='<div class
 var _fsA71=fsApps;fsApps=function(){var r=_fsA71.apply(this,arguments);try{if(!S.apps){S.apps={indrive:1,callefy:1,uber:0,asked:1};save()}var g=$('#md .mc');if(g&&!$('#md .fsub'))g.insertAdjacentHTML('beforeend',`<button class="g fsub" style="width:100%;margin-top:8px" onclick="hideM();setTimeout(()=>appsOpen(),250)">🖤 ¿Trabajas con Uber? Toca aquí · beta</button>`)}catch(e){}return r};
 window.ubAd=function(){if(S.apps&&S.apps.asked)return;MK=null;showM(`<div style="text-align:center"><div class="avbig" style="width:86px;margin:0 auto">${CONF('coach','ok')}</div><div style="display:inline-block;margin:6px 0 4px;padding:4px 12px;border-radius:99px;background:rgba(127,127,127,.14);border:1px solid rgba(127,127,127,.4);font-weight:800;font-size:12px">🆕 NUEVO · BETA</div><h1 class="mh" style="margin:4px 0 6px">¡Llegó Uber a Monffussio!</h1><div class="mut" style="margin-bottom:12px;line-height:1.45">Ahora puedo llevar tus viajes de Uber: tu saldo en Uber, la comisión de cada viaje y el depósito de los lunes.</div><div style="width:110px;margin:0 auto 6px">${car(UC(),110)}</div><b style="font-size:20px;display:block;margin:6px 0 12px">¿Trabajas con Uber?</b></div><button class="tfgo" style="background:${UC()};color:${APT(UP)}" onclick="S.apps={indrive:1,callefy:1,uber:0,asked:1};save();hideM();setTimeout(()=>{MA={indrive:1,uber:1,callefy:1};maR()},260)">✅ Sí, activar Uber</button><button class="nmno" style="margin-top:8px" onclick="S.apps={indrive:1,callefy:1,uber:0,asked:1};save();hideM();toast('👍 Listo. Si un día usas Uber, actívalo en Ajustes · Mis apps')">No, no uso Uber</button><div class="mut" style="text-align:center;font-size:12px;margin-top:6px">Puedes cambiarlo cuando quieras en Ajustes · Mis apps</div>`)};
 setTimeout(function adT2(){try{if(S.apps&&S.apps.asked)return;if(S.demo||!(S.inc||[]).length)return;var md=$('#md');if((md&&md.style.display==='flex')||(typeof vwOn==='function'&&vwOn())||$('#mfg')){setTimeout(adT2,4000);return}ubAd()}catch(e){}},4500);
+})();
+</script>
+<script>
+/* v7.3 · moras honestas: la mora sale de la billetera, mora pendiente, agregar mora o sobrecosto, un solo total, buscador con terminadas */
+(function(){
+var R2=x=>Math.round(x*100)/100;
+var MES=['ene','feb','mar','abr','may','jun','jul','ago','set','oct','nov','dic'],DSM=['dom','lun','mar','mié','jue','vie','sáb'];
+var DL=s=>{var x=pd(s);return DSM[x.getDay()]+' '+x.getDate()+' '+MES[x.getMonth()]};
+var nm=d=>esc(String(d.name||'').replace(' (ejemplo)',''));
+var KN={mora:'mora',int:'interés',sob:'sobrecosto'};
+var st=document.createElement('style');st.textContent=`
+.moab{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 0;padding:12px 14px;border-radius:18px;background:rgba(245,158,11,.1);border:1.5px solid rgba(245,158,11,.4);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.moab span{font-size:22px}.moab div{flex:1;line-height:1.25}.moab b{display:block;font-size:15px;font-weight:800}.moab small{font-size:12px;color:var(--mut)}.moab i{font-style:normal;color:var(--mut);font-size:18px}
+.mok{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 6px}
+.mok button,.mop button{padding:12px 6px;border-radius:16px;font-size:13.5px;font-weight:700;background:rgba(127,127,127,.1);border:1.5px solid rgba(127,127,127,.18);color:inherit;box-shadow:none}
+.mok button.on,.mop button.on{background:rgba(245,158,11,.18);border-color:#f59e0b;color:inherit}
+.mop{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}
+.mom{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}.mom button{flex:1;min-width:90px;padding:11px 8px;border-radius:99px;font-size:14px;font-weight:700;background:rgba(127,127,127,.1);border:1.5px solid rgba(127,127,127,.18);color:inherit;box-shadow:none}.mom button.on{background:rgba(37,99,235,.2);border-color:#3b82f6}
+.mohs{padding:12px 14px;border-radius:18px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);margin:12px 0 0}
+.mohs b{display:block;font-size:14.5px}.mohs small{display:block;font-size:12px;color:var(--mut);margin:2px 0 8px}
+.mohs button{width:100%;padding:11px;border-radius:99px;font-size:14px;font-weight:700}
+.dqp .dqd{opacity:.85}
+`;document.head.appendChild(st);
+
+/* la mora pendiente vive como mini deuda unida a su deuda */
+function moDebt(d,amt,due,k){var o={id:id(),t:'Mini deuda',name:String(d.name||'').replace(' (ejemplo)','')+' · '+(KN[k||'mora']||'mora'),phone:d.phone||'',col:d.col||'#f59e0b',mode:'chica',f:'m',cuota:0,total:R2(amt),paid:0,due:due||today(),moOf:d.id,moK:k||'mora',hist:[]};S.debts.push(o);return o}
+window.moDebt=moDebt;
+
+/* pagué la cuota pero la mora la pago después */
+window.morLater=function(){var q=MORQ;MORQ=null;var d=q&&S.debts.find(z=>z.id===q.i);if(!d)return hideM();var s0=snap('debts',d.id),k0=d.k||0,pr=R2(Math.min(rem(d),q.pend)),m=R2(q.X-pr);
+ d.paid=R2(d.paid+pr);var k1=Math.min(d.n,kOf(d));if(k1===k0&&d.paid>=cSum(d,k0+1)-.01)k1=k0+1;for(var j=k0;j<k1;j++)d.due=nd(d.due,d.f);d.k=k1;(d.hist=d.hist||[]).push([q.dt,pr]);
+ try{LASTDEB=d.id}catch(e){}var o=m>.004?moDebt(d,m,today(),'mora'):null;try{LGs('debts',d.id,s0,'cuota pagada, mora pendiente')}catch(e){}
+ save();hideM();render();alertM('✅ Cuota pagada','Cuota: <b>'+fmt(pr)+'</b>'+(wOn()?' · salió de tu billetera':'')+(o?'<br>⏳ La mora de <b>'+fmt(m)+'</b> quedó pendiente como <b>'+esc(o.name)+'</b>. Cuando la pagues, tócala y págala.':''))};
+
+/* ➕ agregar mora o sobrecosto a cualquier deuda, aunque ya esté terminada */
+window.MOA=null;
+window.morAdd=function(i){var d=S.debts.find(z=>z.id===i);if(!d)return;var M=PMS();MOA={i:i,a:'',k:'mora',p:null,m:M.indexOf('Plin')>=0?'Plin':M[0],dt:today()};moaR()};
+function moaR(){var Q=MOA,d=Q&&S.debts.find(z=>z.id===Q.i);if(!d)return hideM();var M=PMS();MK=null;
+ showM(`<h1 class="mh">➕ Mora o sobrecosto</h1><div class="mut" style="text-align:center;margin-bottom:10px">${nm(d)} · lo que te cobraron de más</div>
+ <div class="nfl">¿Cuánto?</div><label class="nfm"><small>S/</small><input id="moaa" type="number" inputmode="decimal" placeholder="0" value="${Q.a}" oninput="MOA.a=this.value"></label>
+ <div class="nfl">¿Qué es?</div><div class="mok">${[['mora','⏰ Mora'],['int','💸 Interés'],['sob','➕ Sobrecosto']].map(k=>`<button class="${Q.k===k[0]?'on':''}" onclick="MOA.a=$('#moaa').value;MOA.k='${k[0]}';moaR()">${k[1]}</button>`).join('')}</div>
+ <div class="nfl">¿Ya lo pagaste?</div><div class="mop"><button class="${Q.p===1?'on':''}" onclick="MOA.a=$('#moaa').value;MOA.p=1;moaR()">✅ Sí, ya lo pagué</button><button class="${Q.p===0?'on':''}" onclick="MOA.a=$('#moaa').value;MOA.p=0;moaR()">⏳ Todavía no</button></div>
+ ${Q.p===1&&wOn()?`<div class="nfl">¿Con qué pagaste?</div><div class="mom">${M.map(m=>`<button class="${Q.m===m?'on':''}" onclick="MOA.a=$('#moaa').value;MOA.m='${m}';moaR()">${WIC[m]||'💵'} ${m}</button>`).join('')}</div><div class="mut" style="font-size:12px;margin-bottom:4px">Sale de tu ${Q.m} al guardar.</div>`:''}
+ ${Q.p===0?`<div class="nfl">¿Cuándo lo pagas?</div><input id="moad" type="date" value="${Q.dt}" onchange="MOA.dt=this.value"><div class="mut" style="font-size:12px;margin:4px 0">Queda como deuda aparte y no toca tu plata hasta que la pagues.</div>`:''}
+ <div class="row" style="margin-top:12px"><button class="g" onclick="moaBack()">Cancelar</button><button onclick="moaGo()">✓ Guardar</button></div>`);
+ var m=$('#md .mc');if(m)m.classList.add('dmc')}
+window.moaBack=function(){var Q=MOA;MOA=null;hideM();if(Q)setTimeout(()=>debOpen(Q.i),260)};
+window.moaGo=function(){var Q=MOA,d=Q&&S.debts.find(z=>z.id===Q.i);if(!d)return hideM();var e=$('#moaa');if(e)Q.a=e.value;var a=R2(parseFloat(Q.a)||0);
+ if(!(a>0)){toast('⚠️ Escribe el monto');return}if(Q.p==null){toast('⚠️ Dime si ya lo pagaste');return}var s0=snap('debts',d.id);
+ if(Q.p===1){var W=S.wal,n=W&&W.mv?W.mv.length:0;d.moraPaid=R2((d.moraPaid||0)+a);(d.hist=d.hist||[]).push([today(),0,{m:a,x:a,w:1,ad:1,k:Q.k}]);try{LGs('debts',d.id,s0,KN[Q.k]+' agregada')}catch(x){}save();
+  try{if(wOn())W.mv.slice(n).forEach(x=>{if(x.k==='deb'&&x.auto&&Math.abs(-x.h-a)<.011){x.m=Q.m;x.dn=d.id;x.l='⏰ '+(KN[Q.k]||'mora').replace(/^./,c=>c.toUpperCase())+' · '+nm(d)}});save()}catch(x){}
+  MOA=null;hideM();render();toast('✅ '+fmt(a)+' de '+KN[Q.k]+(wOn()?' · salió de tu '+Q.m:''));setTimeout(()=>debOpen(d.id),300)}
+ else{var o=moDebt(d,a,Q.dt||today(),Q.k);try{LGs('debts',d.id,s0,KN[Q.k]+' pendiente')}catch(x){}MOA=null;save();hideM();render();toast('⏳ Quedó pendiente: '+esc(o.name)+' · '+fmt(a));setTimeout(()=>debOpen(o.id),300)}};
+
+/* la mora de un pago que en verdad no pagaste: pasa a pendiente */
+window.morUnpaid=function(i,j,cb){var d=S.debts.find(z=>z.id===i),h=d&&d.hist&&d.hist[j];if(!h||!h[2]||!(h[2].m>0))return;var m=R2(h[2].m),s0=snap('debts',d.id),om=null,W=S.wal,n0=W&&W.mv?W.mv.length:0;try{if(h[2].w)om=window.dhMv(d,j)}catch(e){}
+ d.moraPaid=R2(Math.max(0,(d.moraPaid||0)-m));if(h[1]>0){h[2].m=0;h[2].x=h[1];h[2].q=1}else d.hist.splice(j,1);
+ var o=moDebt(d,m,today(),h[2].k||'mora');try{LGs('debts',d.id,s0,'mora pasada a pendiente')}catch(e){}save();try{if(om&&om.m)W.mv.slice(n0).forEach(x=>{if(x.k==='deb'&&x.auto&&x.h>0)x.m=om.m});save()}catch(e){}render();
+ toast('⏳ '+fmt(m)+' de mora quedan pendientes en '+esc(o.name));if(cb)cb(o)};
+var MDH=null;window.dhMoNo=function(){var e=MDH;if(!e)return;var d=S.debts.find(z=>z.id===e.i),h=d&&d.hist[e.j];if(!h)return;
+ ask2('¿Esa mora no la pagaste?',fmt(h[2].m)+' · '+nm(d),'¿Seguro?','La mora sale de lo pagado y queda como deuda aparte'+(h[2].w?', y '+fmt(h[2].m)+' vuelven a tu billetera':'')+'.','⏳ Sí, la debo',()=>{MDH=null;morUnpaid(e.i,e.j,o=>setTimeout(()=>debOpen(o.id),300))})};
+var _dhE=dhEd;window.dhEd=dhEd=function(i,j){_dhE.apply(this,arguments);try{MDH={i:i,j:j};var d=S.debts.find(z=>z.id===i),h=d&&d.hist&&d.hist[j];if(!h||!h[2]||!(h[2].m>0))return;var b=$('#md .dhx');if(!b)return;
+ b.insertAdjacentHTML('beforebegin',`<div class="mohs"><b>⏰ Incluye ${fmt(h[2].m)} de mora</b><small>Si esa mora todavía no la pagas, pásala a pendiente.</small><button class="g" onclick="dhMoNo()">⏳ Esa mora la debo todavía</button></div>`)}catch(e){}};
+
+/* botón en el detalle de cada deuda */
+var _dD73=dDetail;dDetail=function(d){var h=_dD73.apply(this,arguments);try{if(d.moOf)return h;var P=S.debts.filter(z=>z.moOf===d.id&&rem(z)>.004),pa=P.reduce((t,z)=>t+rem(z),0);
+ var b=(pa>.004?`<button class="moab" style="border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.08)" onclick="hideM();setTimeout(()=>debOpen('${P[0].id}'),240)"><span>⏳</span><div><b>Mora pendiente · ${fmt(pa)}</b><small>Todavía la debes · toca para pagarla</small></div><i>›</i></button>`:'')+`<button class="moab" onclick="morAdd('${d.id}')"><span>➕</span><div><b>Agregar mora o sobrecosto</b><small>Si te cobraron de más, aunque ya la hayas terminado</small></div><i>›</i></button>`;
+ var k=h.indexOf('<button class="v9rm"');h=k>-1?h.slice(0,k)+b+h.slice(k):h+b}catch(e){}return h};
+
+/* un solo total de moras: igual en la fila y en su ventana */
+morMonth=function(){var AL=window.DALL||S.debts,mo=today().slice(0,7),t=0,n=0,all=0,dt=0;AL.forEach(d=>{
+ if(d.moOf){(d.hist||[]).forEach(h=>{var v=+h[1]||0;all+=v;dt+=v;if(String(h[0]).slice(0,7)===mo){t+=v;n++}});return}
+ all+=+d.moraPaid||0;(d.hist||[]).forEach(h=>{if(h[2]&&h[2].m>0){dt+=h[2].m;if(String(h[0]).slice(0,7)===mo){t+=h[2].m;n++}}});(d.moraLog||[]).forEach(l=>{dt+=l[1];if(String(l[0]).slice(0,7)===mo){t+=l[1];n++}})});
+ var un=R2(all-dt);if(un>.004&&mo==='2026-12'){t+=un;n++}return{t:R2(t),n:n,all:R2(all)}};
+var _mF=window._moF;window._moF=function(){var A=S.debts;if(window.DALL)S.debts=window.DALL;try{return _mF.apply(this,arguments)}finally{S.debts=A}};
+
+/* lo que has pagado: la mora pendiente pagada cuenta como mora */
+var _pR73=paidRep;window.paidRep=paidRep=function(){var A=S.debts;S.debts=A.map(d=>d.moOf?Object.assign({},d,{hist:[],paid:0,total:0,moraPaid:R2(d.paid||0),lent:0}):d);try{return _pR73.apply(this,arguments)}finally{S.debts=A}};
+
+/* buscador: también encuentra las deudas terminadas */
+var _dF73=dFilt;dFilt=function(){var r=_dF73.apply(this,arguments);try{var q=nrmT(DQ).trim(),w=$('#dqp');if(!w||!q)return r;
+ var F=S.debts.filter(d=>rem(d)<=.004&&(d.total||0)>0&&nrmT(d.name).indexOf(q)>-1).slice(0,6);
+ w.insertAdjacentHTML('beforeend',F.map(d=>`<button class="dqd" onclick="debOpen('${d.id}')">✅ ${nm(d)} · terminada ›</button>`).join(''))}catch(e){}return r};
+
+/* una sola vez: moras anotadas antes que nunca salieron de tu billetera */
+function oldMo(){var c=ds(new Date(Date.now()-10*864e5)),L=[];S.debts.forEach(d=>(d.hist||[]).forEach((h,j)=>{if(h[2]&&+h[2].m>0&&!h[2].w&&!h[2].q&&!h[2].ok&&h[0]>=c)L.push([d,j])}));return L}
+window.oldMoAsk=function(){try{var L=oldMo();if(!L.length||!wOn())return;var md=$('#md');if(md&&md.style.display==='flex')return;var d=L[0][0],j=L[0][1],h=d.hist[j],M=PMS();MK=null;
+ showM(`<div style="text-align:center"><div class="avbig" style="width:60px">${CONF('banco','ask')}</div><h1 class="mh">Revisé tus moras</h1><div class="mut" style="margin-bottom:12px">En <b>${nm(d)}</b> anotaste <b>${fmt(h[2].m)}</b> de mora el ${DL(h[0])}, pero esa plata no salió de tu billetera. ¿Ya la pagaste?</div></div>
+ <button class="tgb pri" onclick="hideM();morUnpaid('${d.id}',${j},()=>setTimeout(oldMoAsk,500))">⏳ No, todavía la debo</button><div class="mut" style="font-size:12px;text-align:center;margin:-2px 0 10px">Queda como deuda aparte y tu plata no cambia.</div>
+ ${M.map(m=>`<button class="tgb" onclick="oldMoPaid('${d.id}',${j},'${m}')">✅ Sí, descuéntala de mi ${m}</button>`).join('')}
+ <button class="tgb" onclick="oldMoOk('${d.id}',${j})">👌 Sí, y mi billetera ya cuadra</button>`)}catch(e){}};
+window.oldMoPaid=function(i,j,m){var d=S.debts.find(z=>z.id===i),h=d&&d.hist[j];if(!h)return hideM();var a=R2(h[2].m),W=S.wal,n=W.mv.length;h[2].w=1;save();
+ try{W.mv.slice(n).forEach(x=>{if(x.k==='deb'&&x.auto&&Math.abs(-x.h-a)<.011){x.m=m;x.dn=d.id;x.l='⏰ Mora · '+nm(d)}});save()}catch(e){}hideM();render();toast('✅ '+fmt(a)+' de mora salieron de tu '+m);setTimeout(oldMoAsk,500)};
+window.oldMoOk=function(i,j){var d=S.debts.find(z=>z.id===i),h=d&&d.hist[j];if(h){h[2].ok=1;save()}hideM();render();toast('👌 Listo, no cambia nada');setTimeout(oldMoAsk,500)};
+setTimeout(oldMoAsk,4500);
 })();
 </script>
 <script>
