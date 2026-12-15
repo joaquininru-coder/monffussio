@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="14 dic 2026 · v7.8">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="15 dic 2026 · v7.9">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -902,7 +902,7 @@ function exportC(){var t=JSON.stringify({app:'conffussio',v:2,at:new Date().toIS
 function importC(){var v=$('#bk').value;if(!v.trim()){toast('Pega primero tu configuración');return}if(!IC){IC=1;render();$('#bk').value=v;return}
  try{var o=JSON.parse(v),d=o&&o.data&&(o.app==='conffussio'||o.app==='confucio')?o.data:o;if(!d||!Array.isArray(d.debts))throw 0;S=norm(d);IC=0;NC=PAL[S.debts.length%PAL.length];NG=PAL[(S.goals.length+3)%PAL.length];save();apply();render();toast('✅ Configuración importada')}catch(e){IC=0;render();toast('❌ Texto inválido, no se cambió nada')}}
 function pic(i,inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=()=>{var im=new Image();im.onload=()=>{var c=document.createElement('canvas'),k=Math.min(1,480/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.debts.forEach(d=>{if(d.id===i)d.img=c.toDataURL('image/jpeg',.6)});act0()};im.src=r.result};r.readAsDataURL(f)}
-const ets=x=>x.t||pd(x.date).getTime()+432e5,rate=x=>{var t=x.ct||'r';if((x.p||0)===3)return (x.uc!=null?x.uc:((S.pl[3]||{}).c||25))/100;return (x.p||0)===1||t==='0'?0:t==='1'?.01:((x.p||0)===0&&window.cAt?cAt(x):S.pl[x.p||0].c)/100};
+const ets=x=>x.t||pd(x.date).getTime()+432e5,rate=x=>{var t=x.ct||'r';if((x.p||0)===3)return (x.uc!=null?x.uc:((S.pl[3]||{}).c||25))/100;return (x.p||0)===1||t==='0'?0:t==='1'?(window.R1||.0118):((x.p||0)===0&&window.cAt?cAt(x):S.pl[x.p||0].c)/100};
 function SM(){if(SMC)return SMC;var ev=[],tr={},B=[0,0,0,0],R=[0,0,0,0],loss=[],cov=[],CB={};
  S.inc.forEach(x=>ev.push({k:3,t:ets(x),x:x}));S.bon.forEach(x=>ev.push({k:1,t:ets(x),x:x}));S.rech.forEach(x=>ev.push({k:2,t:ets(x),x:x}));S.ref.forEach(x=>ev.push({k:2,t:ets(x),x:x,r:1}));(S.can||[]).forEach(x=>{if(x.c>0)ev.push({k:4,t:x.t,x:x})});(S.cadj||[]).forEach(x=>ev.push({k:5,t:x.t,x:x}));(S.badj||[]).forEach(x=>ev.push({k:7,t:x.t||parseInt(String(x.id).slice(0,-3),36)||pd(x.date).getTime()+432e5,x:x}));
  S.rb.forEach((b,p)=>{if(b)ev.push({k:0,t:pd(b.d).getTime(),x:{p:p,amt:b.a}})});
@@ -2216,7 +2216,7 @@ secAj=function(){var on=botOn(),bt=S.bkt?dAgo(S.bkt):'nunca',old=!S.bkt||Date.no
  ${ajRow('🚗','#c2763a','Mi carro',esc(carNm())+' · tanques GLP '+(S.fx.cg||'—')+' y gasolina '+(S.fx.ca||'—')+' gal','',"CE=null;carEd()")}
  ${ajRow('🏠','#ec4899','Gastos fijos más o menos','Cuarto, luz, celular…','','fxWiz()')}</div>
  <div class="ajg"><div class="ajgt">📱 Plataformas y comisión</div>
- ${[0,1].map(i=>`<div class="ajpl" style="--sc:${PC[i]}"><span class="aji">🚗</span><input value="${esc(S.pl[i].n)}" aria-label="Nombre de la app" onchange="S.pl[${i}].n=this.value||'App';act0()">${i===1?'<span class="ajp on">0% fijo</span>':`<label class="ajpc"><input type="number" inputmode="decimal" value="${S.pl[0].c}" aria-label="Comisión" onchange="comSet(parseFloat(this.value)||0)"><i>%</i></label>`}</div>`).join('')}${window.chHtml?chHtml():''}
+ ${[0,1].map(i=>`<div class="ajpl" style="--sc:${PC[i]}"><span class="aji">🚗</span><input value="${esc(S.pl[i].n)}" aria-label="Nombre de la app" onchange="S.pl[${i}].n=this.value||'App';act0()">${i===1?'<span class="ajp on">0% fijo</span>':`<label class="ajpc"><input type="number" inputmode="decimal" value="${S.pl[0].c}" aria-label="Comisión" onchange="comSet(parseFloat(this.value)||0)"><i>%</i></label>`}</div>`).join('')}${window.chHtml?chHtml():''}${window.ccBtn?ccBtn():''}
  <div class="ajn"><label><small>⚡ Cada recarga</small><span><i>S/</i><input type="number" inputmode="decimal" value="${S.rec}" onchange="S.rec=+this.value||25;save()"></span></label><label><small>📆 Ponerte al día en</small><span><input type="number" inputmode="numeric" value="${S.cu}" onchange="S.cu=Math.max(1,+this.value||7);act0()"><i>días</i></span></label></div></div>
  <div class="ajg"><div class="ajgt">💾 Tus datos</div>
  <div class="ajbk${old?' w':''}"><div><b>${old?'⚠️ ':'✅ '}Copia de seguridad</b><small>Última: ${bt}. Tus datos solo viven en este celular: guarda la copia en tus notas o en tu WhatsApp.</small></div><div class="row"><button onclick="bkNow()">📋 Copiar</button><button class="g" onclick="rsOpen()">📥 Restaurar</button></div></div>
@@ -2724,9 +2724,9 @@ function rpX(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 function rpLock(){var off={};['cob','com','fue','pag','net','cha','cmp'].forEach(k=>{if(!RP[k])off[k]=1});var au={},tr=['cob','com','fue','pag','net'].filter(k=>off[k]);if(tr.length===1){au[tr[0]==='net'?'com':'net']=1}return{off:off,au:au,h:k=>!!(off[k]||au[k])}}
 function rpMs(d,hm){if(!hm)return 0;if(typeof hm==='number'||/^\d{9,}$/.test(String(hm)))return +hm;var a=String(hm).split(':');var x=pd(d);x.setHours(+a[0]||0,+a[1]||0,0,0);return x.getTime()}
 function rpData(d){
- var L=work(d)?dGoal(d):0,g=liq(d),p=L>0?g/L:0,lv=L>0?(g<=.005?0:p<.25?1:p<.5?2:p<.75?3:p<1?4:p<1.25?5:p<1.5?6:p<2?7:8):-1;
+ var L=work(d)?dGoal(d):0,g=liq(d),p=L>0?g/L:0,lv=L>0?lvOf(p,g):-1;
  var N=lv<0?['😎','Día de descanso','Hoy no se trabaja, se recarga. 🔋','#14b8a6']:(CFN[Math.min(lv,CFN.length-1)]||CFN[0]);
- var svg='';try{var _c=cfLv;cfLv=function(){return lv<0?2:lv};var h=cfCard();cfLv=_c;var w=document.createElement('div');w.innerHTML=h;var e=w.querySelector('.cfm svg');if(e)svg=e.outerHTML}catch(err){}
+ var svg='',_c=cfLv;try{cfLv=function(){return lv<0?2:lv};var h=cfCard();cfLv=_c;var w=document.createElement('div');w.innerHTML=h;var e=w.querySelector('.cfm svg');if(e)svg=e.outerHTML}catch(err){}finally{cfLv=_c}
  var I=S.inc.filter(x=>x.date===d),fu=S.fills.filter(x=>x.date===d).reduce((a,x)=>a+(+x.amt||0),0);
  var pv=ds(new Date(pd(d).getTime()-7*864e5)),gp=liq(pv),cmp=gp>.5&&g>0?Math.round((g/gp-1)*100):null;
  var sh=S.shifts.filter(s=>s.date===d).map(s=>({s:s.s,e:s.e,h:(s.e-s.s-restMs(s,0))/36e5,km:(+s.km1>0&&+s.km0>0)?(+s.km1-s.km0):0}));
@@ -5160,6 +5160,9 @@ function mig2(){try{if(S.cm76||!S.pl||!S.pl[0])return;S.cm76=1;window.RND=false;
   if(!hit&&L.length===1&&Math.abs(L[0].c-12.8)<.001)L.push({d:CF,c:12.82});S.pl[0].ch=L});
  window.RND=true;save();SMC=null;FX=null;RQ=null;render()}catch(e){window.RND=true}}
 mig2();
+/* v7.9 · los viajes al 1 % en InDrive cobran 1.18 %: 1 % más IGV. Se corrige en todos los días y el saldo queda igual */
+function mig3(){try{if(S.cm79||!S.pl||!S.pl[0])return;S.cm79=1;window.R1=.01;keep(()=>{window.R1=.0118});window.R1=.0118;save();SMC=null;FX=null;RQ=null;render()}catch(e){window.R1=.0118}}
+mig3();
 })();
 </script>
 <script>
@@ -5170,6 +5173,26 @@ var _ds=DRsug;window.DRsug=function(r){if(S.nfs)return'';return _ds.apply(this,a
 var _cf=cfCard;window.cfCard=function(){var h=_cf.apply(this,arguments);if(S.nfs)h=h.replace(/<div class="sugm">[\s\S]*?<\/div>/,'');return h};
 var _aj=secAj;window.secAj=function(){var h=_aj.apply(this,arguments),on=!S.nfs,row=ajRow('⛽','#f59e0b','Recordar separar combustible',on?'Te sale el foquito con cuánto separar':'Ya no te lo recuerdo, igual se ve lo que usaste',`<span class="ajp${on?' on':''}">${on?'ON':'OFF'}</span>`,"S.nfs=!S.nfs;act0();toast(S.nfs?'⛽ Listo, ya no te recuerdo separar':'⛽ Te vuelvo a recordar separar')");var k='<button class="ajr" style="--sc:#ec4899"';return h.indexOf(k)>-1?h.replace(k,row+k):h};
 try{render()}catch(e){}
+})();
+</script>
+<script>
+/* v7.9 · celebraciones solo al registrar plata, y calculadora de comisión exacta */
+(function(){
+function tot(){var a=0;S.inc.forEach(x=>a+=+x.amt||0);(S.xin||[]).forEach(x=>a+=+x.amt||0);return Math.round(a*100)}
+var INCN=tot(),INCT=0;
+var _rd=render;window.render=function(){var n=tot();if(n>INCN)INCT=Date.now();INCN=n;return _rd.apply(this,arguments)};
+function fresh(){return Date.now()-INCT<20000}
+var _br=billRain;window.billRain=function(){if(fresh())return _br.apply(this,arguments)};
+var _rt=rainTier;window.rainTier=function(force){if(force||fresh())return _rt.apply(this,arguments);try{var t=today(),L=work(t)?dGoal(t):0;if(!(L>0))return;var T=tierOf(liq(t)/L);if(!S.rnt||S.rnt.d!==t||T>S.rnt.v){S.rnt={d:t,v:T};save()}}catch(e){}};
+window.ccBtn=function(){return`<button class="g" style="width:100%;margin-top:8px;min-height:44px;border-radius:14px;font-weight:800" onclick="ccCalc()">🧮 Calcular mi comisión exacta</button>`};
+window.ccCalc=function(){MK=null;var r=i=>`<div class="row" style="margin-bottom:6px"><input id="cq${i}" type="number" inputmode="decimal" placeholder="Cobraste" style="flex:1;margin:0"><input id="cn${i}" type="number" inputmode="decimal" placeholder="Te dejó ${esc(S.pl[0].n)}" style="flex:1;margin:0"></div>`;
+ showM(`<h1 class="mh">🧮 Tu comisión exacta</h1><div class="mut" style="text-align:center;margin-bottom:12px">Pon 2 o 3 viajes normales, no los de 1 %. En la izquierda lo que te pagó el pasajero y en la derecha lo que te muestra ${esc(S.pl[0].n)} en su historial. Mejor si son viajes caros.</div>${r(1)}${r(2)}${r(3)}<div id="ccr" class="mut" style="text-align:center;min-height:22px;margin:8px 0"></div><div class="row"><button class="g" onclick="hideM();render()">Cancelar</button><button onclick="ccGo()">Calcular</button></div>`)};
+window.ccGo=function(){var V=[];for(var i=1;i<=3;i++){var c=parseFloat($('#cq'+i).value),n=parseFloat($('#cn'+i).value);if(c>0&&n>0&&n<c)V.push([c,Math.round((c-n)*100)])}
+ var o=$('#ccr');if(!V.length){o.innerHTML='<span style="color:#f87171">Pon al menos un viaje con los dos montos.</span>';return}
+ var ok=[];for(var k=0;k<=4000;k++){var r=k/1e4;if(V.every(v=>Math.round(v[0]*r*100+1e-7)===v[1]))ok.push(k)}
+ var pc;if(ok.length){var m=ok[Math.floor((ok.length-1)/2)];pc=Math.round(m)/100}else{pc=Math.round(V.reduce((a,v)=>a+v[1]/v[0],0)/V.length*100)/100}
+ pc=Math.round(pc*100)/100;
+ o.innerHTML=(ok.length?'✓ Con <b>'+pc+'%</b> te cuadran todos los viajes al céntimo.':'Más o menos <b>'+pc+'%</b>. No cuadró exacto, revisa los montos o prueba con otros viajes.')+`<div style="margin-top:10px"><button style="width:100%" onclick="hideM();comSet(${pc})">Usar ${pc}%</button></div>`};
 })();
 </script>
 </body></html>
