@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="15 dic 2026 · v7.14">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="15 dic 2026 · v7.15">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -715,6 +715,10 @@ nav#nav::before{content:'© 2026 Joaquin Inru · Monffussio 🐵';flex:0 0 100%;
 #app::after{content:"";display:block;height:24px}.bkwb{display:flex;gap:8px;margin-top:10px}.bkwb button{min-height:42px;border-radius:99px;font-weight:800;font-size:13px;padding:0 14px}.bkwb button:first-child{flex:1;background:#0ea5e9;color:#04121b;border:0}
 </style></head><body><div id="spl"><svg class="mlg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="mlbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#0f172a"/></linearGradient><radialGradient id="mlfur" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#9a5b2e"/><stop offset="1" stop-color="#5e3315"/></radialGradient><radialGradient id="mlface" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#f6d2a8"/><stop offset="1" stop-color="#e0a774"/></radialGradient><linearGradient id="mlgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4250"/><stop offset=".5" stop-color="#0b0d12"/><stop offset="1" stop-color="#000"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#mlbg)"/><circle cx="120" cy="250" r="58" fill="url(#mlfur)"/><circle cx="120" cy="250" r="34" fill="#e8b585"/><circle cx="392" cy="250" r="58" fill="url(#mlfur)"/><circle cx="392" cy="250" r="34" fill="#e8b585"/><circle cx="256" cy="262" r="140" fill="url(#mlfur)"/><path d="M256 170c-30-20-95-10-98 55-28 15-35 70-10 105 25 45 70 62 108 62s83-17 108-62c25-35 18-90-10-105-3-65-68-75-98-55z" fill="url(#mlface)"/><ellipse cx="256" cy="335" rx="54" ry="34" fill="#efc095"/><ellipse cx="240" cy="318" rx="6" ry="5" fill="#5e3315"/><ellipse cx="272" cy="318" rx="6" ry="5" fill="#5e3315"/><path d="M222 345q34 26 68 0" stroke="#5e3315" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M150 248h212" stroke="#0b0d12" stroke-width="10" stroke-linecap="round"/><path d="M160 244h82q6 0 5 8l-6 30q-4 18-24 18h-30q-22 0-27-20l-6-28q-1-8 6-8z" fill="url(#mlgl)"/><path d="M270 244h82q7 0 6 8l-6 28q-5 20-27 20h-30q-20 0-24-18l-6-30q-1-8 5-8z" fill="url(#mlgl)"/><path d="M176 256l22-6M286 256l22-6" stroke="#9fb4d6" stroke-width="6" stroke-linecap="round" opacity=".7"/><circle cx="395" cy="400" r="62" fill="#f5b301" stroke="#b7791f" stroke-width="8"/><circle cx="395" cy="400" r="46" fill="none" stroke="#fde68a" stroke-width="4"/><text x="395" y="420" font-family="Fredoka,sans-serif" font-weight="800" font-size="54" text-anchor="middle" fill="#7c4a03">S/</text></svg><b>Monffussio</b><small class="splc">Creado por Joaquin Inru</small></div><main id="app"></main><nav id="nav"></nav><canvas id="cf"></canvas><div id="ts"></div><div id="md"></div><button id="ud" class="ud" onclick="undoLast()" style="display:none">↩️ Deshacer</button>
 <script>
+/* v7.15 · InDrive redondea la comisión de cada viaje hacia arriba, al céntimo */
+function cRd(c,p){if(!(c>0))return c;return ((p||0)===0&&window.MFUP!==false)?Math.ceil(c*100-1e-6)/100:Math.round(c*100+1e-7)/100}
+</script>
+<script>
 (function(){var si=window.setInterval;window.setInterval=function(f,ms){return si(function(){if(document.hidden)return;f()},ms)}})();
 var KEY='confucio-v1',tab='ini',sub='deb',ft='GLP',S,FX=null,RQ=null,DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],ORD=[1,2,3,4,5,6,0],PC=['#22c55e','#8b5cf6'],PAL=['#ef4444','#f97316','#eab308','#22c55e','#06b6d4','#3b82f6','#8b5cf6','#ec4899'],ED=null,PM='fecha',PG='fecha',NC,NG,NF=PAL[2],BI=0,VD=null,CD=0,IC=0,MK=null,HT=0,IS=0,CT='r',SMC=null,RM=new Date().toISOString().slice(0,7),GC='personal',MC={Plin:'#2563eb',Efectivo:'#0d9488'};
 const $=s=>document.querySelector(s),pad=n=>(n<10?'0':'')+n,ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),addD=n=>{var d=new Date();d.setDate(d.getDate()+n);return ds(d)},today=()=>jday(),pd=s=>new Date(s+'T00:00:00'),dl=x=>Math.round((pd(x)-pd(today()))/864e5),fmt=n=>'S/ '+(Math.round(n*100)/100).toLocaleString('es-PE',{maximumFractionDigits:2}),id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5),sum=a=>a.reduce((t,x)=>t+x.amt,0),sum2=(a,k)=>a.reduce((t,x)=>t+(+x[k]||0),0),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=i=>{var e=$(i),v=e?parseFloat(e.value):0;return v>0?v:0};
@@ -734,7 +738,7 @@ function dark(){return S.theme==='dark'||(S.theme!=='light'&&matchMedia('(prefer
 function theme(){S.theme=dark()?'light':'dark';save();apply();render()}
 function apply(){document.documentElement.dataset.theme=S.theme||''}
 S=load();apply();NC=PAL[S.debts.length%PAL.length];NG=PAL[(S.goals.length+3)%PAL.length];
-const inc=(d,p)=>sum(S.inc.filter(x=>x.date===d&&(p===undefined||(x.p||0)===p))),com=d=>S.inc.filter(x=>x.date===d).reduce((t,x)=>{var T=SM().tr[x.id];return t+(T?T.r:x.amt*rate(x))},0),comP=(d,p)=>S.inc.filter(x=>x.date===d&&(x.p||0)===p).reduce((t,x)=>t+Math.round(x.amt*rate(x)*100+1e-7)/100,0),liq=d=>inc(d)-com(d),net=d=>liq(d)-(inc(d)>0?fuelB():0),sc=d=>SCH(d),work=d=>{var s=sc(d);return s.x>0||s.h.some(h=>h[0]&&h[1])};
+const inc=(d,p)=>sum(S.inc.filter(x=>x.date===d&&(p===undefined||(x.p||0)===p))),com=d=>S.inc.filter(x=>x.date===d).reduce((t,x)=>{var T=SM().tr[x.id];return t+(T?T.r:x.amt*rate(x))},0),comP=(d,p)=>S.inc.filter(x=>x.date===d&&(x.p||0)===p).reduce((t,x)=>t+cRd(x.amt*rate(x),x.p),0),liq=d=>inc(d)-com(d),net=d=>liq(d)-(inc(d)>0?fuelB():0),sc=d=>SCH(d),work=d=>{var s=sc(d);return s.x>0||s.h.some(h=>h[0]&&h[1])};
 function wdays(due){var n=0,k=Math.min(dl(due),500);for(var i=0;i<=k;i++)if(work(addD(i)))n++;return Math.max(1,n)}
 const rem=d=>Math.max(0,d.total-d.paid),dw=d=>dl(d.due)<0?S.cu:wdays(d.due),need=d=>d.cuota>0?Math.min((cinfo(d).pend||cAt(d,d.k||0))+cinfo(d).mora,rem(d)+cinfo(d).mora):rem(d);
 function dly(d){var r=rem(d);if(r<=0)return 0;if(d.mode==='diario')return Math.min(d.daily||0,r);if(d.mode==='cuota')return need(d)/dw(d);var n=dl(d.due);return r/Math.max(1,n>0?n:S.cu)}
@@ -913,7 +917,7 @@ function SM(){if(SMC)return SMC;var ev=[],tr={},B=[0,0,0,0],R=[0,0,0,0],loss=[],
   else if(e.k===2){if(!e.r&&R[p]<0)cov.push({d:x.date,p:p,red:Math.min(x.amt,-R[p]),id:x.id});R[p]+=x.amt}
   else if(e.k===4){var cb=Math.min(B[p],x.c);B[p]-=cb;R[p]-=x.c-cb;CB[x.id]=cb}
   else if(e.k===5)R[p]+=x.amt;else if(e.k===7){B[p]+=x.amt;if(B[p]<0){R[p]+=B[p];B[p]=0}}
-  else{var c=x.amt*rate(x);if(window.MFRND!==false)c=Math.round(c*100+1e-7)/100;var b=Math.min(B[p],c);B[p]-=b;R[p]-=c-b;tr[x.id]={c:c,b:b,r:c-b,rb:R[p],bb:B[p]}}});
+  else{var c=x.amt*rate(x);if(window.MFRND!==false)c=cRd(c,p);var b=Math.min(B[p],c);B[p]-=b;R[p]-=c-b;tr[x.id]={c:c,b:b,r:c-b,rb:R[p],bb:B[p]}}});
  return SMC={tr:tr,B:B,R:R,loss:loss,cov:cov}}
 const ctSel=x=>`<select onchange="editCt('${x.id}',this.value)" style="width:auto;margin:0;padding:6px;font-size:13px">${[['r','Reg'],['1','1%']].concat((x.ct||'r')==='0'?[['0','0%']]:[]).map(c=>`<option value="${c[0]}"${(x.ct||'r')===c[0]?' selected':''}>${c[1]}</option>`).join('')}</select>`;
 function editCtNow(i,v){S.inc.forEach(x=>{if(x.id===i)x.ct=v});act0()}
@@ -1511,7 +1515,7 @@ fTrip=function(){var now=new Date().toLocaleTimeString('es-PE',{hour:'2-digit',m
  <button class="tfgo" onclick="trGo()">Registrar viaje</button><button class="tfx" onclick="hideM()">Cancelar</button></div>`};
 function trQ(v){var e=$('#amt');if(e){e.value=v;trPrev()}}
 function trSet(k,v){if(k==='p'){TP=v;document.querySelectorAll('#tfp button').forEach(b=>b.classList.toggle('on',+b.dataset.v===v));$('#tfc').style.display=v===1?'none':'';$('#tfz').style.display=v===1?'':'none'}else{TM=v;document.querySelectorAll('#tfm button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}trPrev()}
-function trPrev(){var a=num('#amt'),e=$('#tfr');if(!e)return;if(!a){e.className='tfr';e.textContent='Escribe el monto para ver cuánto te queda';return}var r=rate({p:TP,ct:TP===1?'0':CT}),c=Math.round(a*r*100)/100;e.className='tfr on';e.innerHTML=`Te queda <b>${fmt(a-c)}</b>${c>0?' · comisión '+fmt(c):' · sin comisión'}`}
+function trPrev(){var a=num('#amt'),e=$('#tfr');if(!e)return;if(!a){e.className='tfr';e.textContent='Escribe el monto para ver cuánto te queda';return}var r=rate({p:TP,ct:TP===1?'0':CT}),c=cRd(a*r,TP);e.className='tfr on';e.innerHTML=`Te queda <b>${fmt(a-c)}</b>${c>0?' · comisión '+fmt(c):' · sin comisión'}`}
 function trGo(){if(!num('#amt')){toast('⚠️ Escribe cuánto cobraste');$('#amt').focus();return}addInc(TP,TM)}
 var _oA3=openAdd;openAdd=function(k){_oA3(k);if(k==='trip'){var e=$('#amt');if(e)setTimeout(()=>e.focus(),180)}};
 var JDC={k:'',v:''};
@@ -2017,7 +2021,7 @@ openPig=function(){openTj()};openSob=function(){openTj()};
 function tjGoal(i,d){PTX={d:d,c:'g:'+i,a:'',m:PMS().indexOf('Plin')>=0?'Plin':PMS()[0],kp:'bm'};ptxOpen()}
 var TJM=null;
 function tjMove(k,d){TJM={k:k,d:d,a:'',m:PMS().indexOf('Plin')>=0?'Plin':PMS()[0],kp:'bm'};tjMR()}
-function tjMR(){var T=TJM,D=tjDef(T.k),v=tjBal(T.k),io=T.d==='in',M=PMS(),vv=Math.floor(v*100)/100;MK=null;
+function tjMR(){var T=TJM,D=tjDef(T.k),v=tjBal(T.k),io=T.d==='in',M=PMS(),vv=Math.floor(v*100+1e-6)/100;MK=null;
  showM(`<div class="ptx"><div class="pth"><span class="tjbig" style="--c:${D[3]}">${D[1]}</span><div><small>${io?'Meter plata a':'Sacar plata de'}</small><b>${D[2]}</b></div></div><div class="mut" style="margin:-4px 0 6px">Ahora tiene ${fmt(v)}</div>
  <div class="tfa"><span>S/</span><input id="tja" type="number" inputmode="decimal" placeholder="0" value="${T.a}" oninput="TJM.a=this.value"></div>
  <div class="tfq">${[5,10,20,50].map(x=>`<button type="button" onclick="TJM.a='${x}';$('#tja').value=${x}">S/ ${x}</button>`).join('')}${!io&&vv>0?`<button type="button" onclick="TJM.a='${vv}';$('#tja').value=${vv}">Todo</button>`:''}</div>
@@ -2327,7 +2331,7 @@ mvCard=function(){var W=S.wal,R=wRecs(),cur=MVD||today(),F={all:()=>1,in:x=>x.h>
  var a=0,b=0;DR.forEach(x=>{if(mvKind(x)==='tr')return;if(x.h>0)a+=x.h;else b-=x.h});var net=a-b,
  D=mvDays(R),hasP=D.some(d=>d<cur),hasN=cur<today(),n=Math.round((pd(today())-pd(cur))/864e5),
  big=n===0?'Hoy':n===1?'Ayer':pd(cur).toLocaleDateString('es-PE',{weekday:'long'}),sm=pd(cur).toLocaleDateString('es-PE',{weekday:'short',day:'numeric',month:'short'}),
- MC=(S.mch||[]).filter(x=>x.date===cur),mn=MC.reduce((s,x)=>s+x.n,0),mc=MC.reduce((s,x)=>s+x.n*x.amt*rate(x),0),mk=MC.reduce((s,x)=>s+x.n*x.km,0),an=MVA;MVA='';
+ MC=(S.mch||[]).filter(x=>x.date===cur),mn=MC.reduce((s,x)=>s+x.n,0),mc=MC.reduce((s,x)=>s+x.n*cRd(x.amt*rate(x),0),0),mk=MC.reduce((s,x)=>s+x.n*x.km,0),an=MVA;MVA='';
  var h=`<div class="card mvc" style="text-align:left"><h2>🧾 Movimientos</h2>
  <div class="mvnav"><button class="mvar" ${hasP?'':'disabled'} onclick="mvStep(-1)">‹</button><label class="mvdt"><b>${big}</b><small>${sm} · toca para elegir</small><input type="date" value="${cur}" max="${today()}" onchange="mvGo(this.value)"></label><button class="mvar" ${hasN?'':'disabled'} onclick="mvStep(1)">›</button></div>
  ${n>0?`<button class="mvhoy" onclick="mvGo(today())">⏩ Volver a hoy</button>`:''}
@@ -2350,8 +2354,8 @@ var _SMmc=SM;SM=function(){if(SMC)return SMC;var o=_SMmc();if(!(S.mch||[]).lengt
   else if(e.k===2){if(!e.r&&R[p]<0)cov.push({d:x.date,p:p,red:Math.min(x.amt,-R[p]),id:x.id});R[p]+=x.amt}
   else if(e.k===4){var cb=Math.min(B[p],x.c);B[p]-=cb;R[p]-=x.c-cb;CB[x.id]=cb}
   else if(e.k===5)R[p]+=x.amt;else if(e.k===7){B[p]+=x.amt;if(B[p]<0){R[p]+=B[p];B[p]=0}}
-  else if(e.k===6){var c6=x.amt*x.n*rate(x),b6=Math.min(B[p],c6);B[p]-=b6;R[p]-=c6-b6}
-  else{var c=x.amt*rate(x);if(window.MFRND!==false)c=Math.round(c*100+1e-7)/100;var b=Math.min(B[p],c);B[p]-=b;R[p]-=c-b;tr[x.id]={c:c,b:b,r:c-b,rb:R[p],bb:B[p]}}});
+  else if(e.k===6){var c6=x.n*cRd(x.amt*rate(x),p),b6=Math.min(B[p],c6);B[p]-=b6;R[p]-=c6-b6}
+  else{var c=x.amt*rate(x);if(window.MFRND!==false)c=cRd(c,p);var b=Math.min(B[p],c);B[p]-=b;R[p]-=c-b;tr[x.id]={c:c,b:b,r:c-b,rb:R[p],bb:B[p]}}});
  return SMC={tr:tr,B:B,R:R,loss:loss,cov:cov}};
 var MCHB='<path d="M14 36Q14 3 40 3Q66 3 66 36Z" fill="#1f2937"/><path d="M17 24Q40 20 63 24M15 30Q40 26 65 30" stroke="#e5e7eb" stroke-width="3" fill="none"/><circle cx="40" cy="4" r="5" fill="#e5e7eb"/><rect x="13" y="32" width="54" height="7" rx="3.5" fill="#111827"/>',
  MCHM='<g class="mchm"><path d="M14 42Q40 36 66 42L66 54Q40 50 14 54Z" fill="#0b0b0b"/><path d="M14 46L3 41M14 49L4 54" stroke="#0b0b0b" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="30" cy="47.5" rx="5.6" ry="4.4" fill="#fff"/><ellipse cx="50" cy="47.5" rx="5.6" ry="4.4" fill="#fff"/><circle class="pu" cx="31" cy="48" r="2.6" fill="#111"/><circle class="pu" cx="51" cy="48" r="2.6" fill="#111"/></g>';
@@ -2368,13 +2372,13 @@ function mchOpen(){var l=mchLast();if(l&&l.ct)MCH.ct=l.ct;MK=null;
  <div class="tfr" id="mchp">Escribe de cuánto fue el viaje</div>
  <button class="tfgo" style="background:linear-gradient(120deg,#7c3aed,#a855f7);box-shadow:0 8px 20px rgba(124,58,237,.3)" onclick="mchSave()">🥷 Registrar</button>${(function(){var T=mchDay(today());return`<button class="mchrg" onclick="mchList(today())"><span>📋 Hoy: <b>${T.n}</b> ${T.n===1?'viaje':'viajes'} · <b>${fmt(T.c)}</b> de comisión</span><em>Ver registro ›</em></button>`})()}<button class="tfx" onclick="hideM()">Cancelar</button></div>`);setTimeout(()=>{var e=$('#mcha');if(e)e.focus()},180)}
 function mchCt(v){MCH.ct=v;document.querySelectorAll('#mchc button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));mchPrev()}
-function mchPrev(){var a=num('#mcha'),e=$('#mchp');if(!e)return;if(!a){e.className='tfr';e.textContent='Escribe de cuánto fue el viaje';return}var c=Math.round(a*rate({p:0,ct:MCH.ct})*100)/100;e.className='tfr on';e.innerHTML='Se descuentan <b>'+fmt(c)+'</b> de tu saldo de '+esc(S.pl[0].n)}
+function mchPrev(){var a=num('#mcha'),e=$('#mchp');if(!e)return;if(!a){e.className='tfr';e.textContent='Escribe de cuánto fue el viaje';return}var c=cRd(a*rate({p:0,ct:MCH.ct}),0);e.className='tfr on';e.innerHTML='Se descuentan <b>'+fmt(c)+'</b> de tu saldo de '+esc(S.pl[0].n)}
 function mchSave(){var a=num('#mcha');if(!a){toast('⚠️ Escribe de cuánto fue el viaje');var e=$('#mcha');if(e)e.focus();return}var tt=VD?pd(VD).getTime()+(Date.now()-pd(today()).getTime()):Date.now(),o={id:id(),date:VD||today(),t:tt,n:1,amt:a,km:MCHKM,ct:MCH.ct,p:0};
  (S.mch=S.mch||[]).push(o);LG('mch',o.id,'viaje del mono choro');save();hideM();render();
- var R=SM().R[0];toast('🥷 Viaje de '+fmt(a)+' · comisión '+fmt(a*rate(o)));
+ var R=SM().R[0];toast('🥷 Viaje de '+fmt(a)+' · comisión '+fmt(cRd(a*rate(o),0)));
  if(S.rb[0]&&R<=.005)setTimeout(()=>alertM('🔴 '+esc(S.pl[0].n)+': toca recargar','<b style="color:var(--bad)">'+(R<0?'Saldo en rojo: −'+fmt(-R):'Saldo agotado')+'</b>.'),400)}
 LGM.mch='mch';
-function mchDay(d){var L=(S.mch||[]).filter(x=>x.date===d).sort((a,b)=>b.t-a.t);return{L:L,n:L.reduce((s,x)=>s+(x.n||1),0),a:L.reduce((s,x)=>s+(x.n||1)*x.amt,0),c:L.reduce((s,x)=>s+(x.n||1)*x.amt*rate(x),0)}}
+function mchDay(d){var L=(S.mch||[]).filter(x=>x.date===d).sort((a,b)=>b.t-a.t);return{L:L,n:L.reduce((s,x)=>s+(x.n||1),0),a:L.reduce((s,x)=>s+(x.n||1)*x.amt,0),c:L.reduce((s,x)=>s+(x.n||1)*cRd(x.amt*rate(x),0),0)}}
 function mchHr(x){var k=x%12||12;return k+(x<12?' a. m.':' p. m.')}
 function mchList(d,gone,still){d=d||today();var T=mchDay(d),t=today(),pv=ds(new Date(pd(d).getTime()-864e5)),nx=ds(new Date(pd(d).getTime()+36*36e5)),L=T.L,H={},G=[];MK=null;
  L.forEach(x=>{var k=new Date(x.t).getHours();if(!H[k]){H[k]={h:k,n:0,a:0,L:[]};G.push(H[k])}H[k].n+=(x.n||1);H[k].a+=(x.n||1)*x.amt;H[k].L.push(x)});
@@ -2384,7 +2388,7 @@ function mchList(d,gone,still){d=d||today();var T=mchDay(d),t=today(),pv=ds(new 
  <div class="mchnv2"><button onclick="mchList('${pv}')" aria-label="Día anterior">‹</button><div>${dChip(d)}</div><button onclick="mchList('${nx}')"${d>=t?' disabled':''} aria-label="Día siguiente">›</button></div>
  <div class="mcst"><div class="a"><small>🚗 Viajes</small><b data-cu="${T.n}" data-f="n">${T.n}</b></div><div class="b"><small>💰 Sumaron</small><b data-cu="${T.a}" data-f="m">${fmt(T.a)}</b></div><div class="c"><small>✂️ Comisión</small><b data-cu="${T.c}" data-f="m">${fmt(T.c)}</b></div></div>
  ${B.length>1?`<div class="mcch"><div class="mcct"><span>Ritmo por hora</span>${best.n?`<em>🔥 ${mchHr(best.h)}: ${best.n} ${best.n===1?'viaje':'viajes'}</em>`:''}</div><div class="mcbr">${B.map((b,j)=>`<div class="${b===best?'top':''}"><i style="height:${Math.max(b.n?14:4,b.n/mx*100)}%;animation-delay:${j*.05}s"><u>${b.n||''}</u></i><small>${b.h%12||12}${b.h<12?'a':'p'}</small></div>`).join('')}</div></div>`:''}
- ${G.length?`<div class="mctl">${G.map(g=>`<div class="mcgh"><span>🕐 ${mchHr(g.h)}</span><em>${g.n} ${g.n===1?'viaje':'viajes'} · ${fmt(g.a)}</em></div>${g.L.map(x=>{var r=rate(x)<.05,c=(x.n||1)*x.amt*rate(x);return`<div class="mcit${x.id===gone?' gone':''}" style="animation-delay:${(i++)*.04}s"><span class="mcdt"></span><div class="mccd"><span class="mctm">${hm(x.t)}</span><span class="mctg ${r?'p':'r'}">${r?'1%':'Regular'} · −${fmt(c)}</span><b class="mcam">${fmt(x.amt)}${(x.n||1)>1?'<small> ×'+x.n+'</small>':''}</b><button class="mcx" onclick="mchDel('${x.id}','${d}')" aria-label="Eliminar">✕</button></div></div>`}).join('')}`).join('')}</div>`:`<div class="mcem"><div>${mchIco(64)}</div><b>Sin viajes este día</b><small>El mono descansó 😴</small></div>`}
+ ${G.length?`<div class="mctl">${G.map(g=>`<div class="mcgh"><span>🕐 ${mchHr(g.h)}</span><em>${g.n} ${g.n===1?'viaje':'viajes'} · ${fmt(g.a)}</em></div>${g.L.map(x=>{var r=rate(x)<.05,c=(x.n||1)*cRd(x.amt*rate(x),0);return`<div class="mcit${x.id===gone?' gone':''}" style="animation-delay:${(i++)*.04}s"><span class="mcdt"></span><div class="mccd"><span class="mctm">${hm(x.t)}</span><span class="mctg ${r?'p':'r'}">${r?'1%':'Regular'} · −${fmt(c)}</span><b class="mcam">${fmt(x.amt)}${(x.n||1)>1?'<small> ×'+x.n+'</small>':''}</b><button class="mcx" onclick="mchDel('${x.id}','${d}')" aria-label="Eliminar">✕</button></div></div>`}).join('')}`).join('')}</div>`:`<div class="mcem"><div>${mchIco(64)}</div><b>Sin viajes este día</b><small>El mono descansó 😴</small></div>`}
  <div class="row mcbt"><button class="g" onclick="hideM()">Cerrar</button><button class="mcgo" onclick="mchOpen()">➕ Otro viaje</button></div></div>`);
  var m=$('#md .mc');if(m)m.classList.add('mbig','mcwr');if(!still)mcCount()}
 function mcCount(){try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return}catch(e){}document.querySelectorAll('#md [data-cu]').forEach(el=>{var v=+el.dataset.cu,f=el.dataset.f,t0=performance.now();if(!(v>0))return;(function st(n){var p=Math.min(1,(n-t0)/700),q=1-Math.pow(1-p,3),x=v*q;el.textContent=f==='n'?Math.round(x):fmt(Math.round(x*100)/100);if(p<1)requestAnimationFrame(st)})(t0)})}
@@ -3702,7 +3706,7 @@ var _sBp=secBil;secBil=function(){var h=_sBp.apply(this,arguments);if(!wOn())ret
 
 /* ---------- nunca en negativo ---------- */
 var NEGZ=0;
-window.negOpen=function(force){if(!wOn())return;var m=PMS().find(z=>ptxBal(z)<-.0099);if(!m){if(force)toast('✅ Ninguna cuenta en rojo');return}var need=Math.ceil(-ptxBal(m)*100)/100;prsNew({a:need,m:m,neg:1,src:pigDisp()>=need?'pig':'ext'})};
+window.negOpen=function(force){if(!wOn())return;var m=PMS().find(z=>ptxBal(z)<-.0099);if(!m){if(force)toast('✅ Ninguna cuenta en rojo');return}var need=Math.ceil(-ptxBal(m)*100-1e-6)/100;prsNew({a:need,m:m,neg:1,src:pigDisp()>=need?'pig':'ext'})};
 function negChk(){try{if(!wOn()||Date.now()-NEGZ<6e5||PX||BX)return;var md=$('#md');if(md&&md.style.display==='flex'&&!md.classList.contains('out'))return;if((typeof PAY!=='undefined'&&PAY)||(typeof PAYQ!=='undefined'&&PAYQ.length)||(typeof CHGQ!=='undefined'&&CHGQ))return;if(PMS().some(z=>ptxBal(z)<-.0099))negOpen()}catch(e){}}
 setInterval(negChk,2500);setTimeout(negChk,2200);
 
@@ -5010,7 +5014,7 @@ var _sc71=saldoCrit;saldoCrit=function(){if(!iOn())return null;return _sc71.appl
 var _bo71=botOn;botOn=function(){if(!iOn())return false;return _bo71.apply(this,arguments)};
 
 /* ---------- reportes: por app ---------- */
-function apSplit(a,b,lb){var T={},C={};S.inc.forEach(x=>{if(x.date<a||x.date>b||x.m==='Cuenta')return;var p=x.p||0,c=x.amt*rate(x);T[p]=(T[p]||0)+x.amt-c;C[p]=(C[p]||0)+c});var P=Object.keys(T).map(Number).filter(p=>T[p]>.004).sort((x,y)=>T[y]-T[x]);if(!P.length)return'';var tot=P.reduce((s,p)=>s+T[p],0);
+function apSplit(a,b,lb){var T={},C={};S.inc.forEach(x=>{if(x.date<a||x.date>b||x.m==='Cuenta')return;var p=x.p||0,c=cRd(x.amt*rate(x),p);T[p]=(T[p]||0)+x.amt-c;C[p]=(C[p]||0)+c});var P=Object.keys(T).map(Number).filter(p=>T[p]>.004).sort((x,y)=>T[y]-T[x]);if(!P.length)return'';var tot=P.reduce((s,p)=>s+T[p],0);
  return`<div class="apsp"><h3>🚗 Por app · ${lb}</h3><div class="apsb">${P.map(p=>`<i style="width:${T[p]/tot*100}%;background:${APC(p)}"></i>`).join('')}</div>${P.map(p=>`<div class="apsr">${car(APC(p),28)}<span><b>${esc((S.pl[p]||{}).n||'')}</b> ${fmt(T[p])}</span><small>${C[p]>.004?'comisión '+fmt(C[p]):'sin comisión'}</small></div>`).join('')}</div>`}
 var _sR71=secRep;secRep=function(){var h=_sR71.apply(this,arguments);try{var t=today(),c;if(RVP==='sem')c=apSplit(wkStart(0),t,'esta semana');else if(RVP==='ano')c=apSplit(t.slice(0,4)+'-01-01',t,'este año');else c=apSplit(t.slice(0,7)+'-01',t,'este mes');var k=rvTabs();if(c&&h.indexOf(k)===0)h=k+c+h.slice(k.length);else if(c)h=c+h}catch(e){}return h};
 
@@ -5167,6 +5171,9 @@ mig2();
 /* v7.9 · los viajes al 1 % en InDrive cobran 1.18 %: 1 % más IGV. Se corrige en todos los días y el saldo queda igual */
 function mig3(){try{if(S.cm79||!S.pl||!S.pl[0])return;S.cm79=1;window.MF1=.01;keep(()=>{window.MF1=.0118});window.MF1=.0118;save();SMC=null;FX=null;RQ=null;render()}catch(e){window.MF1=.0118}}
 mig3();
+/* v7.15 · comisión hacia arriba como InDrive: las ganancias se corrigen y el saldo de comisión no salta */
+function mig4(){try{if(S.cm715||!S.pl||!S.pl[0])return;S.cm715=1;window.MFUP=false;var n0=(S.cadj||[]).length;keep(()=>{window.MFUP=true});window.MFUP=true;(S.cadj||[]).slice(n0).forEach(z=>z.note='Redondeo de comisión igual que InDrive');save();SMC=null;FX=null;RQ=null;render()}catch(e){window.MFUP=true}}
+mig4();
 })();
 </script>
 <script>
@@ -5193,7 +5200,7 @@ window.comCalc=function(){MK=null;var r=i=>`<div class="row" style="margin-botto
  showM(`<h1 class="mh">🧮 Tu comisión exacta</h1><div class="mut" style="text-align:center;margin-bottom:12px">Pon 2 o 3 viajes normales, no los de 1 %. En la izquierda lo que te pagó el pasajero y en la derecha lo que te muestra ${esc(S.pl[0].n)} en su historial. Mejor si son viajes caros.</div>${r(1)}${r(2)}${r(3)}<div id="cmr" class="mut" style="text-align:center;min-height:22px;margin:8px 0"></div><div class="row"><button class="g" onclick="hideM();render()">Cancelar</button><button onclick="comGo()">Calcular</button></div>`)};
 window.comGo=function(){var V=[];for(var i=1;i<=3;i++){var c=parseFloat($('#cq'+i).value),n=parseFloat($('#cn'+i).value);if(c>0&&n>0&&n<c)V.push([c,Math.round((c-n)*100)])}
  var o=$('#cmr');if(!V.length){o.innerHTML='<span style="color:#f87171">Pon al menos un viaje con los dos montos.</span>';return}
- var ok=[];for(var k=0;k<=4000;k++){var r=k/1e4;if(V.every(v=>Math.round(v[0]*r*100+1e-7)===v[1]))ok.push(k)}
+ var ok=[];for(var k=0;k<=4000;k++){var r=k/1e4;if(V.every(v=>Math.ceil(v[0]*r*100-1e-6)===v[1]))ok.push(k)}
  var pc;if(ok.length){var m=ok[Math.floor((ok.length-1)/2)];pc=Math.round(m)/100}else{pc=Math.round(V.reduce((a,v)=>a+v[1]/v[0],0)/V.length*100)/100}
  pc=Math.round(pc*100)/100;
  o.innerHTML=(ok.length?'✓ Con <b>'+pc+'%</b> te cuadran todos los viajes al céntimo.':'Más o menos <b>'+pc+'%</b>. No cuadró exacto, revisa los montos o prueba con otros viajes.')+`<div style="margin-top:10px"><button style="width:100%" onclick="hideM();comSet(${pc})">Usar ${pc}%</button></div>`};
@@ -5345,6 +5352,21 @@ try{if(S.rpPref&&typeof S.rpPref==='object'){Object.keys(RP).forEach(k=>{if(S.rp
 function keep(){try{S.rpPref=Object.assign({},RP);S.rpMode=RPM;save()}catch(e){}}
 var _t=rpT;window.rpT=function(){var r=_t.apply(this,arguments);keep();return r};
 var _m=rpMode;window.rpMode=function(){var r=_m.apply(this,arguments);keep();return r};
+})();
+</script>
+<script>
+/* v7.15 · billetera sin céntimos fantasma: cada saldo queda en céntimos exactos y nada menor a medio céntimo se muestra */
+(function(){
+function sn(v){v=+v||0;var r=Math.sign(v)*Math.round(Math.abs(v)*100+1e-7)/100;return r||0}
+window.mfSnap=sn;
+var _wB715=wBal;
+function heal(){try{if(typeof VIEW!=='undefined'&&VIEW)return;if(!wOn()||!S.wal)return;var b=_wB715(),W=S.wal,ch=0;
+ [['ef','ef0'],['pl','pl0'],['ya','ya0']].forEach(k=>{var v=+b[k[0]]||0,d=v-sn(v);if(Math.abs(d)>=1e-6){W[k[1]]=(+W[k[1]]||0)-d;ch=1}});
+ if(ch){W[ 'ef0']=Math.round((+W.ef0||0)*1e6)/1e6;W.pl0=Math.round((+W.pl0||0)*1e6)/1e6;W.ya0=Math.round((+W.ya0||0)*1e6)/1e6;save()}}catch(e){}}
+wBal=function(){var b=_wB715.apply(this,arguments);try{b.ef=sn(b.ef);b.pl=sn(b.pl);b.ya=sn(b.ya);b.hand=sn(b.ef+b.pl+b.ya);b.bt=sn(b.bt);b.pig=sn(b.pig);b.sob=sn(b.sob);b.tot=sn(b.hand+b.bt+b.pig+b.sob)}catch(e){}return b};
+heal();
+try{SMC=null;FX=null;RQ=null;render()}catch(e){}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')heal()});
 })();
 </script>
 </body></html>
