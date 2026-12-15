@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="15 dic 2026 · v7.17">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="15 dic 2026 · v7.18">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -1919,12 +1919,12 @@ var _fxc2=fxc;fxc=function(){if(FX)return FX;var r=_fxc2(),f=S.fx;if(f.gk>0)r.gk
 function gasTip(x){var p=fxc().ap||lastP('Gasolina')||0,need=x.cap?Math.max(0,x.cap*.25-x.gal):0;return(need>.05&&p?'Con unos <b>'+fmt(Math.ceil(need*p/5)*5)+'</b> llegas a ¼. ':'')+'En carros con GLP conviene no bajar de ¼: el carro arranca con gasolina y la bomba trabaja mejor con algo de combustible.'}
 var _trI2=trayItems;trayItems=function(){var A=_trI2(),fr=fuelRem();return A.map(z=>{if(z.k!=='fuel'||!/Gasolina/.test(z.t)||!hasGLP())return z;var x=fr.find(y=>y.t==='Gasolina');if(!x)return z;return Object.assign({},z,{lv:x.lv===2?2:1,t:x.lv===2?'⛽ Gasolina casi vacía':'⛽ Gasolina bajo ¼ de tanque',d:gasTip(x),a:[['⛽ Registrar tanqueada',"openAdd('fill')"],['📍 Ajustar con mi tablero',"calOpen('Gasolina')"]]})}).sort((a,b)=>b.lv-a.lv)};
 var CALN=null;
-function calBars(n,t){var c=t==='GLP'?'g':'a';return`<div class="cgz ${c}" style="--n:${TS(t)}"><span>E</span><div>${TSL(t).map(k=>`<button class="${TON(t,k,n)?'on':''}${TRK(t,k)}" onclick="CALN=${k};calOpen('${t}',1)" aria-label="${k} de ${TS(t)}"></button>`).join('')}</div><span>F</span></div><div class="cgq"><i>¼</i><i>½</i><i>¾</i></div>`}
+function calBars(n,t){var c=GCL(t);return`<div class="cgz ${c}" style="--n:${TS(t)}"><span>E</span><div>${TSL(t).map(k=>`<button class="${TON(t,k,n)?'on':''}${TRK(t,k)}" onclick="CALN=${k};calOpen('${t}',1)" aria-label="${k} de ${TS(t)}"></button>`).join('')}</div><span>F</span></div><div class="cgq"><i>¼</i><i>½</i><i>¾</i></div>`}
 function calOpen(t,keep,title){var cap=t==='GLP'?S.fx.cg:S.fx.ca;if(!cap){toast('Primero pon cuántos galones le entran al tanque · Mi auto → Editar');return}if(!keep){var r=fuelRem().find(x=>x.t===t);CALN=r&&r.q!=null?TN(t,r.q):2}MK=null;
- showM(`<h1 class="mh">📍 ${title||'¿Dónde marca tu tablero?'}</h1><div class="mut" style="margin-bottom:10px">${t==='GLP'?'🔥 GLP':'⛽ Gasolina'} · ${t==='GLP'?'toca el punto hasta donde llega tu indicador · el rojo es la reserva':'toca la rayita hasta donde llega tu indicador'}</div>${calBars(CALN,t)}<div class="cgr"><b>${(cap*TQ(t,CALN)).toFixed(1)} gal</b><small>de ${cap} gal · ${Math.round(TQ(t,CALN)*100)}%${t==='GLP'&&CALN===1?' · reserva':''}</small></div><div class="row" style="margin-top:12px"><button class="g" onclick="hideM()">Ahora no</button><button onclick="calSave('${t}')">✓ Así está</button></div>`)}
+ showM(`<h1 class="mh">📍 ${title||'¿Dónde marca tu tablero?'}</h1><div class="mut" style="margin-bottom:10px">${t==='GLP'?'🔥 GLP':'⛽ Gasolina'} · ${GTX(t)}</div>${calBars(CALN,t)}<button class="gzln" onclick="gzOpen('${t}','cal')">⚙️ Mi tablero marca con ${GNM(t)} · cambiar</button><div class="cgr"><b>${(cap*TQ(t,CALN)).toFixed(1)} gal</b><small>de ${cap} gal · ${Math.round(TQ(t,CALN)*100)}%${t==='GLP'&&CALN===1?' · reserva':''}</small></div><div class="row" style="margin-top:12px"><button class="g" onclick="hideM()">Ahora no</button><button onclick="calSave('${t}')">✓ Así está</button></div>`)}
 function calSave(t){var cap=t==='GLP'?S.fx.cg:S.fx.ca;S.fcal=S.fcal||{};S.fcal[t]={t:Date.now(),odo:Math.round(kmNow()),gal:Math.round(cap*TQ(t,CALN)*100)/100};FX=null;save();hideM();render();toast('📍 Listo: '+t+' ajustado a tu tablero')}
 var _aFl2=addFill;addFill=function(){var n=S.fills.length,t=ft;_aFl2.apply(this,arguments);var z=S.fills[S.fills.length-1];if(S.fills.length>n&&z&&z.full===false){var k=0;(function w(){var md=$('#md');if(md&&md.style.display==='flex'&&k++<80){setTimeout(w,1200);return}calOpen(t,0,'¿Hasta dónde subió la aguja?')})()}};
-function tkSeg(q,t,lv){var n=q==null?0:TN(t,q);return`<div class="tsg ${t==='GLP'?'g':'a'}${lv===2?' r':lv===1?' w':''}" style="--n:${TS(t)}">${TSL(t).map(k=>`<i class="${TON(t,k,n)?'on':''}${TRK(t,k)}"></i>`).join('')}</div>`}
+function tkSeg(q,t,lv){var n=q==null?0:TN(t,q);return`<div class="tsg ${GCL(t)}${lv===2?' r':lv===1?' w':''}" style="--n:${TS(t)}">${TSL(t).map(k=>`<i class="${TON(t,k,n)?'on':''}${TRK(t,k)}"></i>`).join('')}</div>`}
 function stTxt(x){return x.lv===2?'🔴 Casi vacío':x.lv===1?(x.t==='Gasolina'&&hasGLP()?'🟠 Bajo ¼':'🟠 Tanquea pronto'):'🟢 Tranquilo'}
 tankG=function(x){var g=x.t==='GLP';return`<div class="tk2 ${g?'g':'a'}"><div class="tk2h"><span>${g?'🔥':'⛽'} ${x.t}</span><em>${x.q!=null?Math.round(x.q*100)+'%':''}</em></div>${tkSeg(x.q,x.t,x.lv)}<b>~${K0(x.km)} km</b><small>${x.gal.toFixed(1)} gal · ${stTxt(x)}</small></div>`};
 function dAgo(t){if(!t)return'—';var d=Math.floor((Date.now()-t)/864e5);return d<=0?'hoy':d===1?'ayer':'hace '+d+' días'}
@@ -3091,8 +3091,8 @@ var _wB10=wBal;wBal=function(){var b=_wB10();try{b.pig=tjMine();b.sob=tjOwn();b.
 var TKA=null;
 function tkTypes(){var a=[];if(hasGLP()&&S.fx.cg>0)a.push('GLP');if(S.fx.ca>0)a.push('Gasolina');return a}
 function tkAdj(keep){var T=tkTypes();if(!T.length){toast('Primero pon cuántos galones le entran a tus tanques · Mi auto → Editar');return}if(!keep)TKA={};var fr=fuelRem();MK=null;
- showM(`<h1 class="mh">📏 Ajustar tanque</h1><div class="mut" style="margin-bottom:10px;text-align:center">Mira tu tablero y toca hasta dónde marca la aguja. El que no toques se queda igual.</div>${T.map(t=>{var g=t==='GLP',cap=g?S.fx.cg:S.fx.ca,x=fr.find(z=>z.t===t),n=TKA[t],kpg=x?x.kpg:(g?fxc().gk:fxc().ak)||0,nowG=x?x.gal:null;
- return`<div class="tka ${g?'g':'a'}${n?' on':''}"><div class="tkah"><b>${g?'🔥':'⛽'} ${t}</b><button class="${n?'g':'on'}" onclick="TKA['${t}']=0;tkAdj(1)">No cambiar</button></div><div class="cgz ${g?'g':'a'}" style="--n:${TS(t)}"><span>E</span><div>${TSL(t).map(k=>`<button class="${n&&TON(t,k,n)?'on':''}${TRK(t,k)}" onclick="TKA['${t}']=${k};tkAdj(1)" aria-label="${k} de ${TS(t)}"></button>`).join('')}</div><span>F</span></div><div class="cgq"><i>¼</i><i>½</i><i>¾</i></div><div class="tkar">${nowG!=null?`Ahora: <b>${Math.min(100,Math.round(nowG/cap*100))}%</b> · ~${K0(nowG*kpg)} km`:'Ahora: sin dato'}${n?` <span>➜</span> <b>${Math.round(TQ(t,n)*100)}%</b> · ~${K0(cap*TQ(t,n)*kpg)} km`:''}</div></div>`}).join('')}
+ showM(`<h1 class="mh">📏 Ajustar tanque</h1><div class="mut" style="margin-bottom:10px;text-align:center">Mira tu tablero y toca hasta dónde marca. El que no toques se queda igual.</div>${T.map(t=>{var g=t==='GLP',cap=g?S.fx.cg:S.fx.ca,x=fr.find(z=>z.t===t),n=TKA[t],kpg=x?x.kpg:(g?fxc().gk:fxc().ak)||0,nowG=x?x.gal:null;
+ return`<div class="tka ${g?'g':'a'}${n?' on':''}"><div class="tkah"><b>${g?'🔥':'⛽'} ${t}</b><button class="${n?'g':'on'}" onclick="TKA['${t}']=0;tkAdj(1)">No cambiar</button></div><div class="cgz ${GCL(t)}" style="--n:${TS(t)}"><span>E</span><div>${TSL(t).map(k=>`<button class="${n&&TON(t,k,n)?'on':''}${TRK(t,k)}" onclick="TKA['${t}']=${k};tkAdj(1)" aria-label="${k} de ${TS(t)}"></button>`).join('')}</div><span>F</span></div><div class="cgq"><i>¼</i><i>½</i><i>¾</i></div><button class="gzln" onclick="gzOpen('${t}','tk')">⚙️ Mi tablero marca con ${GNM(t)} · cambiar</button><div class="tkar">${nowG!=null?`Ahora: <b>${Math.min(100,Math.round(nowG/cap*100))}%</b> · ~${K0(nowG*kpg)} km`:'Ahora: sin dato'}${n?` <span>➜</span> <b>${Math.round(TQ(t,n)*100)}%</b> · ~${K0(cap*TQ(t,n)*kpg)} km`:''}</div></div>`}).join('')}
  <button class="tfgo" style="margin-top:12px" onclick="tkSave()">✓ Guardar</button><button class="tfx" onclick="TKA=null;hideM()">Cancelar</button>`)}
 function tkSave(){var T=tkTypes(),ch=T.filter(t=>TKA&&TKA[t]>0);if(!ch.length){toast('Toca la barrita del tanque que quieres ajustar');return}S.fcal=S.fcal||{};var odo=Math.round(kmNow());ch.forEach(t=>{var cap=t==='GLP'?S.fx.cg:S.fx.ca;S.fcal[t]={t:Date.now(),odo:odo,gal:Math.round(cap*TQ(t,TKA[t])*100)/100}});FX=null;save();render();
  var other=T.filter(t=>ch.indexOf(t)<0);if(other.length){var o=other[0];MK=null;showM(`<div style="text-align:center"><div style="font-size:44px;line-height:1">${o==='GLP'?'🔥':'⛽'}</div><h1 class="mh">✓ ${ch.join(' y ')} ajustado</h1><div class="mut" style="margin-bottom:12px">¿Revisaste también la aguja ${o==='GLP'?'del GLP':'de la gasolina'}? Cada tanque se gasta distinto, por eso no lo copio.</div><button class="tfgo" onclick="var k=TKA;tkAdj(1)">📏 Ajustar ${o==='GLP'?'el GLP':'la gasolina'} también</button><button class="tfx" onclick="TKA=null;hideM()">Así está bien</button></div>`)}else{TKA=null;hideM();toast('📏 Tanques ajustados a tu tablero')}}
@@ -3169,11 +3169,16 @@ var _vhC54=vhCard;vhCard=function(){var h=_vhC54();return h.replace('<button cla
 
 setInterval(cyTick,1000);setInterval(()=>{var b=$('.bub');if(b){BI++;var M=msgs();b.innerHTML='<span class="tx">'+M[BI%M.length]+'</span>';talkChk()}},7000);check(1);render();if(!S.intro)setTimeout(openIntro,500);else if(S.brief!==today()&&!S.open){S.brief=today();save();setTimeout(openBrief,500)}
 
-function TS(t){return t==='GLP'?5:12}
-function TQ(t,n){n=+n||0;if(t!=='GLP')return Math.max(0,Math.min(1,n/12));return n<=0?0:n===1?.08:Math.min(1,(n-1)/4)}
-function TN(t,q){q=Math.max(0,Math.min(1,+q||0));if(t!=='GLP')return Math.max(1,Math.min(12,Math.round(q*12)));return q<.15?1:Math.max(2,Math.min(5,1+Math.round(q*4)))}
-function TON(t,k,n){if(t!=='GLP')return k<=n;return k===1?n===1:n>=2&&k<=n}
-function TRK(t,k){return t==='GLP'&&k===1?' rsv':''}
+/* v7.18 · cada tablero marca a su manera: aguja con rayitas, barritas digitales o puntitos del botón de gas */
+function GZ(t){var z=(typeof S!=='undefined'&&S&&S.gz&&S.gz[t])||null;if(z&&z.k)return{k:z.k,n:z.k==='ag'?12:Math.max(2,Math.min(20,+z.n||(z.k==='pt'?5:8))),r:z.k==='pt'?(z.r?1:0):0};return t==='GLP'&&!(typeof S!=='undefined'&&S&&S.solo)?{k:'pt',n:5,r:1}:{k:'ag',n:12,r:0}}
+function GCL(t){var z=GZ(t);return z.k==='pt'?'g':'a'+(t==='GLP'?' gp':'')}
+function GTX(t){var z=GZ(t);return z.k==='pt'?'toca el punto hasta donde llega tu indicador'+(z.r?' · el rojo es la reserva':''):z.k==='br'?'toca hasta la última barrita que ves encendida':'toca la rayita hasta donde llega tu aguja'}
+function GNM(t){var z=GZ(t);return z.k==='pt'?z.n+' puntitos':z.k==='br'?z.n+' barritas':'aguja'}
+function TS(t){return GZ(t).n}
+function TQ(t,n){n=+n||0;var z=GZ(t),N=z.n;if(!z.r)return Math.max(0,Math.min(1,n/N));return n<=0?0:n===1?.08:Math.min(1,(n-1)/(N-1))}
+function TN(t,q){q=Math.max(0,Math.min(1,+q||0));var z=GZ(t),N=z.n;if(!z.r)return Math.max(1,Math.min(N,Math.round(q*N)));return q<.15?1:Math.max(2,Math.min(N,1+Math.round(q*(N-1))))}
+function TON(t,k,n){if(!GZ(t).r)return k<=n;return k===1?n===1:n>=2&&k<=n}
+function TRK(t,k){return GZ(t).r&&k===1?' rsv':''}
 function TSL(t){var a=[];for(var i=1;i<=TS(t);i++)a.push(i);return a}
 var TST=0;
 function toast(m){var t=$('#ts');if(!t)return;m=String(m==null?'':m);clearTimeout(TST);t.textContent=m;t.className='show'+(/^\s*(⚠️|❌|🚨)/.test(m)?' wr':'');t.onclick=function(){clearTimeout(TST);t.className=''};TST=setTimeout(function(){t.className=''},Math.min(6500,2600+m.length*35))}
@@ -3352,7 +3357,7 @@ function gaGuard(t,n,ok){if(!gaFresh(t)){ok(n);return}var c=gaCalc(t);if(c==null
 var GAQ=null;
 var _cS6=calSave;calSave=function(t){var a=arguments,th=this;gaGuard(t,CALN,function(n){CALN=n;if(S.gaq&&S.gaq.t===t)S.gaq=null;_cS6.apply(th,a)})};
 var _tkS6=tkSave;tkSave=function(){var T=tkTypes().filter(t=>TKA&&TKA[t]>0),th=this,a=arguments;if(!T.length)return _tkS6.apply(th,a);var i=0;(function nx(){if(i>=T.length){if(S.gaq&&T.indexOf(S.gaq.t)>-1)S.gaq=null;return _tkS6.apply(th,a)}var t=T[i++];gaGuard(t,TKA[t],function(n){TKA[t]=n;nx()})})()};
-var _tI6b=trayItems;trayItems=function(){var A=_tI6b.apply(this,arguments);try{var q=S.gaq;if(q&&(Date.now()>=q.at||kmNow()>=q.km)){A.push({k:'gaq',r:'grifo',lv:1,t:'📏 ¿Cuántas rayitas marca ahora tu tablero?',d:'Después de tanquear la aguja exagera. Ahora que se acomodó, dime dónde está y ajusto tu '+q.t+'.',a:[['📏 Decirte las rayitas',"calOpen('"+q.t+"',0,'¿Cuántas rayitas marca ahora?')"],['Luego','S.gaq.at=Date.now()+3*36e5;save();render()']]});A.sort((a,b)=>b.lv-a.lv)}}catch(e){}return A};
+var _tI6b=trayItems;trayItems=function(){var A=_tI6b.apply(this,arguments);try{var q=S.gaq;if(q&&(Date.now()>=q.at||kmNow()>=q.km)){A.push({k:'gaq',r:'grifo',lv:1,t:'📏 ¿Dónde marca ahora tu tablero?',d:'Después de tanquear la aguja exagera. Ahora que se acomodó, dime dónde está y ajusto tu '+q.t+'.',a:[['📏 Decirte dónde marca',"calOpen('"+q.t+"',0,'¿Dónde marca ahora?')"],['Luego','S.gaq.at=Date.now()+3*36e5;save();render()']]});A.sort((a,b)=>b.lv-a.lv)}}catch(e){}return A};
 var CRRE=null;
 var _crG6=crGen;crGen=function(pre){if(pre&&pre.re){CRRE=pre.re;var r=_crG6.call(this,{n:pre.n,dev:''});var t=$('#crd');if(t)t.value='';var h=$('#md .mh');if(h)h.insertAdjacentHTML('afterend','<div class="crre">🔁 Nuevo código para <b>'+esc(pre.n)+'</b>: reemplaza su celular anterior en tu lista.</div>');var n=$('#crn');if(n)n.readOnly=true;return r}
  if(pre){CRRE=null;return _crG6.apply(this,arguments)}CRRE=null;var U=crU();if(!U.length)return _crG6.call(this);MK=null;
@@ -5411,6 +5416,30 @@ wBal=function(){var b=_wB715.apply(this,arguments);try{b.ef=sn(b.ef);b.pl=sn(b.p
 heal();
 try{SMC=null;FX=null;RQ=null;render()}catch(e){}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')heal()});
+})();
+</script>
+<script>
+/* v7.18 · ¿cómo te marca el tablero? aguja, barritas o puntitos, por cada combustible */
+(function(){
+var GO=[['ag','🕒','Aguja','con rayitas'],['br','📶','Barritas','digitales'],['pt','🔘','Puntitos','luces del gas']];
+function fN(t){return t==='GLP'?(S.gas==='gnv'?'💨 GNV':'🔥 GLP'):'⛽ Gasolina'}
+window.gzUI=function(t,o,set,redo){var k=o.k||'ag';return`<div class="gzb"><div class="fl2" style="margin:0 0 6px">${fN(t)} · ¿Cómo te marca el tablero?</div><div class="gsk">${GO.map(x=>`<button class="${k===x[0]?'on':''}" onclick="${set}.k='${x[0]}';${set}.n=${x[0]==='pt'?5:x[0]==='br'?8:12};${set}.r=${x[0]==='pt'?1:0};${redo}"><span>${x[1]}</span><b>${x[2]}</b><small>${x[3]}</small></button>`).join('')}</div>`+
+ (k==='ag'?'':`<div class="row" style="margin-top:8px;align-items:center"><span class="mut" style="flex:1;text-align:left">¿Cuántas ${k==='br'?'barritas':'luces'} tiene cuando está lleno?</span><input type="number" inputmode="numeric" min="2" max="20" value="${o.n||''}" oninput="${set}.n=+this.value" style="width:80px;margin:0"></div>`)+
+ (k==='pt'?`<button class="gzr${o.r?' on':''}" onclick="${set}.r=${o.r?0:1};${redo}"><i>${o.r?'✓':''}</i>La primera luz es la reserva y se prende en rojo</button>`:'')+`</div>`};
+function cur(t){var z=GZ(t);return{k:z.k,n:z.n,r:z.r}}
+function fuels(g,solo){return g==='gas'?['Gasolina']:solo?['GLP']:['GLP','Gasolina']}
+var _cF=carForm;window.carForm=function(w){var h=_cF.apply(this,arguments);try{var c=CE;if(!c)return h;c.gz=c.gz||{};var F=fuels(c.gas||gasK(),+c.solo);
+ F.forEach(t=>{if(!c.gz[t]){var z=(S.gz&&S.gz[t])||null;c.gz[t]=z?Object.assign({},z):(t==='GLP'&&!+c.solo?{k:'pt',n:5,r:1}:{k:'ag',n:12,r:0})}});
+ h+=`<div class="fl2" style="margin:14px 0 2px">📏 Tu tablero</div><div class="mut" style="font-size:11.5px;text-align:left;margin-bottom:6px">Así te muestro el tanque igualito a como lo ves en tu carro.</div>`+F.map(t=>gzUI(t,c.gz[t],"CE.gz['"+t+"']",w+'()')).join('')}catch(e){}return h};
+var _ca=carApply;window.carApply=function(){var c=CE,r=_ca.apply(this,arguments);try{if(c&&c.gz){S.gz=S.gz||{};fuels(S.gas||gasK(),S.solo).forEach(t=>{var z=c.gz[t];if(z&&z.k){var n=Math.round(+z.n||0);if(z.k!=='ag'&&!(n>=2&&n<=20))n=z.k==='pt'?5:8;S.gz[t]={k:z.k,n:z.k==='ag'?12:n,r:z.k==='pt'&&z.r?1:0}}});CALN=null;FX=null;save()}}catch(e){}return r};
+var GE=null;window.GE=null;
+window.gzOpen=function(t,back,keep){if(!keep){GE={t:t,b:back,o:cur(t)};window.GE=GE}MK=null;
+ showM(`<h1 class="mh">📏 Tu tablero</h1><div class="mut" style="text-align:center;margin-bottom:10px">Elige cómo marca tu carro. Lo que ya llevas registrado no cambia.</div>${gzUI(GE.t,GE.o,'GE.o',"gzOpen(GE.t,GE.b,1)")}
+ <div class="row" style="margin-top:12px"><button class="g" onclick="gzBack()">Cancelar</button><button onclick="gzSave()">✓ Guardar</button></div>`)};
+window.gzBack=function(){var b=GE&&GE.b,t=GE&&GE.t;GE=null;window.GE=null;hideM();setTimeout(()=>{if(b==='tk')tkAdj(1);else if(b==='cal')calOpen(t)},200)};
+window.gzSave=function(){if(!GE)return hideM();var o=GE.o,n=Math.round(+o.n||0);if(o.k!=='ag'&&!(n>=2&&n<=20)){toast('⚠️ Pon entre 2 y 20');return}
+ S.gz=S.gz||{};S.gz[GE.t]={k:o.k,n:o.k==='ag'?12:n,r:o.k==='pt'&&o.r?1:0};if(typeof TKA!=='undefined'&&TKA)TKA[GE.t]=0;CALN=null;save();render();toast('📏 Listo, tu tablero marca con '+GNM(GE.t));gzBack()};
+var st=document.createElement('style');st.textContent='.cgz.a.gp,.tsg.a.gp{--c1:#f97316;--c2:#fbbf24}.gzln{display:block;margin:8px auto 0;padding:6px 12px;min-height:36px;border-radius:99px;background:transparent;border:1px dashed var(--bd);color:var(--mut);font-size:12.5px;font-weight:700}.gzb{margin-bottom:10px}.gzr{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;min-height:44px;padding:6px 12px;border-radius:14px;background:transparent;border:1.5px solid var(--bd);color:var(--tx);text-align:left;font-size:13px;font-weight:600}.gzr i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--bd);font-style:normal;font-size:13px;flex:none}.gzr.on{border-color:#ef4444}.gzr.on i{background:#ef4444;border-color:#ef4444;color:#fff}';document.head.appendChild(st);
 })();
 </script>
 </body></html>
