@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="14 dic 2026 · v7.6">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="14 dic 2026 · v7.7">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -1542,7 +1542,7 @@ function distItems(d){var g=inc(d)-com(d),L=[],ntr=S.inc.filter(x=>x.date===d).l
  (S.mt||[]).forEach((m,j)=>{var i=mtInfo(m),v=Math.round(i.per*100)/100;if(i.on&&v>.004)L.push({k:'mt:'+(m.id||j),ic:'🔧',t:'Mantenimiento: '+esc(m.name),s:i.rem<=0?'toca el servicio ya':'faltan '+Math.round(i.rem)+' km',a:v,to:'sep',lv:3})});
  S.debts.filter(x=>rem(x)>0).forEach(x=>{var v=Math.round(dly(x)*100)/100,n=dl(x.due);if(v>.004)L.push({k:'deb:'+x.id,ic:'💳',t:'Separar para '+esc(x.name.replace(' (ejemplo)','')),s:'deuda · '+(n<0?'vencida':n===0?'vence hoy':n<=3?'vence en '+n+' d':'vence '+x.due),a:v,to:'sep',lv:n<=3?3:2})});
  var fx=Math.round(fixDaily()*100)/100;if(fx>.004)L.push({k:'fij',ic:'📌',t:'Separar para gastos fijos',s:'alquiler, servicios, tarjetas',a:fx,to:'sep',lv:2});
- if(S.fills.length>=2){var fu=Math.round((fxc().d||0)*100)/100;if(fu>.004)L.push({k:'fuel',ic:'⛽',t:'Separar para combustible',s:'según tus tanqueos reales',a:fu,to:'sep',lv:2})}
+ if(S.fills.length>=2&&!S.nfs){var fu=Math.round((fxc().d||0)*100)/100;if(fu>.004)L.push({k:'fuel',ic:'⛽',t:'Separar para combustible',s:'según tus tanqueos reales',a:fu,to:'sep',lv:2})}
  var fm=S.fm||{},fa=fm.mode==='turno'?(sh.length?fm.a:0):fm.mode==='viaje'?ntr*(fm.v||0):fm.mode==='km'?sh.reduce((s,x)=>s+Math.max(0,(x.km1||0)-(x.km0||0)),0)*(fm.k||0):0;if(!(fa>0)&&(ntr||sh.length))fa=fm.a||5;fa=Math.round(fa*100)/100;if(fa>.004)L.push({k:'fm',ic:'🔧',t:'Guardar en Chanchito Mecánico',s:'aceite, llantas, frenos',a:fa,to:'fm',lv:1});
  S.goals.forEach(x=>{var v=Math.round(gdly(x)*100)/100;if(v>.004)L.push({k:'goal:'+x.id,ic:'🎯',t:'Guardar para '+esc(x.name.replace(' (ejemplo)','')),s:'meta de ahorro',a:v,to:'goal',gid:x.id,lv:2})});
  var sv=Math.round((S.budget.otros||0)*100)/100;if(sv>.004)L.push({k:'sav',ic:'🐷',t:'Guardar en Chanchito de Ahorros',s:'ahorro del día',a:sv,to:'sav',lv:1});
@@ -2756,7 +2756,7 @@ function rpSvg(D){
   o+=`<text x="232" y="${by+50}" font-size="14" font-weight="600" fill="#cbd5e1">${D.n} viaje${D.n===1?'':'s'}${D.p>=1?' · ¡meta cumplida!':''}</text>`}
  else o+=`<text x="232" y="${by}" font-size="22" font-weight="800" fill="#fff">Día de descanso</text><text x="232" y="${by+28}" font-size="14" font-weight="600" fill="#cbd5e1">${D.n} viaje${D.n===1?'':'s'}</text>`;
  y=hy+256;
- var Q=DR(D.d),R=[['cob','🚗','#22c55e',D.n+' viaje'+(D.n===1?'':'s'),'lo que cobré',fmt(Q.br)]];if(Q.ex>.004)R.push(['cob','🛠️','#34d399','Cachuelo','aparte del taxi','+ '+fmt(Q.ex)]);R.push(['com','✂️','#f97316','Comisión',Q.cm>.004?'lo que se llevó la app':'hoy no pagué comisión','− '+fmt(Q.cm)],['fue','⛽','#0ea5e9','Combustible',Q.fp>.004?'lo que eché en el grifo':'hoy no tanqueé','− '+fmt(Q.fp)],['pag','🧾','#ec4899','Pagos y gastos',Q.eg>.004?'deudas, cuotas y gastos del día':'hoy no pagué nada','− '+fmt(Q.eg)],['net','💰','#facc15','Me quedó hoy','después de todo lo de arriba',(Q.cash<0?'− ':'')+fmt(Math.abs(Q.cash))]);
+ var Q=DR(D.d),R=[['cob','🚗','#22c55e',D.n+' viaje'+(D.n===1?'':'s'),'lo que cobré',fmt(Q.br)]];if(Q.ex>.004)R.push(['cob','🛠️','#34d399','Cachuelo','aparte del taxi','+ '+fmt(Q.ex)]);R.push(['com','✂️','#f97316','Comisión',Q.cm>.004?'lo que se llevó la app':'hoy no pagué comisión','− '+fmt(Q.cm)],(Q.fp<=.004&&Q.u&&Q.u.c>.005?['fue','⛽','#f59e0b','Combustible','usado por '+(Q.u.km?K0(Q.u.km)+' km':'lo que manejé')+' · no descontado','~ '+fmt(Q.u.c)]:['fue','⛽','#0ea5e9','Combustible',Q.fp>.004?'lo que eché en el grifo':'hoy no tanqueé','− '+fmt(Q.fp)]),['pag','🧾','#ec4899','Pagos y gastos',Q.eg>.004?'deudas, cuotas y gastos del día':'hoy no pagué nada','− '+fmt(Q.eg)],['net','💰','#facc15','Me quedó hoy',Q.fp<=.004&&Q.u&&Q.u.c>.005?'separando combustible: ~'+fmt(Q.cash-Q.u.c):'después de todo lo de arriba',(Q.cash<0?'− ':'')+fmt(Math.abs(Q.cash))]);
  R.forEach(r=>{var k=r[0];if(K.h(k)){o+=`<g filter="url(#rpbl)"><circle cx="76" cy="${y+36}" r="22" fill="${r[2]}"/><text x="114" y="${y+43}" font-size="21" font-weight="800" fill="#fff">${rpX(r[3])}</text><text x="490" y="${y+43}" font-size="21" font-weight="800" fill="${r[2]}" text-anchor="end">S/ 000</text></g><rect x="36" y="${y}" width="468" height="72" rx="24" fill="url(#rpgs)" stroke="#fff" stroke-opacity=".4"/><rect x="36" y="${y}" width="468" height="72" rx="24" fill="#94a3b8" fill-opacity=".12"/><rect x="140" y="${y+18}" width="260" height="36" rx="18" fill="#0b0f14" fill-opacity=".8"/><text x="270" y="${y+42}" font-size="16" font-weight="700" fill="#e2e8f0" text-anchor="middle">🔒 ${K.au[k]?'Candado inteligente':'Oculto por el dueño'}</text>`}
   else o+=`<rect x="36" y="${y}" width="468" height="72" rx="24" fill="${r[2]}" fill-opacity=".12" stroke="${r[2]}" stroke-opacity=".35"/><circle cx="76" cy="${y+36}" r="22" fill="${r[2]}"/><text x="76" y="${y+44}" font-size="20" text-anchor="middle">${r[1]}</text><text x="114" y="${y+33}" font-size="21" font-weight="800" fill="#fff">${rpX(r[3])}</text><text x="114" y="${y+55}" font-size="14" font-weight="500" fill="#cbd5e1">${r[4]}</text><text x="490" y="${y+43}" font-size="22" font-weight="900" fill="${r[2]}" text-anchor="end">${rpX(r[5])}</text>`;
   y+=82});
@@ -3212,8 +3212,8 @@ function DR(d){var D=dpData(d),br=inc(d),cm=com(d),fp=0,eg=0,ah=0,ex=0;
 function DRsug(r){if(!(r.u.c>.005))return'';var g=Math.max(0,r.br-r.cm);return`<div class="sug"><span class="sugi">💡</span><div><b>Para combustible, separa ~${fmt(r.u.c)}</b><small>Es una sugerencia por ${r.u.km?K0(r.u.km)+' km'+(r.u.est?' aprox.':''):'lo que manejaste'}, no un gasto. Te quedaría libre ~${fmt(Math.max(0,g-r.u.c))}.</small></div></div>`}
 function DRnote(r){var a=[];if(r.days>1)a.push('🛢️ Hoy tanqueaste para ~'+r.days+' días: no fue un mal día');return DRsug(r)+(a.length?'<div class="drn">'+a.join('<br>')+'</div>':'')}
 function DRrow(d){var r=DR(d);return`<div class="cdxl dr"><div><small>💵 Cobrado</small><b>${fmt(r.br+r.ex)}</b></div><div><small>💸 Salió hoy</small><b>${r.cm+r.fp+r.eg>.005?'−'+fmt(r.cm+r.fp+r.eg):fmt(0)}</b></div><div class="n${r.cash<0?' neg':''}"><small>💰 Te quedó</small><b>${r.cash<0?'−':''}${fmt(Math.abs(r.cash))}</b></div></div>${r.cash<-.005?'<div class="drn bad">Gastaste más de lo que ganaste hoy: usaste '+fmt(-r.cash)+' de otros días.</div>':''}${DRnote(r)}`}
-function DRbox(d){var r=DR(d),B=[['Cobrado',r.br+r.ex,''],['Comisión',-r.cm,''],['Grifo',-r.fp,''],['Gastos y pagos',-r.eg,''],['Ahorraste',r.ah,''],['Te quedó',r.cash,'b'+(r.cash<0?' neg':'')]];
- return`<div class="dpt">${B.map(x=>`<div class="${x[2]}"><small>${x[0]}</small><b>${x[1]<-.004?'−':''}${fmt(Math.abs(x[1]))}</b></div>`).join('')}</div>${r.cash<-.005?'<div class="drn bad">Gastaste más de lo que ganaste: usaste '+fmt(-r.cash)+' de otros días.</div>':''}${DRnote(r)}`}
+function DRbox(d){var r=DR(d),B=[['Cobrado',r.br+r.ex,''],['Comisión',-r.cm,''],(r.fp>.004||!(r.u.c>.005)?['Grifo',-r.fp,'']:['Combustible',0,'fu','~'+fmt(r.u.c)]),['Gastos y pagos',-r.eg,''],['Ahorraste',r.ah,''],['Te quedó',r.cash,'b'+(r.cash<0?' neg':'')]];
+ return`<div class="dpt">${B.map(x=>`<div class="${x[2]}"><small>${x[0]}</small><b>${x[3]||((x[1]<-.004?'−':'')+fmt(Math.abs(x[1])))}</b></div>`).join('')}</div>${r.cash<-.005?'<div class="drn bad">Gastaste más de lo que ganaste: usaste '+fmt(-r.cash)+' de otros días.</div>':''}${DRnote(r)}`}
 var _eC6=expressClose;expressClose=function(){var r=_eC6.apply(this,arguments);try{var m=$('#md .mc .mut');if(m&&!$('#md .drx')){var R=DR(today());m.insertAdjacentHTML('afterend',`<div class="drx${R.cash<0?' neg':''}"><small>💰 Te quedó de verdad hoy</small><b>${R.cash<0?'−':''}${fmt(Math.abs(R.cash))}</b><span>cobrado ${fmt(R.br+R.ex)} − comisión ${fmt(R.cm)} − grifo ${fmt(R.fp)} − gastos y pagos ${fmt(R.eg)}</span></div>`)}}catch(e){}return r};
 function kingTier(){var k=kingStreak(),m=9,n=0;for(var i=0;i<60&&n<k;i++){var d=addD(-i);if(!work(d))continue;var L=dGoal(d);if(!(L>0))continue;var p=liq(d)/L;if(p>=1.25){n++;m=Math.min(m,p)}else if(i===0)continue;else break}
  return m>=2?200:m>=1.75?175:m>=1.5?150:125}
@@ -5159,6 +5159,16 @@ function mig2(){try{if(S.cm76||!S.pl||!S.pl[0])return;S.cm76=1;window.RND=false;
   if(!hit&&L.length===1&&Math.abs(L[0].c-12.8)<.001)L.push({d:CF,c:12.82});S.pl[0].ch=L});
  window.RND=true;save();SMC=null;FX=null;RQ=null;render()}catch(e){window.RND=true}}
 mig2();
+})();
+</script>
+<script>
+/* v7.7 · combustible usado por km a la vista, y recordatorio de separar opcional */
+(function(){
+var st=document.createElement('style');st.textContent='.dpt div.fu{background:rgba(245,158,11,.1);border:1.5px dashed rgba(245,158,11,.55)}.dpt div.fu b{color:#fbbf24}';document.head.appendChild(st);
+var _ds=DRsug;window.DRsug=function(r){if(S.nfs)return'';return _ds.apply(this,arguments)};
+var _cf=cfCard;window.cfCard=function(){var h=_cf.apply(this,arguments);if(S.nfs)h=h.replace(/<div class="sugm">[\s\S]*?<\/div>/,'');return h};
+var _aj=secAj;window.secAj=function(){var h=_aj.apply(this,arguments),on=!S.nfs,row=ajRow('⛽','#f59e0b','Recordar separar combustible',on?'Te sale el foquito con cuánto separar':'Ya no te lo recuerdo, igual se ve lo que usaste',`<span class="ajp${on?' on':''}">${on?'ON':'OFF'}</span>`,"S.nfs=!S.nfs;act0();toast(S.nfs?'⛽ Listo, ya no te recuerdo separar':'⛽ Te vuelvo a recordar separar')");var k='<button class="ajr" style="--sc:#ec4899"';return h.indexOf(k)>-1?h.replace(k,row+k):h};
+try{render()}catch(e){}
 })();
 </script>
 </body></html>
