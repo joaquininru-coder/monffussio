@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="15 dic 2026 · v7.9">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="15 dic 2026 · v7.9.2">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -902,7 +902,7 @@ function exportC(){var t=JSON.stringify({app:'conffussio',v:2,at:new Date().toIS
 function importC(){var v=$('#bk').value;if(!v.trim()){toast('Pega primero tu configuración');return}if(!IC){IC=1;render();$('#bk').value=v;return}
  try{var o=JSON.parse(v),d=o&&o.data&&(o.app==='conffussio'||o.app==='confucio')?o.data:o;if(!d||!Array.isArray(d.debts))throw 0;S=norm(d);IC=0;NC=PAL[S.debts.length%PAL.length];NG=PAL[(S.goals.length+3)%PAL.length];save();apply();render();toast('✅ Configuración importada')}catch(e){IC=0;render();toast('❌ Texto inválido, no se cambió nada')}}
 function pic(i,inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=()=>{var im=new Image();im.onload=()=>{var c=document.createElement('canvas'),k=Math.min(1,480/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.debts.forEach(d=>{if(d.id===i)d.img=c.toDataURL('image/jpeg',.6)});act0()};im.src=r.result};r.readAsDataURL(f)}
-const ets=x=>x.t||pd(x.date).getTime()+432e5,rate=x=>{var t=x.ct||'r';if((x.p||0)===3)return (x.uc!=null?x.uc:((S.pl[3]||{}).c||25))/100;return (x.p||0)===1||t==='0'?0:t==='1'?(window.R1||.0118):((x.p||0)===0&&window.cAt?cAt(x):S.pl[x.p||0].c)/100};
+const ets=x=>x.t||pd(x.date).getTime()+432e5,rate=x=>{var t=x.ct||'r';if((x.p||0)===3)return (x.uc!=null?x.uc:((S.pl[3]||{}).c||25))/100;return (x.p||0)===1||t==='0'?0:t==='1'?(window.MF1||.0118):((x.p||0)===0&&window.comAt?comAt(x):S.pl[x.p||0].c)/100};
 function SM(){if(SMC)return SMC;var ev=[],tr={},B=[0,0,0,0],R=[0,0,0,0],loss=[],cov=[],CB={};
  S.inc.forEach(x=>ev.push({k:3,t:ets(x),x:x}));S.bon.forEach(x=>ev.push({k:1,t:ets(x),x:x}));S.rech.forEach(x=>ev.push({k:2,t:ets(x),x:x}));S.ref.forEach(x=>ev.push({k:2,t:ets(x),x:x,r:1}));(S.can||[]).forEach(x=>{if(x.c>0)ev.push({k:4,t:x.t,x:x})});(S.cadj||[]).forEach(x=>ev.push({k:5,t:x.t,x:x}));(S.badj||[]).forEach(x=>ev.push({k:7,t:x.t||parseInt(String(x.id).slice(0,-3),36)||pd(x.date).getTime()+432e5,x:x}));
  S.rb.forEach((b,p)=>{if(b)ev.push({k:0,t:pd(b.d).getTime(),x:{p:p,amt:b.a}})});
@@ -913,7 +913,7 @@ function SM(){if(SMC)return SMC;var ev=[],tr={},B=[0,0,0,0],R=[0,0,0,0],loss=[],
   else if(e.k===2){if(!e.r&&R[p]<0)cov.push({d:x.date,p:p,red:Math.min(x.amt,-R[p]),id:x.id});R[p]+=x.amt}
   else if(e.k===4){var cb=Math.min(B[p],x.c);B[p]-=cb;R[p]-=x.c-cb;CB[x.id]=cb}
   else if(e.k===5)R[p]+=x.amt;else if(e.k===7){B[p]+=x.amt;if(B[p]<0){R[p]+=B[p];B[p]=0}}
-  else{var c=x.amt*rate(x);if(window.RND!==false)c=Math.round(c*100+1e-7)/100;var b=Math.min(B[p],c);B[p]-=b;R[p]-=c-b;tr[x.id]={c:c,b:b,r:c-b,rb:R[p],bb:B[p]}}});
+  else{var c=x.amt*rate(x);if(window.MFRND!==false)c=Math.round(c*100+1e-7)/100;var b=Math.min(B[p],c);B[p]-=b;R[p]-=c-b;tr[x.id]={c:c,b:b,r:c-b,rb:R[p],bb:B[p]}}});
  return SMC={tr:tr,B:B,R:R,loss:loss,cov:cov}}
 const ctSel=x=>`<select onchange="editCt('${x.id}',this.value)" style="width:auto;margin:0;padding:6px;font-size:13px">${[['r','Reg'],['1','1%']].concat((x.ct||'r')==='0'?[['0','0%']]:[]).map(c=>`<option value="${c[0]}"${(x.ct||'r')===c[0]?' selected':''}>${c[1]}</option>`).join('')}</select>`;
 function editCtNow(i,v){S.inc.forEach(x=>{if(x.id===i)x.ct=v});act0()}
@@ -2216,7 +2216,7 @@ secAj=function(){var on=botOn(),bt=S.bkt?dAgo(S.bkt):'nunca',old=!S.bkt||Date.no
  ${ajRow('🚗','#c2763a','Mi carro',esc(carNm())+' · tanques GLP '+(S.fx.cg||'—')+' y gasolina '+(S.fx.ca||'—')+' gal','',"CE=null;carEd()")}
  ${ajRow('🏠','#ec4899','Gastos fijos más o menos','Cuarto, luz, celular…','','fxWiz()')}</div>
  <div class="ajg"><div class="ajgt">📱 Plataformas y comisión</div>
- ${[0,1].map(i=>`<div class="ajpl" style="--sc:${PC[i]}"><span class="aji">🚗</span><input value="${esc(S.pl[i].n)}" aria-label="Nombre de la app" onchange="S.pl[${i}].n=this.value||'App';act0()">${i===1?'<span class="ajp on">0% fijo</span>':`<label class="ajpc"><input type="number" inputmode="decimal" value="${S.pl[0].c}" aria-label="Comisión" onchange="comSet(parseFloat(this.value)||0)"><i>%</i></label>`}</div>`).join('')}${window.chHtml?chHtml():''}${window.ccBtn?ccBtn():''}
+ ${[0,1].map(i=>`<div class="ajpl" style="--sc:${PC[i]}"><span class="aji">🚗</span><input value="${esc(S.pl[i].n)}" aria-label="Nombre de la app" onchange="S.pl[${i}].n=this.value||'App';act0()">${i===1?'<span class="ajp on">0% fijo</span>':`<label class="ajpc"><input type="number" inputmode="decimal" value="${S.pl[0].c}" aria-label="Comisión" onchange="comSet(parseFloat(this.value)||0)"><i>%</i></label>`}</div>`).join('')}${window.chHtml?chHtml():''}${window.comBtn?comBtn():''}
  <div class="ajn"><label><small>⚡ Cada recarga</small><span><i>S/</i><input type="number" inputmode="decimal" value="${S.rec}" onchange="S.rec=+this.value||25;save()"></span></label><label><small>📆 Ponerte al día en</small><span><input type="number" inputmode="numeric" value="${S.cu}" onchange="S.cu=Math.max(1,+this.value||7);act0()"><i>días</i></span></label></div></div>
  <div class="ajg"><div class="ajgt">💾 Tus datos</div>
  <div class="ajbk${old?' w':''}"><div><b>${old?'⚠️ ':'✅ '}Copia de seguridad</b><small>Última: ${bt}. Tus datos solo viven en este celular: guarda la copia en tus notas o en tu WhatsApp.</small></div><div class="row"><button onclick="bkNow()">📋 Copiar</button><button class="g" onclick="rsOpen()">📥 Restaurar</button></div></div>
@@ -2351,7 +2351,7 @@ var _SMmc=SM;SM=function(){if(SMC)return SMC;var o=_SMmc();if(!(S.mch||[]).lengt
   else if(e.k===4){var cb=Math.min(B[p],x.c);B[p]-=cb;R[p]-=x.c-cb;CB[x.id]=cb}
   else if(e.k===5)R[p]+=x.amt;else if(e.k===7){B[p]+=x.amt;if(B[p]<0){R[p]+=B[p];B[p]=0}}
   else if(e.k===6){var c6=x.amt*x.n*rate(x),b6=Math.min(B[p],c6);B[p]-=b6;R[p]-=c6-b6}
-  else{var c=x.amt*rate(x);if(window.RND!==false)c=Math.round(c*100+1e-7)/100;var b=Math.min(B[p],c);B[p]-=b;R[p]-=c-b;tr[x.id]={c:c,b:b,r:c-b,rb:R[p],bb:B[p]}}});
+  else{var c=x.amt*rate(x);if(window.MFRND!==false)c=Math.round(c*100+1e-7)/100;var b=Math.min(B[p],c);B[p]-=b;R[p]-=c-b;tr[x.id]={c:c,b:b,r:c-b,rb:R[p],bb:B[p]}}});
  return SMC={tr:tr,B:B,R:R,loss:loss,cov:cov}};
 var MCHB='<path d="M14 36Q14 3 40 3Q66 3 66 36Z" fill="#1f2937"/><path d="M17 24Q40 20 63 24M15 30Q40 26 65 30" stroke="#e5e7eb" stroke-width="3" fill="none"/><circle cx="40" cy="4" r="5" fill="#e5e7eb"/><rect x="13" y="32" width="54" height="7" rx="3.5" fill="#111827"/>',
  MCHM='<g class="mchm"><path d="M14 42Q40 36 66 42L66 54Q40 50 14 54Z" fill="#0b0b0b"/><path d="M14 46L3 41M14 49L4 54" stroke="#0b0b0b" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="30" cy="47.5" rx="5.6" ry="4.4" fill="#fff"/><ellipse cx="50" cy="47.5" rx="5.6" ry="4.4" fill="#fff"/><circle class="pu" cx="31" cy="48" r="2.6" fill="#111"/><circle class="pu" cx="51" cy="48" r="2.6" fill="#111"/></g>';
@@ -2724,7 +2724,7 @@ function rpX(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 function rpLock(){var off={};['cob','com','fue','pag','net','cha','cmp'].forEach(k=>{if(!RP[k])off[k]=1});var au={},tr=['cob','com','fue','pag','net'].filter(k=>off[k]);if(tr.length===1){au[tr[0]==='net'?'com':'net']=1}return{off:off,au:au,h:k=>!!(off[k]||au[k])}}
 function rpMs(d,hm){if(!hm)return 0;if(typeof hm==='number'||/^\d{9,}$/.test(String(hm)))return +hm;var a=String(hm).split(':');var x=pd(d);x.setHours(+a[0]||0,+a[1]||0,0,0);return x.getTime()}
 function rpData(d){
- var L=work(d)?dGoal(d):0,g=liq(d),p=L>0?g/L:0,lv=L>0?lvOf(p,g):-1;
+ var L=work(d)?dGoal(d):0,g=liq(d),p=L>0?g/L:0,lv=L>0?(g<=.005?0:p<.25?1:p<.5?2:p<.75?3:p<1?4:p<1.25?5:p<1.5?6:p<1.75?7:p<2?8:9):-1;
  var N=lv<0?['😎','Día de descanso','Hoy no se trabaja, se recarga. 🔋','#14b8a6']:(CFN[Math.min(lv,CFN.length-1)]||CFN[0]);
  var svg='',_c=cfLv;try{cfLv=function(){return lv<0?2:lv};var h=cfCard();cfLv=_c;var w=document.createElement('div');w.innerHTML=h;var e=w.querySelector('.cfm svg');if(e)svg=e.outerHTML}catch(err){}finally{cfLv=_c}
  var I=S.inc.filter(x=>x.date===d),fu=S.fills.filter(x=>x.date===d).reduce((a,x)=>a+(+x.amt||0),0);
@@ -2760,7 +2760,7 @@ function rpSvg(D){
  R=R.filter(Boolean);R.forEach(r=>{var k=r[0];if(K.h(k)){o+=`<g filter="url(#rpbl)"><circle cx="76" cy="${y+36}" r="22" fill="${r[2]}"/><text x="114" y="${y+43}" font-size="21" font-weight="800" fill="#fff">${rpX(r[3])}</text><text x="490" y="${y+43}" font-size="21" font-weight="800" fill="${r[2]}" text-anchor="end">S/ 000</text></g><rect x="36" y="${y}" width="468" height="72" rx="24" fill="url(#rpgs)" stroke="#fff" stroke-opacity=".4"/><rect x="36" y="${y}" width="468" height="72" rx="24" fill="#94a3b8" fill-opacity=".12"/><rect x="140" y="${y+18}" width="260" height="36" rx="18" fill="#0b0f14" fill-opacity=".8"/><text x="270" y="${y+42}" font-size="16" font-weight="700" fill="#e2e8f0" text-anchor="middle">🔒 ${K.au[k]?'Candado inteligente':'Oculto por el dueño'}</text>`}
   else o+=`<rect x="36" y="${y}" width="468" height="72" rx="24" fill="${r[2]}" fill-opacity=".12" stroke="${r[2]}" stroke-opacity=".35"/><circle cx="76" cy="${y+36}" r="22" fill="${r[2]}"/><text x="76" y="${y+44}" font-size="20" text-anchor="middle">${r[1]}</text><text x="114" y="${y+33}" font-size="21" font-weight="800" fill="#fff">${rpX(r[3])}</text><text x="114" y="${y+55}" font-size="14" font-weight="500" fill="#cbd5e1">${r[4]}</text><text x="490" y="${y+43}" font-size="22" font-weight="900" fill="${r[2]}" text-anchor="end">${rpX(r[5])}</text>`;
   y+=82});
- if(SG&&!K.h('fue')){var am='#f59e0b',sv=Q.cash-Q.u.c;y+=6;o+=`<rect x="36" y="${y}" width="468" height="132" rx="24" fill="${am}" fill-opacity=".06" stroke="${am}" stroke-opacity=".75" stroke-width="2" stroke-dasharray="9 7"/><rect x="56" y="${y+16}" width="222" height="26" rx="13" fill="${am}" fill-opacity=".2"/><text x="167" y="${y+34}" font-size="13" font-weight="800" fill="#fcd34d" text-anchor="middle" letter-spacing="1">SUGERENCIA · NO DESCONTADO</text><text x="56" y="${y+70}" font-size="17" font-weight="600" fill="#e2e8f0">⛽ Usé ~${rpX(fmt(Q.u.c))} de combustible${Q.u.km?' · '+K0(Q.u.km)+' km':''}</text><line x1="56" y1="${y+86}" x2="484" y2="${y+86}" stroke="${am}" stroke-opacity=".45" stroke-dasharray="5 5"/><text x="56" y="${y+115}" font-size="16" font-weight="600" fill="#cbd5e1">Si separo combustible, me quedan</text><text x="484" y="${y+117}" font-size="26" font-weight="900" fill="#fbbf24" text-anchor="end">~${rpX(fmt(sv))}</text>`;y+=146}
+ if(SG&&!K.h('fue')){var am='#f59e0b',sv=Q.cash-Q.u.c;y+=2;o+=`<rect x="36" y="${y}" width="468" height="64" rx="20" fill="${am}" fill-opacity=".06" stroke="${am}" stroke-opacity=".75" stroke-width="2" stroke-dasharray="9 7"/><text x="58" y="${y+40}" font-size="22">⛽</text><text x="94" y="${y+27}" font-size="12" font-weight="800" fill="#fcd34d" letter-spacing="1">SUGERENCIA</text><text x="94" y="${y+47}" font-size="15" font-weight="600" fill="#cbd5e1">~${rpX(fmt(Q.u.c))} usados${Q.u.km?' · '+K0(Q.u.km)+' km':''}</text><text x="484" y="${y+33}" font-size="23" font-weight="900" fill="#fbbf24" text-anchor="end">~${rpX(fmt(sv))}</text><text x="484" y="${y+51}" font-size="12" font-weight="600" fill="#cbd5e1" text-anchor="end">si separo</text>`;y+=76}
  if(!K.h('cha')&&(D.sh.length||D.rc||D.pk!==null)){y+=8;o+=`<text x="36" y="${y+20}" font-size="17" font-weight="800" fill="#fde68a">Mi chamba de hoy</text>`;y+=40;
   var mx=Math.max(1,...D.sh.map(s=>s.h)),cl=['#38bdf8','#a78bfa','#f472b6','#34d399'];
   D.sh.slice(0,4).forEach((s,i)=>{var w=Math.max(60,Math.round(300*s.h/mx)),c=cl[i%4];o+=`<text x="36" y="${y+24}" font-size="16" font-weight="700" fill="#e2e8f0">${s.l}</text><rect x="120" y="${y+4}" width="300" height="28" rx="14" fill="#fff" fill-opacity=".08"/><rect x="120" y="${y+4}" width="${w}" height="28" rx="14" fill="${c}"/><text x="${120+w-12}" y="${y+24}" font-size="14" font-weight="800" fill="#0b0f14" text-anchor="end">${(Math.round(s.h*10)/10).toString().replace('.',',')} h</text><text x="504" y="${y+24}" font-size="15" font-weight="700" fill="${c}" text-anchor="end">${s.n} viaje${s.n===1?'':'s'}</text>`;y+=44});
@@ -5131,10 +5131,10 @@ fin();window.addEventListener('load',fin);document.addEventListener('visibilityc
 var CF='2026-12-14',B0='0000-00-00';
 function chL(){var P=S.pl[0];if(!P.ch||!P.ch.length)P.ch=[{d:B0,c:+P.c||0}];P.ch.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);return P.ch}
 function dOf(x){return x.date||(x.t?ds(new Date(x.t)):today())}
-window.cAt=function(x){var P=S.pl[0];if(!P||!P.ch||!P.ch.length)return P?P.c:0;var d=dOf(x),c=P.ch[0].c;for(var i=0;i<P.ch.length;i++){if(P.ch[i].d<=d)c=P.ch[i].c;else break}return c};
+window.comAt=function(x){var P=S.pl[0];if(!P||!P.ch||!P.ch.length)return P?P.c:0;var d=dOf(x),c=P.ch[0].c;for(var i=0;i<P.ch.length;i++){if(P.ch[i].d<=d)c=P.ch[i].c;else break}return c};
 function r2(n){return Math.round(n*100)/100}
 function fd(d){return d===B0?'el inicio':pd(d).toLocaleDateString('es-PE',{day:'2-digit',month:'2-digit'})}
-function keep(fn){SMC=null;FX=null;RQ=null;var o1=SM(),R1=o1.R[0],B1=o1.B[0],t=Date.now();fn();S.pl[0].c=cAt({date:today()});SMC=null;FX=null;RQ=null;var o2=SM(),dR=r2(R1-o2.R[0]),dB=r2(B1-o2.B[0]);SMC=null;
+function keep(fn){SMC=null;FX=null;RQ=null;var o1=SM(),R1=o1.R[0],B1=o1.B[0],t=Date.now();fn();S.pl[0].c=comAt({date:today()});SMC=null;FX=null;RQ=null;var o2=SM(),dR=r2(R1-o2.R[0]),dB=r2(B1-o2.B[0]);SMC=null;
  if(isFinite(dR)&&Math.abs(dR)>=.005)(S.cadj=S.cadj||[]).push({id:id(),p:0,date:today(),t:t,amt:dR,note:'Cambio de % de comisión'});
  if(isFinite(dB)&&Math.abs(dB)>=.005)(S.badj=S.badj||[]).push({id:id()+'b',p:0,date:today(),t:t,amt:dB,note:'Cambio de % de comisión'});S.rrt=[]}
 function setFrom(v,d){keep(()=>{var L=chL().filter(z=>z.d!==d);L.push({d:d,c:v});L.sort((a,b)=>a.d<b.d?-1:1);S.pl[0].ch=L})}
@@ -5155,13 +5155,13 @@ function mig(){try{if(S.demo||S.cm75||!S.pl||!S.pl[0])return;var P=S.pl[0],old=+
  keep(()=>{P.ch=[{d:B0,c:old},{d:CF,c:12.8}]});save();SMC=null;FX=null;RQ=null;render()}catch(e){}}
 mig();
 /* v7.6 · InDrive cobra 12.82% y redondea la comisión de cada viaje al céntimo */
-function mig2(){try{if(S.cm76||!S.pl||!S.pl[0])return;S.cm76=1;window.RND=false;
- keep(()=>{window.RND=true;var L=chL(),hit=0;L.forEach(z=>{if(z.d>=CF&&Math.abs(z.c-12.8)<.001){z.c=12.82;hit=1}});
+function mig2(){try{if(S.cm76||!S.pl||!S.pl[0])return;S.cm76=1;window.MFRND=false;
+ keep(()=>{window.MFRND=true;var L=chL(),hit=0;L.forEach(z=>{if(z.d>=CF&&Math.abs(z.c-12.8)<.001){z.c=12.82;hit=1}});
   if(!hit&&L.length===1&&Math.abs(L[0].c-12.8)<.001)L.push({d:CF,c:12.82});S.pl[0].ch=L});
- window.RND=true;save();SMC=null;FX=null;RQ=null;render()}catch(e){window.RND=true}}
+ window.MFRND=true;save();SMC=null;FX=null;RQ=null;render()}catch(e){window.MFRND=true}}
 mig2();
 /* v7.9 · los viajes al 1 % en InDrive cobran 1.18 %: 1 % más IGV. Se corrige en todos los días y el saldo queda igual */
-function mig3(){try{if(S.cm79||!S.pl||!S.pl[0])return;S.cm79=1;window.R1=.01;keep(()=>{window.R1=.0118});window.R1=.0118;save();SMC=null;FX=null;RQ=null;render()}catch(e){window.R1=.0118}}
+function mig3(){try{if(S.cm79||!S.pl||!S.pl[0])return;S.cm79=1;window.MF1=.01;keep(()=>{window.MF1=.0118});window.MF1=.0118;save();SMC=null;FX=null;RQ=null;render()}catch(e){window.MF1=.0118}}
 mig3();
 })();
 </script>
@@ -5184,11 +5184,11 @@ var _rd=render;window.render=function(){var n=tot();if(n>INCN)INCT=Date.now();IN
 function fresh(){return Date.now()-INCT<20000}
 var _br=billRain;window.billRain=function(){if(fresh())return _br.apply(this,arguments)};
 var _rt=rainTier;window.rainTier=function(force){if(force||fresh())return _rt.apply(this,arguments);try{var t=today(),L=work(t)?dGoal(t):0;if(!(L>0))return;var T=tierOf(liq(t)/L);if(!S.rnt||S.rnt.d!==t||T>S.rnt.v){S.rnt={d:t,v:T};save()}}catch(e){}};
-window.ccBtn=function(){return`<button class="g" style="width:100%;margin-top:8px;min-height:44px;border-radius:14px;font-weight:800" onclick="ccCalc()">🧮 Calcular mi comisión exacta</button>`};
-window.ccCalc=function(){MK=null;var r=i=>`<div class="row" style="margin-bottom:6px"><input id="cq${i}" type="number" inputmode="decimal" placeholder="Cobraste" style="flex:1;margin:0"><input id="cn${i}" type="number" inputmode="decimal" placeholder="Te dejó ${esc(S.pl[0].n)}" style="flex:1;margin:0"></div>`;
- showM(`<h1 class="mh">🧮 Tu comisión exacta</h1><div class="mut" style="text-align:center;margin-bottom:12px">Pon 2 o 3 viajes normales, no los de 1 %. En la izquierda lo que te pagó el pasajero y en la derecha lo que te muestra ${esc(S.pl[0].n)} en su historial. Mejor si son viajes caros.</div>${r(1)}${r(2)}${r(3)}<div id="ccr" class="mut" style="text-align:center;min-height:22px;margin:8px 0"></div><div class="row"><button class="g" onclick="hideM();render()">Cancelar</button><button onclick="ccGo()">Calcular</button></div>`)};
-window.ccGo=function(){var V=[];for(var i=1;i<=3;i++){var c=parseFloat($('#cq'+i).value),n=parseFloat($('#cn'+i).value);if(c>0&&n>0&&n<c)V.push([c,Math.round((c-n)*100)])}
- var o=$('#ccr');if(!V.length){o.innerHTML='<span style="color:#f87171">Pon al menos un viaje con los dos montos.</span>';return}
+window.comBtn=function(){return`<button class="g" style="width:100%;margin-top:8px;min-height:44px;border-radius:14px;font-weight:800" onclick="comCalc()">🧮 Calcular mi comisión exacta</button>`};
+window.comCalc=function(){MK=null;var r=i=>`<div class="row" style="margin-bottom:6px"><input id="cq${i}" type="number" inputmode="decimal" placeholder="Cobraste" style="flex:1;margin:0"><input id="cn${i}" type="number" inputmode="decimal" placeholder="Te dejó ${esc(S.pl[0].n)}" style="flex:1;margin:0"></div>`;
+ showM(`<h1 class="mh">🧮 Tu comisión exacta</h1><div class="mut" style="text-align:center;margin-bottom:12px">Pon 2 o 3 viajes normales, no los de 1 %. En la izquierda lo que te pagó el pasajero y en la derecha lo que te muestra ${esc(S.pl[0].n)} en su historial. Mejor si son viajes caros.</div>${r(1)}${r(2)}${r(3)}<div id="cmr" class="mut" style="text-align:center;min-height:22px;margin:8px 0"></div><div class="row"><button class="g" onclick="hideM();render()">Cancelar</button><button onclick="comGo()">Calcular</button></div>`)};
+window.comGo=function(){var V=[];for(var i=1;i<=3;i++){var c=parseFloat($('#cq'+i).value),n=parseFloat($('#cn'+i).value);if(c>0&&n>0&&n<c)V.push([c,Math.round((c-n)*100)])}
+ var o=$('#cmr');if(!V.length){o.innerHTML='<span style="color:#f87171">Pon al menos un viaje con los dos montos.</span>';return}
  var ok=[];for(var k=0;k<=4000;k++){var r=k/1e4;if(V.every(v=>Math.round(v[0]*r*100+1e-7)===v[1]))ok.push(k)}
  var pc;if(ok.length){var m=ok[Math.floor((ok.length-1)/2)];pc=Math.round(m)/100}else{pc=Math.round(V.reduce((a,v)=>a+v[1]/v[0],0)/V.length*100)/100}
  pc=Math.round(pc*100)/100;
