@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="14 dic 2026 · v7.5">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="14 dic 2026 · v7.6">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -721,10 +721,10 @@ const $=s=>document.querySelector(s),pad=n=>(n<10?'0':'')+n,ds=d=>d.getFullYear(
 function dsched(){var w=()=>[['07:00','12:00'],['18:00','23:00']],o={};[1,2,3,4].forEach(d=>o[d]={h:w(),x:135});o[5]={h:[['07:00','10:00'],['17:00','00:00']],x:80};o[6]={h:[['14:00','01:00'],['','']],x:200};o[0]={h:[['12:00','20:30'],['','']],x:200};return o}
 function seed(){var sd=dsched(),inc=[];
  for(var i=0;i<=26;i++){var d=addD(-i),w=pd(d).getDay(),x=sd[w].x;if(!x||(i&&i%9==4))continue;var g=i?Math.round(x/.87*(.75+((i*37)%40)/100)):90,a=Math.round(g*.45),b=Math.round(g*.3);inc.push({id:'a'+i,date:d,amt:a,m:'Plin',p:0},{id:'b'+i,date:d,amt:b,m:'Efectivo',p:0},{id:'c'+i,date:d,amt:g-a-b,m:'Plin',p:1})}
- return{demo:1,nm:'Conffussio',theme:'',budget:{fb:0,otros:0},pl:[{n:'InDrive',c:12.8},{n:'Callefy',c:0}],rec:25,sched:sd,inc:inc,shifts:[],open:null,ms:{},rb:[{d:addD(-10),a:25},null],rech:[],bon:[{id:'bn1',p:0,date:addD(-3),t:Date.now()-3*864e5,amt:20}],gs:[{id:'x1',date:addD(-2),cat:'fijo',name:'Plan de celular (ejemplo)',amt:40,f:'m'},{id:'x2',date:addD(-1),cat:'personal',name:'Almuerzo (ejemplo)',amt:15,f:''},{id:'x3',date:addD(-4),cat:'imp',name:'Pinchazo (ejemplo)',amt:20,f:''}],mt:[{id:'m1',name:'Aceite y filtros (ejemplo)',every:7500,last:75000,cost:180}],ask:{},target:null,cu:7,fx:{km:0,pc:70,gp:0,gk:0,ap:0,ak:0},
+ return{demo:1,nm:'Conffussio',theme:'',budget:{fb:0,otros:0},pl:[{n:'InDrive',c:12.82},{n:'Callefy',c:0}],rec:25,sched:sd,inc:inc,shifts:[],open:null,ms:{},rb:[{d:addD(-10),a:25},null],rech:[],bon:[{id:'bn1',p:0,date:addD(-3),t:Date.now()-3*864e5,amt:20}],gs:[{id:'x1',date:addD(-2),cat:'fijo',name:'Plan de celular (ejemplo)',amt:40,f:'m'},{id:'x2',date:addD(-1),cat:'personal',name:'Almuerzo (ejemplo)',amt:15,f:''},{id:'x3',date:addD(-4),cat:'imp',name:'Pinchazo (ejemplo)',amt:20,f:''}],mt:[{id:'m1',name:'Aceite y filtros (ejemplo)',every:7500,last:75000,cost:180}],ask:{},target:null,cu:7,fx:{km:0,pc:70,gp:0,gk:0,ap:0,ak:0},
  fills:[{id:'f1',date:addD(-9),t:'GLP',gal:15,amt:70,odo:80000},{id:'f2',date:addD(-6),t:'GLP',gal:15,amt:70,odo:80500},{id:'f3',date:addD(-3),t:'GLP',gal:15,amt:70,odo:81000},{id:'f4',date:addD(-8),t:'Gasolina',gal:4,amt:76,odo:80200},{id:'f5',date:addD(-2),t:'Gasolina',gal:4,amt:76,odo:80340}],
  debts:[{id:'a',t:'Préstamo',name:'Carlos (ejemplo)',cuota:60,n:10,k:2,total:600,paid:120,f:'15',due:addD(8),phone:''},{id:'b',t:'Renta',name:'Cuarto (ejemplo)',cuota:400,n:12,k:0,total:4800,paid:0,f:'m',due:addD(-3),phone:''}],goals:[{id:'g1',name:'Fondo del auto (ejemplo)',target:800,saved:120}]}}
-function norm(s){(s.debts||(s.debts=[])).forEach((d,i)=>{if(!d.col)d.col=PAL[i%PAL.length];if(!d.mode)d.mode=d.cuota>0?'cuota':'fecha'});(s.goals||(s.goals=[])).forEach((g,i)=>{if(!g.col)g.col=PAL[(i+3)%PAL.length];if(!g.mode)g.mode='sin'});['inc','fills','shifts','rech'].forEach(k=>{if(!s[k])s[k]=[]});s.done=s.done||{};if(typeof s.open==='number')s.open={s:s.open,km0:0,g0:0};if(!s.pl)s.pl=[{n:'InDrive',c:12.8},{n:'Callefy',c:0}];if(!s.rb)s.rb=[null,null];s.budget=s.budget||{fb:0,otros:0};s.fx=Object.assign({km:0,pc:70,gp:0,gk:0,ap:0,ak:0,cg:0,ca:0,tg:3,tk:70,tw:10,ml:4000},s.fx||{});['bon','ref','gs','mt'].forEach(k=>{if(!s[k])s[k]=[]});s.ask=s.ask||{};s.tips=s.tips||{};s.cards=s.cards||[];s.log=s.log||[];if(s.pl[0]&&/indrive/i.test(s.pl[0].n))s.pl[0].n='InDrive';if(!s.pl[1]||/cabify|callefy|^\s*$/i.test(s.pl[1].n))s.pl[1]={n:'Callefy',c:0};s.pl[1].c=0;s.gs.forEach(x=>{if(x.cat==='fijo'&&!x.due){x.day=x.f==='7'?0:pd(x.date).getDate();x.due=x.f==='7'?addD(7):dueDay(x.day,addD(0));x.col=PAL[2];x.part=0;x.hist=[]}});s.cap=s.cap||{wd:200,we:300};if(!s.nm||/conf|mono/i.test(s.nm))s.nm='Conffussio';s.sched=s.sched||dsched();return nrm2(s)}
+function norm(s){(s.debts||(s.debts=[])).forEach((d,i)=>{if(!d.col)d.col=PAL[i%PAL.length];if(!d.mode)d.mode=d.cuota>0?'cuota':'fecha'});(s.goals||(s.goals=[])).forEach((g,i)=>{if(!g.col)g.col=PAL[(i+3)%PAL.length];if(!g.mode)g.mode='sin'});['inc','fills','shifts','rech'].forEach(k=>{if(!s[k])s[k]=[]});s.done=s.done||{};if(typeof s.open==='number')s.open={s:s.open,km0:0,g0:0};if(!s.pl)s.pl=[{n:'InDrive',c:12.82},{n:'Callefy',c:0}];if(!s.rb)s.rb=[null,null];s.budget=s.budget||{fb:0,otros:0};s.fx=Object.assign({km:0,pc:70,gp:0,gk:0,ap:0,ak:0,cg:0,ca:0,tg:3,tk:70,tw:10,ml:4000},s.fx||{});['bon','ref','gs','mt'].forEach(k=>{if(!s[k])s[k]=[]});s.ask=s.ask||{};s.tips=s.tips||{};s.cards=s.cards||[];s.log=s.log||[];if(s.pl[0]&&/indrive/i.test(s.pl[0].n))s.pl[0].n='InDrive';if(!s.pl[1]||/cabify|callefy|^\s*$/i.test(s.pl[1].n))s.pl[1]={n:'Callefy',c:0};s.pl[1].c=0;s.gs.forEach(x=>{if(x.cat==='fijo'&&!x.due){x.day=x.f==='7'?0:pd(x.date).getDate();x.due=x.f==='7'?addD(7):dueDay(x.day,addD(0));x.col=PAL[2];x.part=0;x.hist=[]}});s.cap=s.cap||{wd:200,we:300};if(!s.nm||/conf|mono/i.test(s.nm))s.nm='Conffussio';s.sched=s.sched||dsched();return nrm2(s)}
 function load(){var s;try{var r=localStorage.getItem(KEY);if(r)s=JSON.parse(r)}catch(e){}
  if(!s){try{var o=JSON.parse(localStorage.getItem('taxi-v2')||'null');if(o&&!o.demo){s=seed();s.demo=0;s.debts=o.debts||[];s.goals=o.goals||[];s.target=o.target===undefined?null:o.target;s.sched=o.sched||s.sched;s.inc=(o.inc||[]).map(x=>({id:x.id,date:x.date,amt:x.amt,m:x.m==='Efectivo'?'Efectivo':'Plin',p:0}));s.fills=[];s.budget={fb:o.budget?(o.budget.glp||0)+(o.budget.gas||0):0,otros:o.budget?o.budget.otros||0:0};s.pl[0].c=o.com||13;s.shifts=o.shifts||[]}}catch(e){}}
  return norm(s||seed())}
@@ -734,7 +734,7 @@ function dark(){return S.theme==='dark'||(S.theme!=='light'&&matchMedia('(prefer
 function theme(){S.theme=dark()?'light':'dark';save();apply();render()}
 function apply(){document.documentElement.dataset.theme=S.theme||''}
 S=load();apply();NC=PAL[S.debts.length%PAL.length];NG=PAL[(S.goals.length+3)%PAL.length];
-const inc=(d,p)=>sum(S.inc.filter(x=>x.date===d&&(p===undefined||(x.p||0)===p))),com=d=>S.inc.filter(x=>x.date===d).reduce((t,x)=>{var T=SM().tr[x.id];return t+(T?T.r:x.amt*rate(x))},0),comP=(d,p)=>S.inc.filter(x=>x.date===d&&(x.p||0)===p).reduce((t,x)=>t+x.amt*rate(x),0),liq=d=>inc(d)-com(d),net=d=>liq(d)-(inc(d)>0?fuelB():0),sc=d=>SCH(d),work=d=>{var s=sc(d);return s.x>0||s.h.some(h=>h[0]&&h[1])};
+const inc=(d,p)=>sum(S.inc.filter(x=>x.date===d&&(p===undefined||(x.p||0)===p))),com=d=>S.inc.filter(x=>x.date===d).reduce((t,x)=>{var T=SM().tr[x.id];return t+(T?T.r:x.amt*rate(x))},0),comP=(d,p)=>S.inc.filter(x=>x.date===d&&(x.p||0)===p).reduce((t,x)=>t+Math.round(x.amt*rate(x)*100+1e-7)/100,0),liq=d=>inc(d)-com(d),net=d=>liq(d)-(inc(d)>0?fuelB():0),sc=d=>SCH(d),work=d=>{var s=sc(d);return s.x>0||s.h.some(h=>h[0]&&h[1])};
 function wdays(due){var n=0,k=Math.min(dl(due),500);for(var i=0;i<=k;i++)if(work(addD(i)))n++;return Math.max(1,n)}
 const rem=d=>Math.max(0,d.total-d.paid),dw=d=>dl(d.due)<0?S.cu:wdays(d.due),need=d=>d.cuota>0?Math.min((cinfo(d).pend||cAt(d,d.k||0))+cinfo(d).mora,rem(d)+cinfo(d).mora):rem(d);
 function dly(d){var r=rem(d);if(r<=0)return 0;if(d.mode==='diario')return Math.min(d.daily||0,r);if(d.mode==='cuota')return need(d)/dw(d);var n=dl(d.due);return r/Math.max(1,n>0?n:S.cu)}
@@ -913,7 +913,7 @@ function SM(){if(SMC)return SMC;var ev=[],tr={},B=[0,0,0,0],R=[0,0,0,0],loss=[],
   else if(e.k===2){if(!e.r&&R[p]<0)cov.push({d:x.date,p:p,red:Math.min(x.amt,-R[p]),id:x.id});R[p]+=x.amt}
   else if(e.k===4){var cb=Math.min(B[p],x.c);B[p]-=cb;R[p]-=x.c-cb;CB[x.id]=cb}
   else if(e.k===5)R[p]+=x.amt;else if(e.k===7){B[p]+=x.amt;if(B[p]<0){R[p]+=B[p];B[p]=0}}
-  else{var c=x.amt*rate(x),b=Math.min(B[p],c);B[p]-=b;R[p]-=c-b;tr[x.id]={c:c,b:b,r:c-b,rb:R[p],bb:B[p]}}});
+  else{var c=x.amt*rate(x);if(window.RND!==false)c=Math.round(c*100+1e-7)/100;var b=Math.min(B[p],c);B[p]-=b;R[p]-=c-b;tr[x.id]={c:c,b:b,r:c-b,rb:R[p],bb:B[p]}}});
  return SMC={tr:tr,B:B,R:R,loss:loss,cov:cov}}
 const ctSel=x=>`<select onchange="editCt('${x.id}',this.value)" style="width:auto;margin:0;padding:6px;font-size:13px">${[['r','Reg'],['1','1%']].concat((x.ct||'r')==='0'?[['0','0%']]:[]).map(c=>`<option value="${c[0]}"${(x.ct||'r')===c[0]?' selected':''}>${c[1]}</option>`).join('')}</select>`;
 function editCtNow(i,v){S.inc.forEach(x=>{if(x.id===i)x.ct=v});act0()}
@@ -2351,7 +2351,7 @@ var _SMmc=SM;SM=function(){if(SMC)return SMC;var o=_SMmc();if(!(S.mch||[]).lengt
   else if(e.k===4){var cb=Math.min(B[p],x.c);B[p]-=cb;R[p]-=x.c-cb;CB[x.id]=cb}
   else if(e.k===5)R[p]+=x.amt;else if(e.k===7){B[p]+=x.amt;if(B[p]<0){R[p]+=B[p];B[p]=0}}
   else if(e.k===6){var c6=x.amt*x.n*rate(x),b6=Math.min(B[p],c6);B[p]-=b6;R[p]-=c6-b6}
-  else{var c=x.amt*rate(x),b=Math.min(B[p],c);B[p]-=b;R[p]-=c-b;tr[x.id]={c:c,b:b,r:c-b,rb:R[p],bb:B[p]}}});
+  else{var c=x.amt*rate(x);if(window.RND!==false)c=Math.round(c*100+1e-7)/100;var b=Math.min(B[p],c);B[p]-=b;R[p]-=c-b;tr[x.id]={c:c,b:b,r:c-b,rb:R[p],bb:B[p]}}});
  return SMC={tr:tr,B:B,R:R,loss:loss,cov:cov}};
 var MCHB='<path d="M14 36Q14 3 40 3Q66 3 66 36Z" fill="#1f2937"/><path d="M17 24Q40 20 63 24M15 30Q40 26 65 30" stroke="#e5e7eb" stroke-width="3" fill="none"/><circle cx="40" cy="4" r="5" fill="#e5e7eb"/><rect x="13" y="32" width="54" height="7" rx="3.5" fill="#111827"/>',
  MCHM='<g class="mchm"><path d="M14 42Q40 36 66 42L66 54Q40 50 14 54Z" fill="#0b0b0b"/><path d="M14 46L3 41M14 49L4 54" stroke="#0b0b0b" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="30" cy="47.5" rx="5.6" ry="4.4" fill="#fff"/><ellipse cx="50" cy="47.5" rx="5.6" ry="4.4" fill="#fff"/><circle class="pu" cx="31" cy="48" r="2.6" fill="#111"/><circle class="pu" cx="51" cy="48" r="2.6" fill="#111"/></g>';
@@ -5153,6 +5153,12 @@ function mig(){try{if(S.demo||S.cm75||!S.pl||!S.pl[0])return;var P=S.pl[0],old=+
  if(Math.abs(old-12.8)<.001){chL();save();return}
  keep(()=>{P.ch=[{d:B0,c:old},{d:CF,c:12.8}]});save();SMC=null;FX=null;RQ=null;render()}catch(e){}}
 mig();
+/* v7.6 · InDrive cobra 12.82% y redondea la comisión de cada viaje al céntimo */
+function mig2(){try{if(S.cm76||!S.pl||!S.pl[0])return;S.cm76=1;window.RND=false;
+ keep(()=>{window.RND=true;var L=chL(),hit=0;L.forEach(z=>{if(z.d>=CF&&Math.abs(z.c-12.8)<.001){z.c=12.82;hit=1}});
+  if(!hit&&L.length===1&&Math.abs(L[0].c-12.8)<.001)L.push({d:CF,c:12.82});S.pl[0].ch=L});
+ window.RND=true;save();SMC=null;FX=null;RQ=null;render()}catch(e){window.RND=true}}
+mig2();
 })();
 </script>
 </body></html>
