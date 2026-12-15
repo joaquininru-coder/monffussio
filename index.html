@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="15 dic 2026 · v7.12">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="15 dic 2026 · v7.14">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -2719,7 +2719,7 @@ function lzChk(){var o=S.open,z=o&&o.pz;if(!z||z.lq)return;var E=sfEnd(o);if(E==
  showM(`<div style="text-align:center"><div class="avbig">${AV('ask')}</div><h1 class="mh">¿Hoy ya no saliste?</h1><div class="mut" style="margin-bottom:12px">Tu horario terminaba a las <b>${hm(E)}</b> y sigues en descanso desde las <b>${hm(z2.s)}</b>. Si ya no sales, cierro tu turno a la hora en que empezaste a descansar.</div><div class="row"><button class="g" onclick="PZEND=null;hideM();toast('🚗 ¡Dale! Sigue tu descanso')">🚗 Todavía salgo</button><button onclick="PZEND=${z2.s};hideM();setTimeout(askClose,250)">⏹ Cerrar turno</button></div></div>`)})}
 setInterval(lzChk,6e4);setTimeout(lzChk,5000);
 var _cSz=closeShift;closeShift=function(){var r=_cSz.apply(this,arguments);if(!S.open)PZEND=null;return r};
-var RPU=null,RP={cob:1,com:1,fue:1,pag:0,net:1,cha:1,cmp:1},RPM='per',RPD=null;
+var RPU=null,RP={cob:1,com:1,fue:1,pag:1,net:1,cha:1,cmp:1},RPM='per',RPD=null;
 function rpX(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function rpLock(){var off={};['cob','com','fue','pag','net','cha','cmp'].forEach(k=>{if(!RP[k])off[k]=1});var au={},tr=['cob','com','fue','net'].filter(k=>off[k]);if(tr.length===1){au[tr[0]==='net'?'com':'net']=1}return{off:off,au:au,h:k=>!!(off[k]||au[k])}}
 function rpMs(d,hm){if(!hm)return 0;if(typeof hm==='number'||/^\d{9,}$/.test(String(hm)))return +hm;var a=String(hm).split(':');var x=pd(d);x.setHours(+a[0]||0,+a[1]||0,0,0);return x.getTime()}
@@ -5202,7 +5202,7 @@ window.comGo=function(){var V=[];for(var i=1;i<=3;i++){var c=parseFloat($('#cq'+
 <script>
 /* v7.10 · compartir semana, mes y año como imagen, con el mismo estilo de las barras */
 (function(){
-var PS=null,PH={mon:0,pag:1,cmp:0};
+var PS=null,PH=Object.assign({mon:0,pag:0,cmp:0},(S.psPref&&typeof S.psPref==='object')?S.psPref:{});
 function gr(v){var s=fmt(v);return s.replace(/(\d+)(\.\d+)?/,(m,a,b)=>a.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(b||''))}
 function ab(v){v=Math.round(v);return v>=1000?(Math.round(v/100)/10).toString().replace('.0','')+'k':String(v)}
 function X(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -5269,7 +5269,7 @@ window.psOpen=function(){try{PS=build()}catch(e){toast('⚠️ No se pudo armar 
  showM(`<div class="psw"><div style="text-align:center;margin-bottom:10px"><b style="font-size:18px">Compartir mi ${nm}</b><div class="mut" style="font-size:12.5px">Tú eliges qué se ve.</div></div><div id="psv" style="min-height:200px;max-height:52vh;overflow:auto;border-radius:18px"></div>
  <div class="pstg">${[['mon','💵','Montos en soles'],['pag','🧾','Incluir mis pagos y gastos'],['cmp','📈','Comparación']].map(r=>`<button data-k="${r[0]}" onclick="psT('${r[0]}')"><span>${r[1]}</span><b>${r[2]}</b><i>ON</i></button>`).join('')}</div>
  <button class="rpgo" style="width:100%;margin-top:10px" onclick="psShare()">📤 Compartir por WhatsApp</button><button class="g" style="width:100%;margin-top:8px" onclick="hideM()">Cerrar</button></div>`);draw()};
-window.psT=function(k){PH[k]=PH[k]?0:1;draw()};
+window.psT=function(k){PH[k]=PH[k]?0:1;S.psPref=Object.assign({},PH);save();draw()};
 window.psShare=function(){if(!PS)return;var s=svgOf(PS),m=s.match(/height="(\d+)"/),H=m?+m[1]:1200,img=new Image(),u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));
  img.onload=function(){var c=document.createElement('canvas'),k=2;c.width=540*k;c.height=H*k;var x=c.getContext('2d');x.scale(k,k);x.drawImage(img,0,0,540,H);URL.revokeObjectURL(u);
   c.toBlob(function(b){if(!b){toast('⚠️ No se pudo crear la imagen');return}var f=new File([b],PS.fn+'.png',{type:'image/png'});
@@ -5336,6 +5336,15 @@ if(typeof mfGate==='function'){var _mg=mfGate;window.mfGate=function(){var r=_mg
 if(typeof bkFile==='function'){var _bk=bkFile;window.bkFile=function(){if(IOS&&navigator.canShare){try{var t=JSON.stringify({app:'conffussio',v:2,at:new Date().toISOString(),data:S}),fn='monffussio-copia-'+today()+'.txt',f=new File([t],fn,{type:'text/plain'});if(navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Copia de Monffussio'}).then(()=>{S.bkt=Date.now();save();toast('💾 Copia lista: guárdala en Archivos o mándatela por WhatsApp')}).catch(()=>{});return}}catch(e){}}return _bk.apply(this,arguments)}}
 /* ---- estilos ---- */
 var st=document.createElement('style');st.textContent='.gsk.g5{grid-template-columns:repeat(3,minmax(0,1fr))!important}.gsk.g5 button{min-width:0}.spc{text-align:left}.sph{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}.sph b{display:block;font-size:16px}.sph small{display:block;font-size:11.5px;color:var(--mut)}.sph em{font-style:normal;font-size:18px;font-weight:800;color:#f87171;white-space:nowrap}.spr{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid color-mix(in srgb,var(--bd) 60%,transparent)}.spr>span{font-size:20px;width:26px;text-align:center;flex:none}.spr>div{flex:1;min-width:0}.spt{display:flex;justify-content:space-between;gap:8px}.spt b{font-size:13.5px}.spt i{font-style:normal;font-size:13.5px;font-weight:800;white-space:nowrap}.spr u{display:block;height:6px;border-radius:99px;background:rgba(127,127,127,.15);overflow:hidden;margin-top:5px}.spr u s{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f97316,#ef4444)}.spn{margin-top:10px;padding:9px 11px;border-radius:14px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.35);font-size:12.5px;line-height:1.4}.pstg button small{font-weight:600}';document.head.appendChild(st);
+})();
+</script>
+<script>
+/* v7.13 · compartir recuerda lo último que elegiste */
+(function(){
+try{if(S.rpPref&&typeof S.rpPref==='object'){Object.keys(RP).forEach(k=>{if(S.rpPref[k]!=null)RP[k]=S.rpPref[k]?1:0});if(S.rpMode)RPM=S.rpMode}}catch(e){}
+function keep(){try{S.rpPref=Object.assign({},RP);S.rpMode=RPM;save()}catch(e){}}
+var _t=rpT;window.rpT=function(){var r=_t.apply(this,arguments);keep();return r};
+var _m=rpMode;window.rpMode=function(){var r=_m.apply(this,arguments);keep();return r};
 })();
 </script>
 </body></html>
