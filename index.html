@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="15 dic 2026 · v7.18">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="15 dic 2026 · v7.19">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -5440,6 +5440,38 @@ window.gzBack=function(){var b=GE&&GE.b,t=GE&&GE.t;GE=null;window.GE=null;hideM(
 window.gzSave=function(){if(!GE)return hideM();var o=GE.o,n=Math.round(+o.n||0);if(o.k!=='ag'&&!(n>=2&&n<=20)){toast('⚠️ Pon entre 2 y 20');return}
  S.gz=S.gz||{};S.gz[GE.t]={k:o.k,n:o.k==='ag'?12:n,r:o.k==='pt'&&o.r?1:0};if(typeof TKA!=='undefined'&&TKA)TKA[GE.t]=0;CALN=null;save();render();toast('📏 Listo, tu tablero marca con '+GNM(GE.t));gzBack()};
 var st=document.createElement('style');st.textContent='.cgz.a.gp,.tsg.a.gp{--c1:#f97316;--c2:#fbbf24}.gzln{display:block;margin:8px auto 0;padding:6px 12px;min-height:36px;border-radius:99px;background:transparent;border:1px dashed var(--bd);color:var(--mut);font-size:12.5px;font-weight:700}.gzb{margin-bottom:10px}.gzr{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;min-height:44px;padding:6px 12px;border-radius:14px;background:transparent;border:1.5px solid var(--bd);color:var(--tx);text-align:left;font-size:13px;font-weight:600}.gzr i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--bd);font-style:normal;font-size:13px;flex:none}.gzr.on{border-color:#ef4444}.gzr.on i{background:#ef4444;border-color:#ef4444;color:#fff}';document.head.appendChild(st);
+})();
+</script>
+<script>
+/* v7.19 · lluvias por liga: cada gema con la forma de su cuadrito del calendario, y más intensa mientras más alto llegas */
+(function(){
+function oct(r,a0){var p=[];for(var k=0;k<8;k++){var a=(a0+45*k)*Math.PI/180;p.push([12+r*Math.cos(a),12+r*Math.sin(a)])}return p}
+function pts(p){return p.map(function(q){return q[0].toFixed(2)+','+q[1].toFixed(2)}).join(' ')}
+var O=oct(11,22.5),f='',C=['#a855f7','#581c87','#c084fc','#6b21a8'];
+for(var k=0;k<8;k++){var a=O[k],b=O[(k+1)%8];f+='<polygon points="12,12 '+pts([a,b])+'" fill="'+C[k%4]+'"/>'}
+var AME2='<svg viewBox="0 0 24 24" width="1em" height="1em">'+f+'<polygon points="'+pts(O)+'" fill="none" stroke="#e9d5ff" stroke-width=".8"/><polygon points="'+pts(oct(4.2,22.5))+'" fill="#f3e8ff" opacity=".75"/></svg>';
+function er(s){var P=[[7,2],[17,2],[21,6],[21,18],[17,22],[7,22],[3,18],[3,6]];return pts(P.map(function(q){return[12+(q[0]-12)*s,12+(q[1]-12)*s]}))}
+var EME2='<svg viewBox="0 0 24 24" width="1em" height="1em"><polygon points="'+er(1)+'" fill="#047857" stroke="#a7f3d0" stroke-width=".8"/><polygon points="'+er(.74)+'" fill="#10b981"/><polygon points="'+er(.5)+'" fill="#34d399"/><polygon points="'+er(.28)+'" fill="#a7f3d0"/><path d="M7 2L8.9 5.6M17 2L15.1 5.6M21 6L18 7.6M21 18L18 16.4M17 22L15.1 18.4M7 22L8.9 18.4M3 18L6 16.4M3 6L6 7.6" stroke="#ecfdf5" stroke-width=".5" opacity=".7"/></svg>';
+var DIA2='<svg viewBox="0 0 24 24" width="1em" height="1em"><path d="M7 3h10l4 6-9 12L3 9z" fill="#bae6fd"/><path d="M7 3h10l-5 6z" fill="#f0f9ff"/><path d="M3 9l4-6 5 6zM21 9l-4-6-5 6z" fill="#e0f2fe"/><path d="M3 9h18l-9 12z" fill="#7dd3fc" opacity=".55"/><path d="M7 3l5 6 5-6M3 9h18M12 9v12M7.5 9L12 21M16.5 9L12 21" stroke="#ffffff" stroke-width=".7" fill="none" opacity=".9"/></svg>';
+var CFG={
+ 125:{g:AME2,n:40,s:[26,16],d:[2.2,1.4],w:[[0,2]],big:3,gl:'rgba(192,132,252,.9)'},
+ 150:{g:EME2,n:60,s:[28,18],d:[1.8,1.2],w:[[0,2.8]],big:5,gl:'rgba(52,211,153,.9)'},
+ 175:{g:DIA2,n:100,s:[18,46],d:[1.4,1.2],w:[[0,1.2],[1.6,2.8],[3.2,4.4]],big:8,gl:'rgba(224,242,254,1)',vib:[60,80,60,80,140]}};
+var st=document.createElement('style');
+st.textContent='.brn.gmr{pointer-events:auto;cursor:pointer;touch-action:none}.brn.gmr span{will-change:transform}.brn.gmr .gb{filter:drop-shadow(0 0 8px var(--gl)) drop-shadow(0 0 16px var(--gl))}.brn.gmr .sp{filter:drop-shadow(0 0 4px var(--gl))}';
+document.head.appendChild(st);
+function gemRain(T){try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return}catch(e){}
+ var c=CFG[T];if(!c)return;var w=document.createElement('div');w.className='brn gmr';w.style.setProperty('--gl',c.gl);var h='',end=0;
+ for(var i=0;i<c.n;i++){var wv=c.w[i%c.w.length],dl=wv[0]+Math.random()*(wv[1]-wv[0]),du=c.d[0]+Math.random()*c.d[1],big=i<c.big,sz=big?Math.round(c.s[0]*2.1+Math.random()*10):Math.round(c.s[0]+Math.random()*c.s[1]),spk=!big&&i%7===6;
+  end=Math.max(end,dl+du);h+='<span class="'+(big?'gb':spk?'sp':'')+'" style="left:'+(Math.random()*94).toFixed(1)+'%;animation-delay:'+dl.toFixed(2)+'s;animation-duration:'+du.toFixed(2)+'s;font-size:'+(spk?Math.round(sz*.6):sz)+'px">'+(spk?'✨':c.g)+'</span>'}
+ w.innerHTML=h;var gone=0,kill=function(ev){if(ev){ev.preventDefault();ev.stopPropagation()}if(gone)return;gone=1;w.style.transition='opacity .3s';w.style.opacity='0';setTimeout(function(){w.remove()},320)};
+ w.addEventListener('click',kill);w.addEventListener('touchstart',function(ev){kill(ev)},{passive:false});
+ document.body.appendChild(w);if(c.vib){try{navigator.vibrate&&navigator.vibrate(c.vib)}catch(e){}}setTimeout(kill,Math.ceil((end+.4)*1000))}
+var _hr=window.htmlRain,TIER=0;
+window.htmlRain=function(L,n){if(TIER&&CFG[TIER]){var t=TIER;TIER=0;return gemRain(t)}return _hr.apply(this,arguments)};
+var _rt2=window.rainTier;
+window.rainTier=function(force){try{var t=today(),L=work(t)?dGoal(t):0;TIER=L>0?(force||tierOf(liq(t)/L)):0}catch(e){TIER=0}try{return _rt2.apply(this,arguments)}finally{TIER=0}};
+window.gemRain=gemRain;
 })();
 </script>
 </body></html>
