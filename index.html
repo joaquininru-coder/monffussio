@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="15 dic 2026 · v7.19">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="16 dic 2026 · v7.20">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -738,7 +738,7 @@ function dark(){return S.theme==='dark'||(S.theme!=='light'&&matchMedia('(prefer
 function theme(){S.theme=dark()?'light':'dark';save();apply();render()}
 function apply(){document.documentElement.dataset.theme=S.theme||''}
 S=load();apply();NC=PAL[S.debts.length%PAL.length];NG=PAL[(S.goals.length+3)%PAL.length];
-const inc=(d,p)=>sum(S.inc.filter(x=>x.date===d&&(p===undefined||(x.p||0)===p))),com=d=>S.inc.filter(x=>x.date===d).reduce((t,x)=>{var T=SM().tr[x.id];return t+(T?T.r:x.amt*rate(x))},0),comP=(d,p)=>S.inc.filter(x=>x.date===d&&(x.p||0)===p).reduce((t,x)=>t+cRd(x.amt*rate(x),x.p),0),liq=d=>inc(d)-com(d),net=d=>liq(d)-(inc(d)>0?fuelB():0),sc=d=>SCH(d),work=d=>{var s=sc(d);return s.x>0||s.h.some(h=>h[0]&&h[1])};
+const inc=(d,p)=>sum(S.inc.filter(x=>x.date===d&&(p===undefined||(x.p||0)===p))),com=d=>S.inc.filter(x=>x.date===d).reduce((t,x)=>{var T=SM().tr[x.id];return t+(T?T.r:x.amt*rate(x))},0),comP=(d,p)=>S.inc.filter(x=>x.date===d&&(x.p||0)===p).reduce((t,x)=>t+cRd(x.amt*rate(x),x.p),0),liq=d=>inc(d)-com(d)+(window.xinM?xinM(d):0),net=d=>liq(d)-(inc(d)>0?fuelB():0),sc=d=>SCH(d),work=d=>{var s=sc(d);return s.x>0||s.h.some(h=>h[0]&&h[1])};
 function wdays(due){var n=0,k=Math.min(dl(due),500);for(var i=0;i<=k;i++)if(work(addD(i)))n++;return Math.max(1,n)}
 const rem=d=>Math.max(0,d.total-d.paid),dw=d=>dl(d.due)<0?S.cu:wdays(d.due),need=d=>d.cuota>0?Math.min((cinfo(d).pend||cAt(d,d.k||0))+cinfo(d).mora,rem(d)+cinfo(d).mora):rem(d);
 function dly(d){var r=rem(d);if(r<=0)return 0;if(d.mode==='diario')return Math.min(d.daily||0,r);if(d.mode==='cuota')return need(d)/dw(d);var n=dl(d.due);return r/Math.max(1,n>0?n:S.cu)}
@@ -1059,7 +1059,7 @@ function fGas(){var K=[['personal','🧍','Personales'],['fijo','📌','Fijos'],
  return`<h1 class="mh">➕ Agregar gasto</h1><div class="g3" style="margin-bottom:8px">${K.map(c=>`<button class="tile s${GC===c[0]?' on':''}" onclick="GC='${c[0]}';reM()"><span>${c[1]}</span><b style="font-size:13px">${c[2]}</b></button>`).join('')}</div><input id="xn" placeholder="${GC==='fijo'?'Nombre · ej. línea telefónica, internet':'Detalle · ej. almuerzo, llanta pinchada'}"><input id="xa" type="number" inputmode="decimal" placeholder="Monto (S/)">${F}${BTN2}<button onclick="addGs()">Guardar gasto</button></div>`}
 function fCard(){return`<h1 class="mh">💳 Agregar tarjeta</h1><input id="cn" placeholder="Nombre de la tarjeta"><input id="ca" type="number" inputmode="decimal" placeholder="Monto de este mes (S/)"><input id="cd" type="number" inputmode="numeric" placeholder="Día de pago de cada mes · ej. 25"><div class="row" style="margin-bottom:8px"><span class="mut">Color:</span>${sws(NF,"pickC(this,'COLOR',2)")}</div>${BTN2}<button onclick="addCard()">Guardar tarjeta</button></div>`}
 function fMt(){return`<h1 class="mh">🔧 Agregar servicio</h1><input id="mn" placeholder="Servicio · ej. aceite y filtros"><div class="g2" style="margin:0"><input id="me" type="number" inputmode="numeric" placeholder="Cada cuántos km · ej. 7500"><input id="ml" type="number" inputmode="numeric" placeholder="Último servicio en km"></div><input id="mc" type="number" inputmode="decimal" placeholder="Costo estimado (S/)">${BTN2}<button onclick="addMt()">Agregar servicio</button></div>`}
-const restMs=(x,now)=>(x.pauses||[]).filter(p=>NOWK(p.t)).reduce((t,p)=>t+(p.e-p.s),0)+((x.pz&&NOWK(x.pz.t))?(now-x.pz.s):0);
+const restMs=(x,now)=>(x.pauses||[]).filter(p=>NOWK(p.t)).reduce((t,p)=>t+(p.e-p.s),0)+((x.pz&&NOWK(x.pz.t))?(now-x.pz.s):0)+(window.xinOvR?xinOvR(x,now):0);
 function askPause(){showM(`<div style="text-align:center"><div class="avbig">${AV('ask')}</div><h1 class="mh">¿Vas a descansar normal o vas a ir al baño?</h1><div class="g2" style="margin:0"><button class="tile" onclick="startP('wc')"><span class="ic">🚽</span><span><b style="font-size:16px">Voy al baño</b><small>cuenta como horario</small></span></button><button class="tile" onclick="startP('rest')"><span class="ic">🛏️</span><span><b style="font-size:16px">Descanso normal</b><small>no cuenta como trabajo</small></span></button></div><button class="g" style="width:100%;margin-top:10px" onclick="hideM()">Cancelar</button></div>`)}
 function startP(t){if(!S.open)return;S.open.pz={s:Date.now(),t:t};save();render();showM(pScene(t),1,3400)}
 function resumeP(){var o=S.open,z=o&&o.pz;if(!z)return;(o.pauses=o.pauses||[]).push({s:z.s,e:Date.now(),t:z.t});o.pz=null;save();render();toast(z.t==='wc'?'🚽 Listo. Esos '+Math.max(1,Math.round((Date.now()-z.s)/6e4))+' min cuentan como trabajo':'🛏️ De vuelta. Ese descanso no cuenta en tu turno')}
@@ -2245,7 +2245,7 @@ function gapSplit(){var g=GQ[0];if(!g)return;var tot=Math.round(g.free/6e4);MK=n
  showM(`<h1 class="mh">🔀 Reparte las ${fH(tot)}</h1><div class="mut" style="text-align:center;margin-bottom:10px">Pon los minutos de cada cosa. Lo que sobre cuenta como 😴 desconectado.</div><div class="gps">${GAPT.slice(0,3).map(x=>`<label style="--gc:${x[3]}"><span>${x[1]} ${x[2]}</span><span class="gpi"><input type="number" inputmode="numeric" data-gp="${x[0]}" placeholder="0" oninput="gapSum(${tot})"><i>min</i></span></label>`).join('')}</div><div class="gpr" id="gpr">😴 Desconectado: <b>${fH(tot)}</b></div><div class="row" style="margin-top:12px"><button class="g" onclick="gapAsk()">Volver</button><button onclick="gapSplitOk(${tot})">✓ Guardar</button></div>`)}
 function gapSum(tot){var u=0;document.querySelectorAll('#md [data-gp]').forEach(e=>u+=Math.max(0,parseFloat(e.value)||0));var e=$('#gpr');if(e)e.innerHTML=u>tot?'⚠️ Te pasaste por <b>'+fH(u-tot)+'</b>':'😴 Desconectado: <b>'+fH(tot-u)+'</b>'}
 function gapSplitOk(tot){var m={},u=0;document.querySelectorAll('#md [data-gp]').forEach(e=>{var v=Math.max(0,parseFloat(e.value)||0);if(v>0){m[e.dataset.gp]=v*6e4;u+=v}});if(u>tot+.5){toast('⚠️ Son más minutos de los que hubo');return}if(tot-u>.5)m.idle=(tot-u)*6e4;gapApply(m)}
-function gapApply(m){var o=S.open,g=GQ[0];if(!o||!g)return;var F=freeIv(g.s,g.e,o.pauses||[]);o.pauses=o.pauses||[];['work','wc','eat','idle'].forEach(t=>{var left=m[t]||0;while(left>1000&&F.length){var v=F[0],take=Math.min(left,v[1]-v[0]);o.pauses.push({s:v[0],e:v[0]+take,t:t,gap:1});left-=take;if(take>=v[1]-v[0]-1000)F.shift();else v[0]+=take}});
+function gapApply(m){var o=S.open,g=GQ[0];if(!o||!g)return;var F=freeIv(g.s,g.e,(o.pauses||[]).concat(window.xinPz?xinPz(o):[]));o.pauses=o.pauses||[];['work','wc','eat','idle'].forEach(t=>{var left=m[t]||0;while(left>1000&&F.length){var v=F[0],take=Math.min(left,v[1]-v[0]);o.pauses.push({s:v[0],e:v[0]+take,t:t,gap:1});left-=take;if(take>=v[1]-v[0]-1000)F.shift();else v[0]+=take}});
  if(m.work){o.kx=o.kx||[];var km=Math.round(m.work/6e4*GWR);if(km>0)o.kx.push({t:g.e-1,km:km,gap:1})}
  GQ.shift();save();render();if(m.idle&&!GQ.length)toast('😴 Anotado. Eso no cuenta como horas efectivas');gapAsk()}
 var _aIgap=addInc;addInc=function(){var n=S.inc.length;_aIgap.apply(this,arguments);if(S.open&&S.inc.length>n){var up=Date.now();setTimeout(()=>whenFree(()=>gapCheck(up)),1800)}};
@@ -2760,7 +2760,7 @@ function rpSvg(D){
   o+=`<text x="232" y="${by+50}" font-size="14" font-weight="600" fill="#cbd5e1">${D.n} viaje${D.n===1?'':'s'}${D.p>=1?' · ¡meta cumplida!':''}</text>`}
  else o+=`<text x="232" y="${by}" font-size="22" font-weight="800" fill="#fff">Día de descanso</text><text x="232" y="${by+28}" font-size="14" font-weight="600" fill="#cbd5e1">${D.n} viaje${D.n===1?'':'s'}</text>`;
  y=hy+256;
- var Q=DR(D.d),SG=Q.fp<=.004&&Q.u&&Q.u.c>.005,R=[['cob','🚗','#22c55e',D.n+' viaje'+(D.n===1?'':'s'),'lo que cobré',fmt(Q.br)]];if(Q.ex>.004)R.push(['cob','🛠️','#34d399','Cachuelo','aparte del taxi','+ '+fmt(Q.ex)]);R.push(['com','✂️','#f97316','Comisión',Q.cm>.004?'lo que se llevó la app':'hoy no pagué comisión','− '+fmt(Q.cm)],(SG?null:['fue','⛽','#0ea5e9','Combustible',Q.fp>.004?'lo que eché en el grifo':'hoy no tanqueé','− '+fmt(Q.fp)]),null);var WC=window.wcOf?wcOf(D.d):{alq:0,deb:0,dl:''},GL=Math.round((Q.br+Q.ex-Q.cm-Q.fp-WC.alq-WC.deb)*100)/100;
+ var Q=DR(D.d),SG=Q.fp<=.004&&Q.u&&Q.u.c>.005,R=[['cob','🚗','#22c55e',D.n+' viaje'+(D.n===1?'':'s'),'lo que cobré',fmt(Q.br)]];if(Q.ex>.004)R.push(['cob','🛠️','#34d399','Cachuelo',(xinM(D.d)>.004?'suma a mi meta':'aparte del taxi'),'+ '+fmt(Q.ex)]);R.push(['com','✂️','#f97316','Comisión',Q.cm>.004?'lo que se llevó la app':'hoy no pagué comisión','− '+fmt(Q.cm)],(SG?null:['fue','⛽','#0ea5e9','Combustible',Q.fp>.004?'lo que eché en el grifo':'hoy no tanqueé','− '+fmt(Q.fp)]),null);var WC=window.wcOf?wcOf(D.d):{alq:0,deb:0,dl:''},GL=Math.round((Q.br+Q.ex-Q.cm-Q.fp-WC.alq-WC.deb)*100)/100;
  if(WC.alq>.004)R.push(['wk','🔑','#a78bfa','Alquiler del carro','pago diario al dueño','− '+fmt(WC.alq)]);
  if(WC.deb>.004)R.push(['wk','🚗','#a78bfa',WC.dl||'Cuota del carro','costo de trabajo','− '+fmt(WC.deb)]);
  R.push(['net','💰','#facc15','Ganancia líquida','lo que gané trabajando',(GL<0?'− ':'')+fmt(Math.abs(GL))]);
@@ -2769,9 +2769,8 @@ function rpSvg(D){
   else o+=`<rect x="36" y="${y}" width="468" height="72" rx="24" fill="${r[2]}" fill-opacity=".12" stroke="${r[2]}" stroke-opacity=".35"/><circle cx="76" cy="${y+36}" r="22" fill="${r[2]}"/><text x="76" y="${y+44}" font-size="20" text-anchor="middle">${r[1]}</text><text x="114" y="${y+33}" font-size="21" font-weight="800" fill="#fff">${rpX(r[3])}</text><text x="114" y="${y+55}" font-size="14" font-weight="500" fill="#cbd5e1">${r[4]}</text><text x="490" y="${y+43}" font-size="22" font-weight="900" fill="${r[2]}" text-anchor="end">${rpX(r[5])}</text>`;
   y+=82});
  if(SG&&!K.h('fue')){var am='#f59e0b',sv=GL-Q.u.c,tx='Si lo separo, me quedan ~'+(sv<0?'−':'')+fmt(Math.abs(sv)),pw=Math.min(428,Math.round(tx.length*7.4)+30);y+=2;o+=`<rect x="36" y="${y}" width="468" height="100" rx="22" fill="${am}" fill-opacity=".06" stroke="${am}" stroke-opacity=".75" stroke-width="2" stroke-dasharray="9 7"/><text x="58" y="${y+42}" font-size="22">⛽</text><text x="94" y="${y+26}" font-size="11.5" font-weight="800" fill="#fcd34d" letter-spacing="1">SUGERENCIA · NO DESCONTADO</text><text x="94" y="${y+47}" font-size="16" font-weight="700" fill="#fff">Combustible usado${Q.u.km?' · '+K0(Q.u.km)+' km':''}</text><text x="484" y="${y+45}" font-size="25" font-weight="900" fill="#fbbf24" text-anchor="end">~${rpX(fmt(Q.u.c))}</text><rect x="56" y="${y+62}" width="${pw}" height="26" rx="13" fill="#fde047"/><text x="${56+pw/2}" y="${y+80}" font-size="14" font-weight="800" fill="#422006" text-anchor="middle">${rpX(tx)}</text>`;y+=112}
- if(!K.h('cha')&&(D.sh.length||D.rc||D.pk!==null)){y+=8;o+=`<text x="36" y="${y+20}" font-size="17" font-weight="800" fill="#fde68a">Mi chamba de hoy</text>`;y+=40;
-  var mx=Math.max(1,...D.sh.map(s=>s.h)),cl=['#38bdf8','#a78bfa','#f472b6','#34d399'];
-  D.sh.slice(0,4).forEach((s,i)=>{var w=Math.max(60,Math.round(300*s.h/mx)),c=cl[i%4];o+=`<text x="36" y="${y+24}" font-size="16" font-weight="700" fill="#e2e8f0">${s.l}</text><rect x="120" y="${y+4}" width="300" height="28" rx="14" fill="#fff" fill-opacity=".08"/><rect x="120" y="${y+4}" width="${w}" height="28" rx="14" fill="${c}"/><text x="${120+w-12}" y="${y+24}" font-size="14" font-weight="800" fill="#0b0f14" text-anchor="end">${(Math.round(s.h*10)/10).toString().replace('.',',')} h</text><text x="504" y="${y+24}" font-size="15" font-weight="700" fill="${c}" text-anchor="end">${s.n} viaje${s.n===1?'':'s'}</text>`;y+=44});
+ if(!K.h('cha')&&(D.sh.length||D.rc||D.pk!==null||(S.xin||[]).some(x=>x.date===D.d&&x.h0))){y+=8;o+=`<text x="36" y="${y+20}" font-size="17" font-weight="800" fill="#fde68a">Mi chamba de hoy</text>`;y+=40;
+  var TL=tlSvg(D.d,y);if(TL.o){o+=TL.o;y=TL.y}else{var mx=Math.max(1,...D.sh.map(s=>s.h)),cl=['#38bdf8','#a78bfa','#f472b6','#34d399'];D.sh.slice(0,4).forEach((s,i)=>{var w=Math.max(60,Math.round(300*s.h/mx)),c=cl[i%4];o+=`<text x="36" y="${y+24}" font-size="16" font-weight="700" fill="#e2e8f0">${s.l}</text><rect x="120" y="${y+4}" width="300" height="28" rx="14" fill="#fff" fill-opacity=".08"/><rect x="120" y="${y+4}" width="${w}" height="28" rx="14" fill="${c}"/><text x="${120+w-12}" y="${y+24}" font-size="14" font-weight="800" fill="#0b0f14" text-anchor="end">${(Math.round(s.h*10)/10).toString().replace('.',',')} h</text><text x="504" y="${y+24}" font-size="15" font-weight="700" fill="${c}" text-anchor="end">${s.n} viaje${s.n===1?'':'s'}</text>`;y+=44});}
   var ch=[];if(D.rc>1)ch.push(['🔥 Racha '+D.rc+' días','#f97316']);if(D.pk!==null)ch.push(['⭐ Pico '+rpH12(D.pk),'#facc15']);if(D.km>0)ch.push(['📍 '+Math.round(D.km)+' km','#38bdf8']);
   if(ch.length){y+=10;var cw=(468-(ch.length-1)*12)/ch.length;ch.forEach((c,i)=>{var x=36+i*(cw+12);o+=`<rect x="${x}" y="${y}" width="${cw}" height="44" rx="22" fill="${c[1]}" fill-opacity=".16" stroke="${c[1]}" stroke-opacity=".5"/><text x="${x+cw/2}" y="${y+28}" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">${c[0]}</text>`});y+=44}}
  y+=40;var H=y+30;
@@ -3223,7 +3222,7 @@ function DR(d){var D=dpData(d),br=inc(d),cm=com(d),fp=0,eg=0,ah=0,ex=0;
  D.A.forEach(x=>{ah+=+x.a||0});(S.xin||[]).forEach(x=>{if(x.date===d)ex+=x.amt});
  var u=DF(d),cash=br+ex-cm-fp-eg,days=u.c>.5&&fp>u.c*1.6&&fp>15?Math.round(fp/u.c):0;
  return{d:d,br:br,cm:cm,fp:fp,eg:eg,ah:ah,ex:ex,cash:Math.round(cash*100)/100,u:u,days:days}}
-function DRsug(r){if(!(r.u.c>.005))return'';var g=Math.max(0,r.br-r.cm);return`<div class="sug"><span class="sugi">💡</span><div><b>Para combustible, separa ~${fmt(r.u.c)}</b><small>Es una sugerencia por ${r.u.km?K0(r.u.km)+' km'+(r.u.est?' aprox.':''):'lo que manejaste'}, no un gasto. Te quedaría libre ~${fmt(Math.max(0,g-r.u.c))}.</small></div></div>`}
+function DRsug(r){if(!(r.u.c>.005))return'';var g=Math.max(0,r.br+(r.ex||0)-r.cm);return`<div class="sug"><span class="sugi">💡</span><div><b>Para combustible, separa ~${fmt(r.u.c)}</b><small>Es una sugerencia por ${r.u.km?K0(r.u.km)+' km'+(r.u.est?' aprox.':''):'lo que manejaste'}, no un gasto. Te quedaría libre ~${fmt(Math.max(0,g-r.u.c))}.</small></div></div>`}
 function DRnote(r){var a=[];if(r.days>1)a.push('🛢️ Hoy tanqueaste para ~'+r.days+' días: no fue un mal día');return DRsug(r)+(a.length?'<div class="drn">'+a.join('<br>')+'</div>':'')}
 function DRrow(d){var r=DR(d);return`<div class="cdxl dr"><div><small>💵 Cobrado</small><b>${fmt(r.br+r.ex)}</b></div><div><small>💸 Salió hoy</small><b>${r.cm+r.fp+r.eg>.005?'−'+fmt(r.cm+r.fp+r.eg):fmt(0)}</b></div><div class="n${r.cash<0?' neg':''}"><small>💰 Te quedó</small><b>${r.cash<0?'−':''}${fmt(Math.abs(r.cash))}</b></div></div>${r.cash<-.005?'<div class="drn bad">Gastaste más de lo que ganaste hoy: usaste '+fmt(-r.cash)+' de otros días.</div>':''}${DRnote(r)}`}
 function DRbox(d){var r=DR(d),B=[['Cobrado',r.br+r.ex,''],['Comisión',-r.cm,''],(r.fp>.004||!(r.u.c>.005)?['Grifo',-r.fp,'']:['Combustible',0,'fu','~'+fmt(r.u.c)]),['Gastos y pagos',-r.eg,''],['Ahorraste',r.ah,''],['Te quedó',r.cash,'b'+(r.cash<0?' neg':'')]];
@@ -3382,7 +3381,7 @@ function xinSave(){var X=XIN;if(!X)return;if($('#xia'))X.a=$('#xia').value;if($(
  (S.xin=S.xin||[]).push(o);if(wOn())S.wal.mv.push({id:id(),ts:o.t,k:'in',m:X.m,h:a,l:'🛠️ Cachuelo · '+esc(o.name),xin:o.id});try{LG('xin',o.id,'cachuelo')}catch(e){}XIN=null;save();hideM();render();toast('🛠️ +'+fmt(a)+' · '+o.name+(fc?' · limpio '+fmt(o.net):''))}
 var _qb6b=qbar;qbar=function(){var h=_qb6b.apply(this,arguments),i=h.lastIndexOf('</button>');return i<0?h:h.slice(0,i+9)+`<button class="qbi" style="--qc:#10b981" onclick="xinOpen()"><span>🛠️</span><small>Cachuelo</small></button>`+h.slice(i+9)};
 var _dpD6=dpData;dpData=function(d){var D=_dpD6.apply(this,arguments);try{(S.xin||[]).filter(x=>x.date===d).forEach(x=>{if(!wOn())D.I.push({ic:'🛠️',l:'Cachuelo · '+esc(x.name),s:x.car?'usaste el carro · '+x.km+' km · combustible ~'+fmt(x.fc):'sin carro · ingreso limpio',a:x.amt,t:x.t,col:'#10b981'});else{var e=D.I.find(z=>z.t===x.t&&Math.abs(z.a-x.amt)<.005);if(e){e.ic='🛠️';e.s=x.car?'usaste el carro · '+x.km+' km · combustible ~'+fmt(x.fc):'sin carro · ingreso limpio'}}})}catch(e){}return D};
-var _DRn6=DRnote;DRnote=function(r){var h=_DRn6(r);if(r.ex>0){var x=(S.xin||[]).filter(z=>z.date===r.d),fc=x.reduce((s,z)=>s+(z.fc||0),0);h+='<div class="drn">🛠️ Incluye '+fmt(r.ex)+' de cachuelo'+(fc>0?' (usó ~'+fmt(fc)+' de combustible)':'')+'</div>'}return h};
+var _DRn6=DRnote;DRnote=function(r){var h=_DRn6(r);if(r.ex>0){try{h+=xinNote(r)}catch(e){}}return h};
 function salOn(){return S.sal&&S.sal.on}
 function salNext(){var s=S.sal;if(!salOn())return'';var t=pd(today()),y=t.getFullYear(),m=t.getMonth(),L=[];for(var k=0;k<3;k++)(s.days||[]).forEach(dd=>{var mm=m+k,yy=y+Math.floor(mm/12);mm%=12;L.push(ds(new Date(yy,mm,Math.min(dd,dim(yy,mm)))))});L.sort();return L.find(d=>!(s.got||{})[d])||''}
 function salDue(){var s=S.sal;if(!salOn())return null;var t=today(),c=[];for(var k=-6;k<=0;k++){var d=addD(k),dd=pd(d).getDate(),last=dim(pd(d).getFullYear(),pd(d).getMonth());(s.days||[]).forEach(x=>{if(Math.min(x,last)===dd)c.push(d)})}
@@ -3434,7 +3433,7 @@ function tidyTx(v){if(!v)return v;v=v.replace(/\b(20\d\d)-(\d\d)-(\d\d)\b/g,'$3/
 var _sM6=showM;showM=function(){var r=_sM6.apply(this,arguments);tidyRoot($('#md'));return r};var _rn6=render;render=function(){var r=_rn6.apply(this,arguments);tidyRoot($('#app'));return r};
 function xinDay(d){return(S.xin||[]).filter(x=>x.date===d)}
 function xinInfo(d){var L=xinDay(d);if(!L.length)return;MK=null;showM(`<h1 class="mh">🛠️ Cachuelo de hoy</h1><div class="mut" style="text-align:center;margin-bottom:10px">Es aparte del taxi: no cuenta para tu meta, pero sí suma a lo que te quedó hoy.</div>${L.map(x=>`<div class="xci"><b>${esc(x.name)} · ${fmt(x.amt)}</b><small>${x.car?'Usaste el carro · '+x.km+' km · combustible ~'+fmt(x.fc)+' · limpio '+fmt(x.net):'Sin carro · ingreso limpio'} · ${x.m}</small></div>`).join('')}<button class="tfgo" style="margin-top:12px" onclick="hideM()">Listo</button>`)}
-var _cfC6=cfCard;cfCard=function(){var h=_cfC6.apply(this,arguments);try{var L=xinDay(today());if(L.length){var a=L.reduce((s,x)=>s+x.amt,0),i=h.indexOf('<div class="big">');if(i>-1){var j=h.indexOf('</div>',i)+6;h=h.slice(0,i)+'<div class="cfbr">'+h.slice(i,j)+`<button class="xch" onclick="event.stopPropagation();xinInfo('${today()}')"><b>🛠️ +${fmt(a).replace('S/ ','S/')}</b><small>cachuelo</small></button></div>`+h.slice(j)}}}catch(e){}return h};
+var _cfC6=cfCard;cfCard=function(){var h=_cfC6.apply(this,arguments);try{var L=xinDay(today());if(L.length){var a=L.reduce((s,x)=>s+x.amt,0),i=h.indexOf('<div class="big">');if(i>-1){var j=h.indexOf('</div>',i)+6;h=h.slice(0,i)+'<div class="cfbr">'+h.slice(i,j)+`<button class="xch" onclick="event.stopPropagation();xinInfo('${today()}')"><b>🛠️ +${fmt(a).replace('S/ ','S/')}</b><small>${L.every(x=>x.meta)?'en tu meta':'cachuelo'}</small></button></div>`+h.slice(j)}}}catch(e){}return h};
 var LD=null;
 function lent(){return S.lent=S.lent||[]}
 function ldPaid(x){return(x.paid||[]).reduce((s,p)=>s+p.amt,0)}
@@ -5225,7 +5224,7 @@ function monkey(lv){var svg='',_c=cfLv;try{cfLv=function(){return lv};var w=docu
 function days(a,b){var D=[],x=pd(a),e=pd(b);while(x<=e){D.push(ds(x));x.setDate(x.getDate()+1)}return D}
 function F0(){var f='9999';S.inc.forEach(x=>{if(x.date<f)f=x.date});return f}
 function gl(d){var t=today();return d<=t&&d>=F0()&&work(d)?dGoal(d):0}
-function tot(D){var t=today(),r={g:0,c:0,n:0,dw:0,cm:0,fp:0,eg:0,cash:0,m:0,alq:0,deb:0,br:0,ex:0};D.forEach(d=>{r.m+=gl(d);if(d>t)return;var W0=window.wcOf?wcOf(d):{alq:0,deb:0};r.alq+=W0.alq;r.deb+=W0.deb;var I=S.inc.filter(x=>x.date===d);var hasF=S.fills.some(x=>x.date===d);if(!I.length&&!hasF&&!(S.debts||[]).some(q=>(q.hist||[]).some(h=>h[0]===d)))return;var R;try{R=DR(d)}catch(e){R={br:inc(d),cm:com(d),fp:0,eg:0,cash:liq(d)}}if(I.length){r.g+=liq(d);r.dw++;r.n+=I.length}r.c+=R.br+(R.ex||0);r.br+=R.br;r.ex+=(R.ex||0);r.cm+=R.cm;r.fp+=R.fp;r.eg+=R.eg;r.cash+=R.cash});return r}
+function tot(D){var t=today(),r={g:0,c:0,n:0,dw:0,cm:0,fp:0,eg:0,cash:0,m:0,alq:0,deb:0,br:0,ex:0};D.forEach(d=>{r.m+=gl(d);if(d>t)return;var W0=window.wcOf?wcOf(d):{alq:0,deb:0};r.alq+=W0.alq;r.deb+=W0.deb;var I=S.inc.filter(x=>x.date===d);var hasF=S.fills.some(x=>x.date===d);if(!I.length&&!hasF&&!(S.debts||[]).some(q=>(q.hist||[]).some(h=>h[0]===d)))return;var R;try{R=DR(d)}catch(e){R={br:inc(d),cm:com(d),fp:0,eg:0,cash:liq(d)}}if(I.length){r.g+=liq(d)-(window.xinM?xinM(d):0);r.dw++;r.n+=I.length}r.c+=R.br+(R.ex||0);r.br+=R.br;r.ex+=(R.ex||0);r.cm+=R.cm;r.fp+=R.fp;r.eg+=R.eg;r.cash+=R.cash});return r}
 function build(){var t=today();
  if(RVP==='sem'){var D=wkDays(RWK),P=wkDays(RWK+1),T=tot(D),pv=tot(P).g,B=D.map((d,i)=>{var m=gl(d),g=d>t?0:liq(d);return{l:['L','M','M','J','V','S','D'][i],s:String(pd(d).getDate()),g:g,m:m,f:d>t}});
   B.forEach((b,i)=>{b.pre=D[i]<F0()});return{k:'sem',a:D[0],b:D[6],tt:'MI SEMANA',ti:fdm(D[0])+' al '+fdm(D[6]),T:T,pv:pv,pw:'la semana pasada',B:B,bl:'tu meta del día',cal:null,fn:'mi-semana-'+D[0]}}
@@ -5295,7 +5294,7 @@ function svgOf(P){var K=[],W=540,o='',nm=(S.unm||'').trim(),T=P.T,pc=T.m>0?T.g/T
   o+=`<text x="36" y="${y}" font-size="12" font-weight="600" fill="#94a3b8">👑 mi mejor día del mes · 💰 el día que más cobré</text>`;y+=24;var LG=LEG(KS,y);o+=LG.o;y=LG.y+2}
  var r2=v=>Math.round((+v||0)*100)/100,BR=r2(T.br),G=r2(T.g),CM=r2(BR-G),EX=r2(T.ex),FP=r2(T.fp),AL=r2(T.alq),DB=r2(T.deb);
  var R=[['🚗','#22c55e',T.n+' viaje'+(T.n===1?'':'s'),'lo que cobré',mo(BR),0],['✂️','#f97316','Comisión','lo que se llevó la app','− '+mo(CM),1],['🐵','#e2e8f0','Gané sin comisión','el monto de arriba · con este mido mi meta',mo(G),0]];
- if(EX>.004)R.push(['🪙','#22c55e','Cachuelos','extras, no cuentan para la meta','+ '+mo(EX),1]);
+ if(EX>.004)R.push(['🪙','#22c55e','Cachuelos','aparte del taxi','+ '+mo(EX),1]);
  R.push(['⛽','#0ea5e9','Combustible','lo que eché en el grifo','− '+mo(FP),1]);
  if(AL>.004)R.push(['🔑','#a78bfa','Alquiler del carro','pago diario al dueño','− '+mo(AL),1]);
  if(DB>.004)R.push(['🚗','#a78bfa','Cuota del carro','costo de trabajo','− '+mo(DB),1]);
@@ -5474,4 +5473,138 @@ window.rainTier=function(force){try{var t=today(),L=work(t)?dGoal(t):0;TIER=L>0?
 window.gemRain=gemRain;
 })();
 </script>
+<style>
+.xtp{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}.xtp::-webkit-scrollbar{display:none}
+.xtp button{flex:none;min-height:34px;padding:0 12px;border-radius:99px;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.45);color:var(--tx);font-size:13px;font-weight:700;font-family:inherit}
+.xtp button.on{background:#10b981;border-color:#10b981;color:#fff}
+.xkm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.xkm label{display:block}.xkm small{display:block;font-size:11px;color:var(--mut);margin:0 2px 3px;font-weight:700}.xkm input{margin:0;width:100%}
+.xkr{margin-top:6px;text-align:center;font-size:13px;font-weight:800;color:#10b981}
+.xhn{font-size:11.5px;color:var(--mut);text-align:center;margin-top:5px}
+.xcv{margin-top:6px;padding:7px 10px;border-radius:12px;background:rgba(127,127,127,.08);font-size:12px;line-height:1.45}.xcv b{font-weight:800}
+.tlw{margin-top:12px;padding:10px 12px 8px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);text-align:left;width:100%;font-family:inherit;color:#f1f5f9;display:block;min-height:0}
+.tlh{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;margin-bottom:8px}.tlh small{font-size:11px;font-weight:600;color:#94a3b8}
+.tlb{position:relative;height:9px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}.tlb i{position:absolute;top:0;bottom:0}
+.tld{position:relative;height:0}.tld b{position:absolute;top:-7px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.55)}
+.tlt{position:relative;height:15px;margin-top:4px;font-size:10.5px;color:#94a3b8}.tlt span{position:absolute;white-space:nowrap;transform:translateX(-50%)}.tlt span.l{transform:none}.tlt span.r{transform:translateX(-100%)}
+.tlf{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.tlf span{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:99px;background:rgba(255,255,255,.08);color:#f1f5f9;font-size:11.5px;font-weight:700}.tlf i{width:8px;height:8px;border-radius:50%}
+.tls{margin-top:6px;font-size:11.5px;color:#94a3b8}.tls b{color:#e2e8f0}
+.tll{max-height:52vh;overflow-y:auto;border-radius:14px;background:rgba(127,127,127,.06);padding:2px 10px}
+.tll div{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--bd) 50%,transparent);font-size:13.5px}.tll div:last-child{border-bottom:0}
+.tll i{width:10px;height:10px;border-radius:50%;flex:none}.tll span{flex:1}.tll b{white-space:nowrap;font-size:12.5px;color:var(--mut);font-weight:700}
+</style>
+<script>
+/* v7.20 · Cachuelo con carro, meta, km y horas · Barra de jornada por horas */
+(function(){
+var DAY=864e5;
+function ivLen(I){return I.reduce((t,v)=>t+Math.max(0,v[1]-v[0]),0)}
+function minus(I,P){var R=[];I.forEach(v=>{R=R.concat(freeIv(v[0],v[1],P))});return R}
+function xinIvs(){return(S.xin||[]).filter(x=>x.h0&&x.h1&&x.h1>x.h0).map(x=>[x.h0,x.h1,x])}
+function clipX(s,e){return xinIvs().map(v=>[Math.max(s,v[0]),Math.min(e,v[1])]).filter(v=>v[1]-v[0]>1000)}
+window.xinM=function(d){return(S.xin||[]).filter(x=>x.date===d&&x.meta).reduce((s,x)=>s+(+x.amt||0),0)};
+window.xinOvR=function(x,now){try{var e=x.e||now||Date.now(),I=clipX(x.s,e);if(!I.length)return 0;var P=(x.pauses||[]).filter(p=>NOWK(p.t)).map(p=>({s:p.s,e:p.e}));if(x.pz&&NOWK(x.pz.t))P.push({s:x.pz.s,e:e});return ivLen(minus(I,P))}catch(err){return 0}};
+
+/* Horas del turno: el cachuelo cuenta aparte, no como taxi ni como descanso */
+var _sb=shBrk;window.shBrk=function(x,now){var b=_sb(x,now);try{var e=x.e||now,I=clipX(x.s,e);if(I.length){var P=(x.pauses||[]).concat(x.pz?[{s:x.pz.s,e:now,t:x.pz.t}]:[]);
+ P.forEach(p=>{var pe=Math.min(p.e,e),o=ivLen(I.map(v=>[Math.max(v[0],p.s),Math.min(v[1],pe)]));if(o>0){if(p.t==='wc')b.wc-=o;else if(p.t==='idle')b.idle-=o;else if(p.t==='eat'||p.t==='rest')b.dsc-=o}});
+ ['wc','idle','dsc'].forEach(k=>b[k]=Math.max(0,b[k]));b.xin=ivLen(I);b.eff=Math.max(0,b.tot-b.wc-b.dsc-b.idle-b.xin)}}catch(err){}return b};
+window.brkHTML=function(x){var b=shBrk(x,Date.now()),g=shEarn(x),H=ms=>(ms/36e5).toFixed(1)+' h',S4=[['eff','🚗','efectivas','#16a34a'],['xin','🛠️','cachuelo','#10b981'],['wc','🚽','baño','#2563eb'],['dsc','🍔','descanso','#94a3b8'],['idle','😴','sin actividad','#dc2626']];
+ return`<div class="brk"><div class="brkh"><span>🕒 <b>${H(b.tot)}</b> de turno</span><span>🚗 <b>${H(b.eff)}</b> efectivas</span></div><div class="brkb">${S4.map(s=>b[s[0]]>0?`<i style="flex:${b[s[0]]};background:${s[3]}"></i>`:'').join('')}</div><div class="brkc">${S4.map(s=>b[s[0]]>6e4?`<span><i style="background:${s[3]}"></i>${s[1]} ${H(b[s[0]])} ${s[2]}</span>`:'').join('')}</div>${g>0?`<div class="brkr">💸 <b>${fmt(b.tot>6e4?g/(b.tot/36e5):0)}</b> por hora de turno · <b>${fmt(b.eff>6e4?g/(b.eff/36e5):0)}</b> por hora efectiva</div>`:''}</div>`};
+
+/* Huecos: si ya registraste el cachuelo con horas, no pregunta por ese rato */
+var _go=gapsOf;window.gapsOf=function(o,upto){var G=_go(o,upto);try{var I=clipX(o.s,upto||Date.now());if(I.length&&G.length){var P=(o.pauses||[]).concat(o.pz?[{s:o.pz.s,e:Date.now()}]:[]).concat(I.map(v=>({s:v[0],e:v[1]})));G=G.map(g=>{var F=freeIv(g.s,g.e,P);return{s:g.s,e:g.e,free:ivLen(F),mx:Math.max.apply(null,[0].concat(F.map(v=>v[1]-v[0])))}}).filter(g=>g.mx>=GAPM*6e4)}}catch(err){}return G};
+var _ga=gapAsk;window.gapAsk=function(){_ga.apply(this,arguments);try{var g=GQ[0];if(!g)return;var o=$('#md .gpo');if(o&&!$('#md .gpxin'))o.insertAdjacentHTML('afterend','<button class="tfgo gpxin" style="margin-top:8px;background:#10b981" onclick="xinGap()">🛠️ Ese rato fue mi cachuelo</button>')}catch(err){}};
+window.xinPz=function(o){try{return clipX(o.s,o.e||Date.now()).map(v=>({s:v[0],e:v[1]}))}catch(e){return[]}};
+window.xinGap=function(){var g=GQ[0];if(!g)return;XIN={car:null,km:0,m:'Efectivo',meta:null,h0:hm(g.s),h1:hm(g.e),gap:1};xinOpen()};
+
+/* Tipos de cachuelo: respondes una vez y se recuerda */
+function xTypes(){return(S.xinT||[]).slice().sort((a,b)=>(b.u||0)-(a.u||0)).slice(0,8)}
+window.xinPick=function(i){var T=xTypes()[i];if(!T||!XIN)return;xinRead();XIN.n=T.n;XIN.car=!!T.car;XIN.meta=!!T.meta;XIN.tp=i;if(!T.car){XIN.k0=XIN.k1=XIN.kk=''}xinOpen()};
+function xinKm(X){var a=parseFloat(X.k0),b=parseFloat(X.k1);if(a>0&&b>a&&b-a<3000)return Math.round((b-a)*10)/10;return Math.max(0,parseFloat(X.kk)||0)}
+window.xinRead=function(){var X=XIN;if(!X||!X._o)return;[['a','xia'],['n','xin'],['k0','xk0'],['k1','xk1'],['kk','xkk'],['h0','xh0'],['h1','xh1']].forEach(p=>{var e=$('#'+p[1]);if(e)X[p[0]]=e.value})}
+function xHr(d,v){if(!v)return 0;var a=String(v).split(':'),x=pd(d);x.setHours(+a[0]||0,+a[1]||0,0,0);return x.getTime()}
+window.xinCancel=function(){var g=XIN&&XIN.gap;XIN=null;if(g&&GQ.length)gapAsk();else hideM()};
+window.xinOpen=function(){XIN=XIN||{car:null,km:0,m:'Efectivo',meta:null};var X=XIN,T=xTypes(),km=X.car?xinKm(X):0,fc=X.car&&km>0?Math.round(km*cpkNow()*100)/100:0,amt=parseFloat(X.a)||0,v=k=>esc(X[k]||'');MK=null;
+ showM(`<h1 class="mh">🛠️ Cachuelo · ingreso extra</h1><div class="mut" style="text-align:center;margin-bottom:6px">Entregas, una mudanza, pintar una casa… lo que te paguen aparte del taxi.</div>
+ ${T.length?`<div class="nfl">Tus cachuelos</div><div class="xtp">${T.map((t,i)=>`<button class="${X.tp===i?'on':''}" onclick="xinPick(${i})">${t.car?'🚗':'🛠️'} ${esc(t.n)}</button>`).join('')}</div>`:''}
+ <div class="nfl">¿Cuánto te pagaron?</div><label class="nfm"><small>S/</small><input id="xia" type="number" inputmode="decimal" value="${v('a')}" oninput="xinKmL()"></label>
+ <div class="nfl">¿Qué hiciste?</div><input id="xin" placeholder="Ej. entregas, mudanza, pintar una casa" value="${v('n')}">
+ <div class="nfl">¿Cuenta para tu meta de hoy?</div><div class="tgh" style="grid-template-columns:1fr 1fr"><button class="${X.meta===true?'on':''}" onclick="xinRead();XIN.meta=true;xinOpen()"><span>🎯</span>Sí, cuenta</button><button class="${X.meta===false?'on':''}" onclick="xinRead();XIN.meta=false;xinOpen()"><span>➖</span>No, aparte</button></div>
+ ${X.meta!=null?`<div class="xhn">${X.meta?'Suma a tu meta, a tu % y a tu liga como un viaje':'Sale aparte: no sube tu % ni tu liga'}</div>`:''}
+ <div class="nfl">¿Usaste el carro?</div><div class="tgh" style="grid-template-columns:1fr 1fr"><button class="${X.car===true?'on':''}" onclick="xinRead();XIN.car=true;xinOpen()"><span>🚗</span>Sí</button><button class="${X.car===false?'on':''}" onclick="xinRead();XIN.car=false;XIN.k0=XIN.k1=XIN.kk='';xinOpen()"><span>🚶</span>No</button></div>
+ ${X.car?`<div class="xkm" style="margin-top:10px"><label><small>Km al iniciar</small><input id="xk0" type="number" inputmode="decimal" placeholder="Ej. 75,500" value="${v('k0')}" oninput="xinKmL()"></label><label><small>Km al terminar</small><input id="xk1" type="number" inputmode="decimal" placeholder="Ej. 75,560" value="${v('k1')}" oninput="xinKmL()"></label></div><div class="xkr" id="xkr"></div><input id="xkk" type="number" inputmode="decimal" placeholder="¿No los anotaste? Pon los km aprox." value="${v('kk')}" oninput="xinKmL()" style="margin-top:8px">`:''}
+ <div class="nfl">¿A qué hora empezaste y terminaste?</div><div class="xkm"><label><small>Empecé</small><input id="xh0" type="time" value="${v('h0')}"></label><label><small>Terminé</small><input id="xh1" type="time" value="${v('h1')}"></label></div><div class="xhn">Opcional · esas horas cuentan como trabajadas, no como descanso</div>
+ <div class="nfl">¿Cómo te pagaron?</div><div class="tgh" style="grid-template-columns:1fr 1fr">${['Efectivo','Plin'].map(m=>`<button class="${X.m===m?'on':''}" onclick="xinRead();XIN.m='${m}';xinOpen()"><span>${WIC[m]||''}</span>${m}</button>`).join('')}</div>
+ <div id="xfc"></div>
+ <button class="tfgo" style="margin-top:12px" onclick="xinSave()">✓ Guardar</button><button class="tfx" onclick="xinCancel()">Cancelar</button>`);X._o=1;xinKmL()};
+window.xinKmL=function(){var X=XIN;if(!X)return;xinRead();var a=parseFloat(X.k0),b=parseFloat(X.k1),ok=a>0&&b>a&&b-a<3000,km=X.car?xinKm(X):0,fc=km>0?Math.round(km*cpkNow()*100)/100:0,amt=parseFloat(X.a)||0,r=$('#xkr'),k=$('#xkk'),f=$('#xfc');if(r)r.textContent=ok?'= '+K0(km)+' km recorridos':(a>0&&b>0&&b<=a?'⚠️ El km al terminar tiene que ser mayor':'');if(k)k.style.display=ok?'none':'';if(f)f.innerHTML=amt>0&&fc>0?`<div class="dcv"><span>⛽ Combustible por ${K0(km)} km ~${fmt(fc)} · sugerencia, no se descuenta</span><b>${fmt(amt-fc)}</b><small>te queda si separas el combustible</small></div>`:''};
+window.xinSave=function(){var X=XIN;if(!X)return;xinRead();var a=parseFloat(X.a)||0;if(!(a>0)){toast('⚠️ Pon cuánto te pagaron');return}if(X.meta==null){toast('👆 Dime si cuenta para tu meta');return}if(X.car==null){toast('👆 Dime si usaste el carro');return}
+ var k0=parseFloat(X.k0)||0,k1=parseFloat(X.k1)||0;if(X.car&&k0>0&&k1>0&&k1<=k0){toast('⚠️ El km al terminar tiene que ser mayor');return}
+ if(!!X.h0!==!!X.h1){toast('⏰ Pon las dos horas o ninguna');return}
+ var d=today(),h0=xHr(d,X.h0),h1=xHr(d,X.h1);if(h0&&h1&&h1<=h0)h1+=DAY;if(h0&&h1&&h1-h0>20*36e5){toast('⏰ Revisa las horas');return}
+ var km=X.car?xinKm(X):0,fc=X.car&&km>0?Math.round(km*cpkNow()*100)/100:0,nm=(X.n||'').trim()||'Cachuelo',o={id:id(),date:d,t:Date.now(),amt:a,name:nm,car:X.car?1:0,km:km,fc:fc,net:Math.round((a-fc)*100)/100,m:X.m,meta:X.meta?1:0};
+ if(X.car&&k0>0&&k1>k0){o.k0=k0;o.k1=k1}if(h0&&h1){o.h0=h0;o.h1=h1}
+ (S.xin=S.xin||[]).push(o);S.xinT=S.xinT||[];var ty=S.xinT.find(t=>t.n.toLowerCase()===nm.toLowerCase());if(!ty){ty={n:nm};S.xinT.push(ty)}ty.car=o.car;ty.meta=o.meta;ty.u=Date.now();
+ if(wOn())S.wal.mv.push({id:id(),ts:o.t,k:'in',m:X.m,h:a,l:'🛠️ Cachuelo · '+esc(o.name),xin:o.id});try{LG('xin',o.id,'cachuelo')}catch(e){}
+ var gap=X.gap;XIN=null;save();hideM();render();toast('🛠️ +'+fmt(a)+' · '+o.name+(o.meta?' · suma a tu meta':' · aparte'));
+ if(gap){GQ.shift();setTimeout(()=>{if(GQ.length)gapAsk();else{var f=GTHEN;GTHEN=null;if(f)f()}},260)}};
+
+/* ¿Te convino? cachuelo contra tu taxi de los últimos 30 días */
+function taxiRate(){var g=0,h=0,gk=0,k=0;for(var i=1;i<=30;i++){var d=addD(-i);if(!S.inc.some(x=>x.date===d))continue;var gi=inc(d)-com(d),hi=wh(d);if(hi>.2){g+=gi;h+=hi}
+ var km=S.shifts.filter(s=>s.date===d&&+s.km1>0&&+s.km0>0).reduce((a,s)=>a+(s.km1-s.km0),0)-(S.xin||[]).filter(x=>x.date===d&&x.car).reduce((a,x)=>a+(x.km||0),0);if(km>5){k+=km;gk+=gi}}
+ return{ph:h>1?g/h:0,pk:k>20?gk/k:0}}
+function verd(a,b){return!(b>0)?'':a>=b*1.1?' · ✅ te convino':a>=b*.9?' · 🤝 parejo':' · ⚠️ tu taxi rinde más'}
+window.xinCv=function(x){var h=x.h0&&x.h1?(x.h1-x.h0)/36e5:0,R=taxiRate(),L=[];
+ if(h>.1){var ph=x.amt/h;L.push('⏱️ <b>'+fmt(ph)+'</b> por hora'+(R.ph>0?' · tu taxi '+fmt(R.ph)+verd(ph,R.ph):''))}
+ if(x.car&&x.km>0){var pk=x.amt/x.km;L.push('📍 <b>'+fmt(pk)+'</b> por km'+(R.pk>0?' · tu taxi '+fmt(R.pk)+verd(pk,R.pk):''))}
+ return L.length?'<div class="xcv">'+L.join('<br>')+'</div>':''};
+window.xinInfo=function(d){var L=xinDay(d);if(!L.length)return;MK=null;showM(`<h1 class="mh">🛠️ Cachuelo del día</h1><div class="mut" style="text-align:center;margin-bottom:10px">Sale aparte de tus viajes y no ensucia tu promedio por viaje.</div>${L.map(x=>`<div class="xci"><b>${esc(x.name)} · ${fmt(x.amt)}</b><small>${x.meta?'🎯 Suma a tu meta':'➖ No cuenta para la meta'} · ${x.m}${x.h0?' · '+hm(x.h0)+' a '+hm(x.h1):''}</small><small>${x.car?'🚗 '+(x.k0?K0(x.k0)+' → '+K0(x.k1)+' · ':'')+K0(x.km)+' km · combustible ~'+fmt(x.fc)+' sugerido':'🚶 Sin carro · ingreso limpio'}</small>${xinCv(x)}</div>`).join('')}<button class="tfgo" style="margin-top:12px" onclick="hideM()">Listo</button>`)};
+window.xinNote=function(r){var x=(S.xin||[]).filter(z=>z.date===r.d);if(!x.length)return'';return x.map(z=>'<div class="drn">🛠️ Cachuelo '+esc(z.name)+' · '+fmt(z.amt)+(z.meta?' · suma a tu meta':' · aparte de la meta')+(z.car&&z.km?' · '+K0(z.km)+' km':'')+(z.h0?' · '+hm(z.h0)+' a '+hm(z.h1):'')+xinCv(z)+'</div>').join('')};
+
+/* Barra de jornada por horas */
+var FR=[['Madrugada','#818cf8'],['Mañana','#facc15'],['Tarde','#fb923c'],['Noche','#c084fc']],SC={wc:'#3b82f6',rest:'#64748b',idle:'#ef4444',xin:'#10b981'};
+function frOf(t){var h=new Date(t).getHours();return h<6?0:h<12?1:h<18?2:3}
+function tMs(d,t){if(t==null||t==='')return 0;if(typeof t==='number'||/^\d{9,}$/.test(String(t)))return +t;return rpMs(d,t)}
+window.tlData=function(d){try{var sh=S.shifts.filter(s=>s.date===d).map(s=>({s:s.s,e:s.e,p:s.pauses||[]})),O=S.open,now=Date.now();
+ if(O&&ds(new Date(O.s))===d)sh.push({s:O.s,e:now,p:(O.pauses||[]).concat(O.pz?[{s:O.pz.s,e:now,t:O.pz.t}]:[]),op:1});
+ var X=(S.xin||[]).filter(x=>x.date===d&&x.h0&&x.h1),tr=S.inc.filter(x=>x.date===d).map(x=>({t:tMs(d,x.t),a:x.amt})).filter(x=>x.t>0);
+ var st=sh.map(s=>s.s).concat(X.map(x=>x.h0));if(!st.length)return null;var t0=Math.min.apply(null,st);
+ tr.forEach(x=>{if(x.t<t0-36e5)x.t+=DAY});tr.sort((a,b)=>a.t-b.t);
+ var last=Math.max.apply(null,[0].concat(tr.map(x=>x.t),X.map(x=>x.h1)));var t1=last>t0?last:Math.max.apply(null,sh.map(s=>s.e).concat(X.map(x=>x.h1)));
+ var op=sh.find(s=>s.op);if(op&&d===today()&&now-last<GAPM*6e4)t1=Math.max(t1,now);if(!(t1>t0+6e4))return null;
+ var B=[t0,t1];sh.forEach(s=>{B.push(s.s,s.e);s.p.forEach(p=>B.push(p.s,p.e))});X.forEach(x=>B.push(x.h0,x.h1));
+ for(var c=new Date(t0);c.getTime()<t1;){c=new Date(c.getFullYear(),c.getMonth(),c.getDate(),c.getHours()-c.getHours()%6+6);B.push(c.getTime())}
+ B=B.filter(t=>t>=t0&&t<=t1).sort((a,b)=>a-b).filter((t,i,a)=>i===0||t>a[i-1]);
+ var G=[];for(var i=1;i<B.length;i++){var a=B[i-1],b=B[i],m=(a+b)/2,k='rest';
+  if(X.some(x=>m>=x.h0&&m<x.h1))k='xin';else{var s=sh.find(z=>m>=z.s&&m<z.e);if(s){var p=s.p.find(z=>m>=z.s&&m<Math.min(z.e,s.e));k=!p||p.t==='work'?'f'+frOf(m):p.t==='wc'?'wc':p.t==='idle'?'idle':'rest'}}
+  var L=G[G.length-1];if(L&&L.k===k&&L.e===a)L.e=b;else G.push({s:a,e:b,k:k})}
+ var n=[0,0,0,0],wm=[0,0,0,0];tr.forEach(x=>{if(x.t>=t0-6e5&&x.t<=t1+6e5)n[frOf(x.t)]++});
+ var T={taxi:0,xin:0,rest:0,idle:0};G.forEach(g=>{var l=g.e-g.s;if(g.k[0]==='f'){T.taxi+=l;wm[+g.k[1]]+=l}else if(g.k==='wc')T.taxi+=l;else if(g.k==='xin')T.xin+=l;else if(g.k==='idle')T.idle+=l;else T.rest+=l});
+ return{d:d,t0:t0,t1:t1,G:G,tr:tr.filter(x=>x.t>=t0-6e5&&x.t<=t1+6e5),X:X,n:n,wm:wm,T:T,sh:sh}}catch(err){return null}};
+function segC(k){return k[0]==='f'?FR[+k[1]][1]:SC[k]}
+function segLab(D){var L=[];D.G.forEach(g=>{if((g.k==='rest'&&g.e-g.s>=20*6e4))L.push({c:(g.s+g.e)/2,t:'Descanso '+hm(g.s)+'–'+hm(g.e),col:'#94a3b8'})});D.X.forEach(x=>L.push({c:(Math.max(x.h0,D.t0)+Math.min(x.h1,D.t1))/2,t:'Cachuelo '+hm(x.h0)+'–'+hm(x.h1),col:'#34d399'}));return L.sort((a,b)=>a.c-b.c)}
+function hh(ms){return(Math.round(ms/36e5*10)/10).toString().replace('.',',')+' h'}
+function totTx(D){var T=D.T,a=['🚗 Taxi '+hh(T.taxi)];if(T.xin>6e4)a.push('🛠️ Cachuelo '+hh(T.xin));if(T.rest>6e4)a.push('😴 Descanso '+hh(T.rest));if(T.xin>6e4)a.push('💪 Trabajé '+hh(T.taxi+T.xin));return a}
+window.tlSvg=function(d,y){var D=tlData(d);if(!D)return{o:'',y:y};var x0=36,W=468,W1=D.t1-D.t0,px=t=>x0+(t-D.t0)/W1*W,o='',by=y+4;
+ o+=`<defs><clipPath id="tlc"><rect x="${x0}" y="${by}" width="${W}" height="12" rx="6"/></clipPath></defs><rect x="${x0}" y="${by}" width="${W}" height="12" rx="6" fill="#fff" fill-opacity=".08"/><g clip-path="url(#tlc)">`;
+ D.G.forEach(g=>{var a=px(g.s),w=Math.max(1.2,px(g.e)-a);o+=`<rect x="${a.toFixed(1)}" y="${by}" width="${w.toFixed(1)}" height="12" fill="${segC(g.k)}"${g.k==='rest'?' fill-opacity=".55"':g.k==='idle'?' fill-opacity=".6"':''}/>`});o+='</g>';
+ D.tr.forEach(t=>{var cx=Math.min(x0+W-4,Math.max(x0+4,px(t.t)));o+=`<circle cx="${cx.toFixed(1)}" cy="${by+6}" r="2.6" fill="#fff" stroke="#0b0f14" stroke-width="1"/>`});
+ var rows=[[]],L=[{c:D.t0,t:hm(D.t0),col:'#94a3b8',al:'start'},{c:D.t1,t:hm(D.t1),col:'#94a3b8',al:'end'}].concat(segLab(D)),ly=by+30;
+ L.forEach(l=>{var w=l.t.length*6.3+8,cx=px(l.c),a=l.al==='start'?x0:l.al==='end'?x0+W-w:Math.min(x0+W-w,Math.max(x0,cx-w/2));l.a=a;l.w=w;var r=0;while(rows[r]&&rows[r].some(q=>!(a+w<q.a-4||a>q.a+q.w+4)))r++;(rows[r]=rows[r]||[]).push(l);l.r=r});
+ L.forEach(l=>{o+=`<text x="${(l.a+(l.al==='end'?l.w:l.al==='start'?0:l.w/2)).toFixed(1)}" y="${ly+l.r*16}" font-size="12" font-weight="700" fill="${l.col}" text-anchor="${l.al||'middle'}">${rpX(l.t)}</text>`});
+ y=ly+(rows.length-1)*16+14;var cx2=x0;FR.forEach((f,i)=>{if(!D.n[i]&&D.wm[i]<6e4)return;var t=f[0]+' · '+D.n[i],w=t.length*7+30;if(cx2+w>x0+W){cx2=x0;y+=32}o+=`<rect x="${cx2}" y="${y}" width="${w}" height="24" rx="12" fill="${f[1]}" fill-opacity=".16" stroke="${f[1]}" stroke-opacity=".55"/><circle cx="${cx2+13}" cy="${y+12}" r="4.5" fill="${f[1]}"/><text x="${cx2+23}" y="${y+17}" font-size="13" font-weight="800" fill="#fff">${rpX(t)}</text>`;cx2+=w+8});
+ o+=`<text x="${x0}" y="${y+46}" font-size="13.5" font-weight="700" fill="#cbd5e1">${rpX(totTx(D).join('  ·  '))}</text>`;y+=54;return{o:o,y:y}};
+window.tlHTML=function(d){var D=tlData(d);if(!D)return'';var W1=D.t1-D.t0,pc=t=>((t-D.t0)/W1*100).toFixed(2);
+ var seg=D.G.map(g=>`<i style="left:${pc(g.s)}%;width:${Math.max(.6,(g.e-g.s)/W1*100).toFixed(2)}%;background:${segC(g.k)};${g.k==='rest'?'opacity:.55':''}"></i>`).join('');
+ var dots=D.tr.map(t=>`<b style="left:${Math.min(98.5,Math.max(1.5,+pc(t.t)))}%"></b>`).join('');
+ var lab=segLab(D).map(l=>l.t).join(' · ');
+ return`<button class="tlw" onclick="tlList('${d}')"><div class="tlh"><span>⏱️ Tu jornada por horas</span><small>ver detalle ›</small></div><div class="tlb">${seg}</div><div class="tld">${dots}</div><div class="tlt"><span class="l" style="left:0">${hm(D.t0)}</span><span class="r" style="left:100%">${hm(D.t1)}</span></div>${lab?`<div class="tls">${esc(lab)}</div>`:''}<div class="tlf">${FR.map((f,i)=>D.n[i]||D.wm[i]>=6e4?`<span><i style="background:${f[1]}"></i>${f[0]} · ${D.n[i]}</span>`:'').join('')}</div><div class="tls">${totTx(D).map(t=>'<b>'+t+'</b>').join(' · ')}</div></button>`};
+window.tlList=function(d){var D=tlData(d);if(!D)return;var E=[];D.sh.forEach(s=>E.push({t:s.s,c:'#16a34a',l:'Empezó el turno'}));
+ D.tr.forEach((t,i)=>E.push({t:t.t,c:FR[frOf(t.t)][1],l:'Viaje '+(i+1)+' terminado · '+fmt(t.a)}));
+ D.G.forEach(g=>{if(g.k==='wc')E.push({t:g.s,c:SC.wc,l:'Baño',e:g.e});else if(g.k==='rest'&&g.e-g.s>=6e4)E.push({t:g.s,c:SC.rest,l:'Descanso',e:g.e});else if(g.k==='idle')E.push({t:g.s,c:SC.idle,l:'Sin actividad',e:g.e})});
+ D.X.forEach(x=>E.push({t:x.h0,c:SC.xin,l:'Cachuelo · '+esc(x.name)+' · '+fmt(x.amt),e:x.h1}));E.sort((a,b)=>a.t-b.t);MK=null;
+ showM(`<h1 class="mh">⏱️ Tu jornada por horas</h1><div class="tll">${E.map(e=>`<div><i style="background:${e.c}"></i><span>${e.l}</span><b>${hm(e.t)}${e.e?'–'+hm(e.e):''}</b></div>`).join('')}</div><button class="tfgo" style="margin-top:12px" onclick="hideM()">Listo</button>`)};
+var _DRb=DRbox;window.DRbox=function(d){var h=_DRb.apply(this,arguments);try{h+=tlHTML(d)}catch(err){}return h};
+})();
+</script>
+
 </body></html>
