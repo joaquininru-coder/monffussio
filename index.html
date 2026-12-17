@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="16 dic 2026 · v7.21">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="16 dic 2026 · v7.22">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -5501,7 +5501,7 @@ window.gemRain=gemRain;
 .tll i{width:10px;height:10px;border-radius:50%;flex:none}.tll span{flex:1}.tll b{white-space:nowrap;font-size:12.5px;color:var(--mut);font-weight:700}
 </style>
 <script>
-/* v7.21 · Cachuelo con carro, meta, km y horas · Barra de jornada por horas */
+/* v7.22 · Cachuelo con carro, meta, km y horas · Barra de jornada por horas */
 (function(){
 var DAY=864e5;
 function ivLen(I){return I.reduce((t,v)=>t+Math.max(0,v[1]-v[0]),0)}
@@ -5613,6 +5613,11 @@ window.tlList=function(d){var D=tlData(d);if(!D)return;var E=[];D.sh.forEach(s=>
  showM(`<h1 class="mh">⏱️ Tu jornada por horas</h1><div class="tll">${E.map(e=>`<div><i style="background:${e.c}"></i><span>${e.l}</span><b>${hm(e.t)}${e.e?'–'+hm(e.e):''}</b></div>`).join('')}</div><button class="tfgo" style="margin-top:12px" onclick="hideM()">Listo</button>`)};
 var _DRb=DRbox;window.DRbox=function(d){var h=_DRb.apply(this,arguments);try{h+=tlHTML(d)}catch(err){}return h};
 })();
+
+/* ---------- v7.22: abonos que no se estaban contando en la cuota ---------- */
+function lostAb(d){try{if(!d||d.mode!=='cuota'||!(d.cuota>0))return 0;var k=d.k||0;if(k>=d.n)return 0;var c=cinfo(d);if(c.part>.004)return 0;var pv=nd(d.due,d.f,-1),t=0;(d.hist||[]).forEach(h=>{if(String(h[0])>pv)t+=+h[1]||0});t=R2(Math.min(t,cAt(d,k)-.01,rem(d)));return t>.004?t:0}catch(e){return 0}}
+function lostFix(i){var d=S.debts.find(z=>z.id===i),x=lostAb(d);if(!x)return;var s0=snap('debts',d.id);d.paid=R2(d.paid+x);try{LGs('debts',d.id,s0,'abonos recuperados')}catch(e){}save();render();try{debOpen(d.id)}catch(e){}toast('✅ Listo: '+fmt(x)+' contados en tu cuota')}
+var _dD722=dDetail;dDetail=function(d){var h=_dD722.apply(this,arguments);try{var x=lostAb(d);if(x)h=h.replace(/(<div class="ddv[^>]*>)/,'$1'+`<div style="margin:0 0 12px;padding:12px;border:2px solid var(--am);border-radius:16px;text-align:center"><b>🩹 Tus abonos de ${fmt(x)} no se estaban contando</b><div class="mut" style="margin:4px 0 10px">Son de esta cuota. Si los sumo, te falta ${fmt(R2(cAt(d,d.k||0)-x))}.</div><button style="width:100%" onclick="lostFix('${d.id}')">✅ Sí, súmalos a la cuota</button></div>`)}catch(e){}return h};
 </script>
 
 </body></html>
