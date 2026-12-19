@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="19 dic 2026 · v8.20.1">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="19 dic 2026 · v8.20.2">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -1143,8 +1143,8 @@ function secHor(){/* capas unidas en v8.9 */var _sHo7=function(){var we=d=>d===0
 function cue(c){/* capas unidas en v8.9 */var res1;var V={bil:secBil,deb:secDeb,meta:secMeta,fuel:secFuel,auto:secAuto,gas:secGas,rep:secRep,hor:secHor,aj:secAj},nm={};CUG.forEach(g=>g[1].forEach(t=>nm[t[0]]=t));
  res1=(head()+`<div class="g2 noprint cug">${CUG.map(g=>`<div class="cugr"><small>${g[0]}</small><div class="cugt">${g[1].map(t=>`<button class="cuti${sub===t[0]?' on':''}" onclick="goS('${t[0]}')"><span>${t[1]==='WAL'?WAL(24):t[1]}</span><b>${t[2]}</b></button>`).join('')}</div></div>`).join('')}</div>`+`<div class="cuh noprint"><span>${nm[sub]?(nm[sub][1]==='WAL'?WAL(20):nm[sub][1]):''}</span><b>${nm[sub]?nm[sub][2]:''}</b></div>`+V[sub](c));;
 var h=res1,i=h.indexOf('</div><div class="cuh');var k=h.indexOf('</div>',h.indexOf('class="cuh'));if(k<0)return h;k+=6;return h.slice(0,k)+`<div class="sx sx-${sub}">`+h.slice(k)+'</div>'}
-var LERR='';window.addEventListener('error',function(e){LERR=(e&&e.message||'')+' · '+String(e&&e.filename||'').split('/').pop()+':'+(e&&e.lineno||'')});
-function safeScr(e){/* v8.20.1 · si una parte de la pantalla falla, igual puedes registrar */var m=String(e&&e.message||e||'error');try{console.error(e)}catch(x){}var o=S&&S.open;
+var LERR='',MFOK=0;window.addEventListener('error',function(e){LERR=(e&&e.message||'')+' · '+String(e&&e.filename||'').split('/').pop()+':'+(e&&e.lineno||'')});
+function safeScr(e){/* v8.20.1 · si una parte de la pantalla falla, igual puedes registrar · mientras carga la app no se muestra: al terminar de cargar se dibuja de nuevo */if(!MFOK)return'';var m=String(e&&e.message||e||'error');try{console.error(e)}catch(x){}var o=S&&S.open;
  return`<div class="card" style="margin-top:14px;text-align:center"><div style="font-size:40px">🐵🔧</div><h1 class="mh" style="margin:6px 0 4px">Esta pantalla tuvo un problema</h1><div class="mut" style="margin-bottom:12px">Tus datos están a salvo. Mientras lo arreglamos, igual puedes registrar todo desde aquí.</div>
  <div style="display:grid;gap:8px"><button class="tfgo" onclick="openAdd('trip')">➕ Registrar viaje</button>${o?`<button class="g" onclick="askClose()">⏹ Cerrar turno</button>`:`<button class="g" onclick="openAdd('start')">▶ Iniciar turno</button>`}<button class="g" onclick="openAdd('fill')">⛽ Grifo</button><button class="g" onclick="bkNow()">💾 Descargar mi copia</button></div>
  <div class="mut" style="margin-top:12px;font-size:11px;text-align:left;word-break:break-word;background:rgba(127,127,127,.12);padding:8px;border-radius:10px">Mándale esta captura a Claude:<br><b>${esc(m)}</b><br>${esc(String(e&&e.stack||'').split('\n').slice(0,4).join(' | ').slice(0,400))}<br>${esc(LERR)}<br>${tab} · ${(document.querySelector('meta[name=mfv]')||{}).content||''}</div></div>`}
@@ -4572,8 +4572,9 @@ try{render()}catch(e){}
 ;
 /* v6.8.2 · Diamante opulento */
 /* 682: antes era un módulo cerrado */
-var gemaDibujo=(x,y,s,c1,c2)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-5 -6h10l4 5-9 11-9-11z" fill="${c1||'#e0f2fe'}" stroke="#7dd3fc" stroke-width=".6"/><path d="M-5 -6l5 5 5-5M-9 -1h18M0 -1v11" stroke="#fff" stroke-width=".7" fill="none"/><path d="M-5 -6h10l-5 5z" fill="${c2||'#ffffff'}"/></g>`;
-var SP=(x,y,s)=>`<path class="cfspk" style="animation-delay:${((x*7+y)%11)/6}s" transform="translate(${x},${y}) scale(${s})" d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#fff"/>`;
+function gemaDibujo(x,y,s,c1,c2){/* v8.20.2 · función para que exista desde el primer dibujo */return`<g transform="translate(${x},${y}) scale(${s})"><path d="M-5 -6h10l4 5-9 11-9-11z" fill="${c1||'#e0f2fe'}" stroke="#7dd3fc" stroke-width=".6"/><path d="M-5 -6l5 5 5-5M-9 -1h18M0 -1v11" stroke="#fff" stroke-width=".7" fill="none"/><path d="M-5 -6h10l-5 5z" fill="${c2||'#ffffff'}"/></g>`}
+
+function SP(x,y,s){return`<path class="cfspk" style="animation-delay:${((x*7+y)%11)/6}s" transform="translate(${x},${y}) scale(${s})" d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#fff"/>`}
 function monoDiamante(){var J='#f8fafc',P='#7dd3fc';
  var back=`<ellipse cx="60" cy="92" rx="58" ry="62" fill="#bae6fd" opacity=".12"/><path d="M26 80Q60 66 94 80L110 152H10Z" fill="#e0f2fe"/><path d="M30 84Q60 74 90 84L102 152H18Z" fill="#7dd3fc" opacity=".55"/>`;
  var arms=`<path d="M34 92Q16 110 21 133" stroke="${J}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M86 92Q104 110 99 133" stroke="${J}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M34 92Q16 110 21 133M86 92Q104 110 99 133" stroke="${P}" stroke-width="1" fill="none"/><path d="M15 128h12M93 128h12" stroke="#cbd5e1" stroke-width="2.6"/><circle cx="21" cy="136" r="6.5" fill="${PIEL_MONO}"/><circle cx="99" cy="136" r="6.5" fill="${PIEL_MONO}"/>`;
@@ -5692,5 +5693,8 @@ try{var turnosMovidos=0;(S.shifts||[]).forEach(sh=>{if(!(sh.s&&sh.e)||ds(new Dat
 var LK='',LT=0,SAVE=/guardar|listo|agregar|registrar|crear|confirmar|pagar|pagu[eé]|devolv|prest|cerrar y|cerrar turno|iniciar|aplicar|^\s*s[ií][ ,]|✓|✅/i;
 document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('button,[onclick]');if(!b)return;var oc=b.getAttribute('onclick')||'',k=oc+'|'+(b.textContent||'').trim().slice(0,40),n=Date.now();
  if(oc&&k===LK&&n-LT<1200&&SAVE.test(b.textContent||'')){e.stopImmediatePropagation();e.preventDefault();return}LK=k;LT=n},true);
+
+/* v8.20.2 · al terminar de cargar todo, se dibuja la pantalla otra vez: ninguna liga se queda a medias */
+MFOK=1;try{render()}catch(e){}
 </script>
 </body></html>
