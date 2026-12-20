@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="20 dic 2026 · v8.24">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="20 dic 2026 · v8.26">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -5439,19 +5439,19 @@ function monkey(lv){var svg='',_c=cfLv;window._rpIn=1;try{cfLv=function(){return
 function diasEntre(a,b){var D=[],x=pd(a),e=pd(b);while(x<=e){D.push(ds(x));x.setDate(x.getDate()+1)}return D}
 function F0(){var f='9999';S.inc.forEach(x=>{if(x.date<f)f=x.date});return f}
 function metaDe(d){var t=today();return d<=t&&d>=F0()&&work(d)?dGoal(d):0}
-function totRango(D){var t=today(),r={g:0,c:0,n:0,dw:0,cm:0,fp:0,eg:0,cash:0,m:0,alq:0,deb:0,bot:0,br:0,ex:0};D.forEach(d=>{r.m+=metaDe(d);if(d>t)return;var W0=window.wcOf?wcOf(d):{alq:0,deb:0};r.alq+=W0.alq;r.deb+=W0.deb;r.bot+=W0.bot||0;var I=S.inc.filter(x=>x.date===d);var hasF=S.fills.some(x=>x.date===d);if(!I.length&&!hasF&&!(S.debts||[]).some(q=>(q.hist||[]).some(h=>h[0]===d)))return;var R;try{R=DR(d)}catch(e){R={br:inc(d),cm:com(d),fp:0,eg:0,cash:liq(d)}}if(I.length){r.g+=liq(d)-(window.xinM?xinM(d):0);r.dw++;r.n+=I.length}r.c+=R.br+(R.ex||0);r.br+=R.br;r.ex+=(R.ex||0);r.cm+=R.cm;r.fp+=R.fp;r.eg+=R.eg;r.cash+=R.cash});return r}
+function totRango(D){var t=today(),r={g:0,c:0,n:0,dw:0,cm:0,fp:0,eg:0,cash:0,m:0,alq:0,deb:0,bot:0,br:0,ex:0,xm:0};D.forEach(d=>{r.m+=metaDe(d);if(d>t)return;r.xm+=window.xinM?xinM(d):0;var W0=window.wcOf?wcOf(d):{alq:0,deb:0};r.alq+=W0.alq;r.deb+=W0.deb;r.bot+=W0.bot||0;var I=S.inc.filter(x=>x.date===d);var hasF=S.fills.some(x=>x.date===d);if(!I.length&&!hasF&&!(S.xin||[]).some(x=>x.date===d)&&!(S.debts||[]).some(q=>(q.hist||[]).some(h=>h[0]===d)))return;var R;try{R=DR(d)}catch(e){R={br:inc(d),cm:com(d),fp:0,eg:0,cash:liq(d)}}if(I.length){r.g+=liq(d)-(window.xinM?xinM(d):0);r.dw++;r.n+=I.length}r.c+=R.br+(R.ex||0);r.br+=R.br;r.ex+=(R.ex||0);r.cm+=R.cm;r.fp+=R.fp;r.eg+=R.eg;r.cash+=R.cash});r.gm=r.g+r.xm;return r}
 function build(){var t=today();
- if(RVP==='sem'){var D=wkDays(RWK),P=wkDays(RWK+1),T=totRango(D),pv=totRango(P).g,B=D.map((d,i)=>{var m=metaDe(d),g=d>t?0:liq(d);return{l:['L','M','M','J','V','S','D'][i],s:String(pd(d).getDate()),g:g,m:m,f:d>t}});
+ if(RVP==='sem'){var D=wkDays(RWK),P=wkDays(RWK+1),T=totRango(D),pv=totRango(P).gm,B=D.map((d,i)=>{var m=metaDe(d),g=d>t?0:liq(d);return{l:['L','M','M','J','V','S','D'][i],s:String(pd(d).getDate()),g:g,m:m,f:d>t}});
   B.forEach((b,i)=>{b.pre=D[i]<F0()});return{k:'sem',a:D[0],b:D[6],tt:'MI SEMANA',ti:fdm(D[0])+' al '+fdm(D[6]),T:T,pv:pv,pw:'la semana pasada',B:B,bl:'tu meta del día',cal:null,fn:'mi-semana-'+D[0]}}
- if(RVP==='ano'){var y=RYR,T=totRango(diasEntre(y+'-01-01',y+'-12-31')),pv=totRango(diasEntre((y-1)+'-01-01',(y-1)+'-12-31')).g,B=[];
-  for(var m=0;m<12;m++){var a=y+'-'+pad(m+1)+'-01',b=y+'-'+pad(m+1)+'-'+pad(dim(y,m)),Dm=diasEntre(a,b),g=0,mt=0;Dm.forEach(d=>{if(d<=t&&S.inc.some(x=>x.date===d))g+=liq(d);mt+=metaDe(d)});B.push({l:['E','F','M','A','M','J','J','A','S','O','N','D'][m],s:'',g:g,m:mt,f:a>t,pre:b<F0()})}
+ if(RVP==='ano'){var y=RYR,T=totRango(diasEntre(y+'-01-01',y+'-12-31')),pv=totRango(diasEntre((y-1)+'-01-01',(y-1)+'-12-31')).gm,B=[];
+  for(var m=0;m<12;m++){var a=y+'-'+pad(m+1)+'-01',b=y+'-'+pad(m+1)+'-'+pad(dim(y,m)),Dm=diasEntre(a,b),g=0,mt=0;Dm.forEach(d=>{if(d<=t&&(S.inc.some(x=>x.date===d)||(window.xinM&&xinM(d)>0)))g+=liq(d);mt+=metaDe(d)});B.push({l:['E','F','M','A','M','J','J','A','S','O','N','D'][m],s:'',g:g,m:mt,f:a>t,pre:b<F0()})}
   return{k:'ano',a:y+'-01-01',b:y+'-12-31',tt:'MI AÑO',ti:'Año '+y,T:T,pv:pv,pw:'el año pasado',B:B,bl:'tu meta del mes',cal:null,fn:'mi-ano-'+y}}
- var p=RM.split('-').map(Number),N=dim(p[0],p[1]-1),a=RM+'-01',b=RM+'-'+pad(N),Dm=diasEntre(a,b),T=totRango(Dm),q=new Date(p[0],p[1]-2,1),pk=q.getFullYear()+'-'+pad(q.getMonth()+1),pv=totRango(diasEntre(pk+'-01',pk+'-'+pad(dim(q.getFullYear(),q.getMonth())))).g;
- var W=[],cur=null;Dm.forEach(d=>{var wd=(pd(d).getDay()+6)%7;if(!cur||wd===0){cur={l:'',s:'',g:0,m:0,f:true,a:d,b:d};W.push(cur)}cur.b=d;if(d<=t){cur.f=false;if(S.inc.some(x=>x.date===d))cur.g+=liq(d)}cur.m+=metaDe(d)});
- W.forEach((w,i)=>{w.l='S'+(i+1);w.s=pd(w.a).getDate()+'-'+pd(w.b).getDate();w.pre=w.b<F0()});
- var C=Dm.map(d=>{var m=metaDe(d),g=d>t?0:(S.inc.some(x=>x.date===d)?liq(d):0);return{d:d,g:g,m:m,f:d>t,pre:d<F0()}});
+ var p=RM.split('-').map(Number),N=dim(p[0],p[1]-1),a=RM+'-01',b=RM+'-'+pad(N),Dm=diasEntre(a,b),T=totRango(Dm),q=new Date(p[0],p[1]-2,1),pk=q.getFullYear()+'-'+pad(q.getMonth()+1),pv=totRango(diasEntre(pk+'-01',pk+'-'+pad(dim(q.getFullYear(),q.getMonth())))).gm;
+ var W=[],cur=null;Dm.forEach(d=>{var wd=(pd(d).getDay()+6)%7;if(!cur||wd===0){cur={l:'',s:'',g:0,m:0,f:true,a:d,b:d};W.push(cur)}cur.b=d;if(d<=t){cur.f=false;if(S.inc.some(x=>x.date===d)||(window.xinM&&xinM(d)>0))cur.g+=liq(d)}cur.m+=metaDe(d)});
+ W.forEach((w,i)=>{w.l='S'+(i+1);w.s=pd(w.a).getDate()+'-'+pd(w.b).getDate();w.pre=w.b<F0();w.i0=Dm.indexOf(w.a);w.i1=Dm.indexOf(w.b)});
+ var C=Dm.map(d=>{var m=metaDe(d),g=d>t?0:((S.inc.some(x=>x.date===d)||(window.xinM&&xinM(d)>0))?liq(d):0);return{d:d,l:'',s:'',g:g,m:m,f:d>t,pre:d<F0()}});
  var MNN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
- return{k:'mes',a:a,b:b,tt:'MI MES',ti:MNN[p[1]-1][0].toUpperCase()+MNN[p[1]-1].slice(1)+' '+p[0],T:T,pv:pv,pw:'el mes pasado',B:W,bl:'tu meta de la semana',cal:{C:C,off:(pd(a).getDay()+6)%7},fn:'mi-mes-'+RM}}
+ return{k:'mes',a:a,b:b,tt:'MI MES',ti:MNN[p[1]-1][0].toUpperCase()+MNN[p[1]-1].slice(1)+' '+p[0],T:T,pv:pv,pw:'el mes pasado',B:C,wk:W,bl:'tu meta del día',cal:null,fn:'mi-mes-'+RM}}
 
 /* v7.16 · el calendario y las barras de las imágenes usan las mismas ligas de la app */
 var LGC={1:['#78716c','#57534e','#f5f5f4'],2:['#9a3412','#7c2d12','#ffedd5'],3:['#d08a4c','#a0522d','#fff7ed'],4:['#f1f5f9','#94a3b8','#1e293b'],5:['#fde047','#ca8a04','#422006'],6:['#c084fc','#6b21a8','#ffffff'],7:['#34d399','#065f46','#ffffff'],8:['#f0f9ff','#7dd3fc','#0c4a6e'],9:['#1e293b','#000000','#ffffff']};
@@ -5478,18 +5478,18 @@ function BADGE(x,y,e){return`<circle cx="${x}" cy="${y}" r="10" fill="#0f141a" s
 function LEG(ks,y){var it=[];[1,2,3,4,5,6,7,8,9].forEach(k=>{if(ks[k])it.push([k,LGN[k]])});if(ks.no)it.push(['no','Sin registro']);if(ks.rs)it.push(['rs','Descanso']);if(!it.length)return{o:'',y:y};
  var o='',x=36,rowH=24,mx=504;it.forEach(v=>{var w=26+v[1].length*7.4;if(x+w>mx){x=36;y+=rowH}var k=v[0],sw=k==='no'?`<rect x="${x}" y="${y-11}" width="14" height="14" rx="4" fill="#ef4444" fill-opacity=".2" stroke="#ef4444" stroke-opacity=".5"/>`:k==='rs'?`<rect x="${x}" y="${y-11}" width="14" height="14" rx="4" fill="#6366f1" fill-opacity=".35"/>`:k>=6?`<svg x="${x}" y="${y-11}" width="14" height="14" viewBox="0 0 100 100">${gemaSvg(k)}</svg>`:`<rect x="${x}" y="${y-11}" width="14" height="14" rx="4" fill="url(#${k===2?'lt2s':'lt'+k})"/>`;
   o+=sw+`<text x="${x+20}" y="${y+1}" font-size="12.5" font-weight="600" fill="#cbd5e1">${rpX(v[1])}</text>`;x+=w});return{o:o,y:y+rowH}}
-function svgOf(P){var K=[],W=540,o='',nm=(S.unm||'').trim(),T=P.T,pc=T.m>0?T.g/T.m:0,lv=T.m>0?lvOf(pc,T.g):2,gold=pc>=1,c1=gold?'#a16207':pc<.5&&T.m>0?'#4c1d95':'#7c3f12',hm=PH.mon,y;
+function svgOf(P){var K=[],W=540,o='',nm=(S.unm||'').trim(),T=P.T,TG=T.g+(T.xm||0),pc=T.m>0?TG/T.m:0,lv=T.m>0?lvOf(pc,TG):2,gold=pc>=1,c1=gold?'#a16207':pc<.5&&T.m>0?'#4c1d95':'#7c3f12',hm=PH.mon,y;
  var mo=v=>hm?'S/ •••':fmtMiles(v);
  o='';o+=`<text x="36" y="62" font-size="16" font-weight="700" fill="#f5c08a" letter-spacing="3">${rpX((nm?nm.toUpperCase()+' · ':'')+P.tt+' · MONFFUSSIO')}</text><text x="36" y="102" font-size="32" font-weight="900" fill="#fff">${rpX(P.ti)}</text>`;
- y=122;if(!PH.cmp&&P.pv>.5&&T.g>0){var dp=Math.round((T.g/P.pv-1)*100),up=dp>=0,tx=(up?'▲ ':'▼ ')+Math.abs(dp)+'% '+(up?'más':'menos')+' que '+P.pw,w=Math.round(tx.length*8.4)+40;o+=`<rect x="36" y="${y}" width="${w}" height="34" rx="17" fill="${up?'#22c55e':'#f59e0b'}" fill-opacity=".16" stroke="${up?'#22c55e':'#f59e0b'}" stroke-opacity=".5"/><text x="56" y="${y+23}" font-size="15" font-weight="700" fill="${up?'#86efac':'#fcd34d'}">${rpX(tx)}</text>`;y+=50}else y+=12;
+ y=122;if(!PH.cmp&&P.pv>.5&&TG>0){var dp=Math.round((TG/P.pv-1)*100),up=dp>=0,tx=(up?'▲ ':'▼ ')+Math.abs(dp)+'% '+(up?'más':'menos')+' que '+P.pw,w=Math.round(tx.length*8.4)+40;o+=`<rect x="36" y="${y}" width="${w}" height="34" rx="17" fill="${up?'#22c55e':'#f59e0b'}" fill-opacity=".16" stroke="${up?'#22c55e':'#f59e0b'}" stroke-opacity=".5"/><text x="56" y="${y+23}" font-size="15" font-weight="700" fill="${up?'#86efac':'#fcd34d'}">${rpX(tx)}</text>`;y+=50}else y+=12;
  var mk=monkey(lv);if(mk)o+=`<g transform="translate(36,${y}) scale(1.05)">${mk.replace('<svg','<svg width="150" height="170"')}</g>`;
- o+=`<text x="210" y="${y+30}" font-size="15" font-weight="700" fill="#cbd5e1">${P.k==='sem'?'Gané esta semana':P.k==='mes'?'Gané este mes':'Gané este año'} · sin comisión</text><text x="210" y="${y+78}" font-size="46" font-weight="900" fill="#fff">${rpX(mo(Math.round(T.g*100)/100))}</text>`;
+ o+=`<text x="210" y="${y+30}" font-size="15" font-weight="700" fill="#cbd5e1">${P.k==='sem'?'Gané esta semana':P.k==='mes'?'Gané este mes':'Gané este año'} · sin comisión</text><text x="210" y="${y+78}" font-size="46" font-weight="900" fill="#fff">${rpX(mo(Math.round(TG*100)/100))}</text>`;
  var st0=F0(),mid=st0>P.a&&st0<=P.b;if(T.m>0)o+=`<text x="210" y="${y+108}" font-size="17" font-weight="700" fill="#fde68a">${Math.round(pc*100)}% de mi meta${hm?'':' de '+rpX(fmtMiles(T.m))}</text>`+(mid?`<text x="210" y="${y+128}" font-size="12.5" font-weight="600" fill="#fcd34d" fill-opacity=".8">desde que uso Monffussio</text>`:'');
- o+=`<text x="210" y="${y+(mid?150:136)}" font-size="14" font-weight="600" fill="#cbd5e1">${T.n} viaje${T.n===1?'':'s'} · ${T.dw} día${T.dw===1?'':'s'} trabajado${T.dw===1?'':'s'}</text>`;
+ o+=`<text x="210" y="${y+(mid?150:136)}" font-size="14" font-weight="600" fill="#cbd5e1">${T.n} viaje${T.n===1?'':'s'} · ${T.dw} día${T.dw===1?'':'s'} trabajado${T.dw===1?'':'s'}</text>`+(T.xm>.004?`<text x="210" y="${y+(mid?170:156)}" font-size="12.5" font-weight="600" fill="#86efac">${rpX(hm?'incluye mis cachuelos':'incluye '+fmtMiles(T.xm)+' de cachuelos')}</text>`:'');
  y+=184;
  if(mid&&P.k!=='sem'){var tot0=diasEntre(P.a,P.b).length,cov=diasEntre(st0,P.b).length,fr=cov/tot0,lb;if(P.k==='ano'){var m0=pd(st0).getMonth();lb=(12-m0)+' de 12 meses'}else lb=cov+' de '+tot0+' días';
   o+=`<rect x="36" y="${y}" width="468" height="54" rx="18" fill="#38bdf8" fill-opacity=".08" stroke="#38bdf8" stroke-opacity=".35"/><text x="54" y="${y+22}" font-size="14" font-weight="700" fill="#e0f2fe">📅 Monffussio me acompaña desde el ${rpX(fdm(st0))}</text><text x="486" y="${y+22}" font-size="13" font-weight="700" fill="#7dd3fc" text-anchor="end">${rpX(lb)}</text><rect x="54" y="${y+33}" width="432" height="9" rx="4.5" fill="#fff" fill-opacity=".1"/><rect x="${54+432*(1-fr)}" y="${y+33}" width="${Math.max(9,432*fr)}" height="9" rx="4.5" fill="#38bdf8"/>`;y+=68}
- var B=P.B,n=B.length,bw=Math.floor((468-(n-1)*(n>8?6:10))/n),gap=n>8?6:10,ch=200,mx=Math.max(1,...B.map(b=>Math.max(b.g,b.m)));
+ if(P.wk){var B=P.B;o+=barsMes(P,y,hm)}else{var B=P.B,n=B.length,bw=Math.floor((468-(n-1)*(n>8?6:10))/n),gap=n>8?6:10,ch=200,mx=Math.max(1,...B.map(b=>Math.max(b.g,b.m)));
  o+=`<rect x="24" y="${y}" width="492" height="${ch+92}" rx="26" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".1"/>`;var by=y+34,bb=by+ch;
  B.forEach((b,i)=>{var x=36+i*(bw+gap),h=b.g>0?Math.max(6,b.g/mx*ch):0,p=b.m>0?b.g/b.m:b.g>0?1:0,col=rvCol(p),bl=LVp(p);
   o+=b.pre?`<rect x="${x+1}" y="${by+1}" width="${bw-2}" height="${ch-2}" rx="${Math.min(14,bw/3)}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="5 5"/>`:`<rect x="${x}" y="${by}" width="${bw}" height="${ch}" rx="${Math.min(14,bw/3)}" fill="#fff" fill-opacity=".05"/>`;
@@ -5498,7 +5498,7 @@ function svgOf(P){var K=[],W=540,o='',nm=(S.unm||'').trim(),T=P.T,pc=T.m>0?T.g/T
   if(b.g>0&&!hm)o+=`<text x="${x+bw/2}" y="${by-10}" font-size="${n>8?12:15}" font-weight="800" fill="#e2e8f0" text-anchor="middle">${n>8?abrevK(b.g):Math.round(b.g).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}</text>`;
   o+=`<text x="${x+bw/2}" y="${bb+26}" font-size="${n>8?14:17}" font-weight="800" fill="${b.f||b.pre?'#64748b':'#fff'}" text-anchor="middle">${rpX(b.l)}</text>`;
   if(b.s)o+=`<text x="${x+bw/2}" y="${bb+46}" font-size="${n>8?11:13}" font-weight="600" fill="#94a3b8" text-anchor="middle">${rpX(b.s)}</text>`});
- y+=ch+92+14;
+ }y+=200+92+14;
  o+=`<line x1="40" y1="${y}" x2="62" y2="${y}" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="5 4"/><text x="70" y="${y+5}" font-size="13" font-weight="600" fill="#94a3b8">${rpX(P.bl)}</text>`+(B.some(b=>b.pre)?`<rect x="290" y="${y-7}" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="3 3"/><text x="312" y="${y+5}" font-size="13" font-weight="600" fill="#94a3b8">aún no usaba Monffussio</text>`:'');y+=22;
  if(!P.cal){var KB={};P.B.forEach(b=>{if(b.g>0){var l=LVp(b.m>0?b.g/b.m:1);if(l)KB[l]=1}});var LB=LEG(KB,y+6);o+=LB.o;y=LB.y}
  K.push(y-16);if(P.cal){var C=P.cal.C,cw=60,cg=8,cx0=36,cy0=y+10,LL=['L','M','M','J','V','S','D'];o+=`<text x="36" y="${y+6}" font-size="17" font-weight="800" fill="#fde68a">Mi mes día por día</text>`;cy0=y+22;
@@ -5508,8 +5508,10 @@ function svgOf(P){var K=[],W=540,o='',nm=(S.unm||'').trim(),T=P.T,pc=T.m>0?T.g/T
   var rows=Math.ceil((C.length+P.cal.off)/7);y=cy0+rows*(th+cg)+14;
   o+=`<text x="36" y="${y}" font-size="12" font-weight="600" fill="#94a3b8">👑 mi mejor día del mes · 💰 el día que más cobré</text>`;y+=24;var LG=LEG(KS,y);o+=LG.o;y=LG.y+2}
  var r2=v=>Math.round((+v||0)*100)/100,BR=r2(T.br),G=r2(T.g),CM=r2(BR-G),EX=r2(T.ex),FP=r2(T.fp),AL=r2(T.alq),DB=r2(T.deb),BT=r2(T.bot);
- var R=[['🚗','#22c55e',T.n+' viaje'+(T.n===1?'':'s'),'lo que cobré',mo(BR),0],['✂️','#f97316','Comisión','lo que se llevó la app','− '+mo(CM),1],['🐵','#e2e8f0','Gané sin comisión','el monto de arriba · con este mido mi meta',mo(G),0]];
- if(EX>.004)R.push(['🪙','#22c55e','Cachuelos','aparte del taxi','+ '+mo(EX),1]);
+ var R=[['🚗','#22c55e',T.n+' viaje'+(T.n===1?'':'s'),'lo que cobré',mo(BR),0],['✂️','#f97316','Comisión','lo que se llevó la app','− '+mo(CM),1],],XM=r2(T.xm),XO=r2(Math.max(0,EX-XM));
+ if(XM>.004)R.push(['🪙','#22c55e','Cachuelos','suman a mi meta','+ '+mo(XM),1]);
+ R.push(['🐵','#e2e8f0','Gané sin comisión','el monto de arriba · con este mido mi meta',mo(r2(G+XM)),0]);
+ if(XO>.004)R.push(['🪙','#22c55e','Otros cachuelos','no suman a mi meta','+ '+mo(XO),1]);
  R.push(['⛽','#0ea5e9','Combustible','lo que eché en el grifo','− '+mo(FP),1]);
  if(AL>.004)R.push(['🔑','#a78bfa','Alquiler del carro','pago diario al dueño','− '+mo(AL),1]);
  if(DB>.004)R.push(['🚗','#a78bfa','Cuota del carro','costo de trabajo','− '+mo(DB),1]);
@@ -5854,6 +5856,27 @@ function monoPlata(){var J='#cbd5e1',JS='#f1f5f9',JD='#334155';
   medalla(60,100,2,'#1d4ed8','#e2e8f0','#475569');
  return monoEnvolver(CFGLOW[4],b,chispaColor(98,74,.55,'#fff'))}
 (function(){var _cf=cfSVG;cfSVG=function(lv,rest){if(!rest&&lv===3)return monoBronce();if(!rest&&lv===4)return monoPlata();var s=_cf.apply(this,arguments);if(!rest&&CFGLOW[lv]&&lv>5)s=s.replace(/<svg([^>]*)>/,'<svg$1>'+CFGLOW[lv]);return s}})();
+
+
+/* v8.25 · la app solo se mueve de arriba a abajo: nada se corre de costado, ni en Cuentas ni en ninguna pantalla */
+(function(){try{var st=document.createElement('style');st.textContent='html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}#app,.cupg,.sx{max-width:100%;overflow-x:clip}.cupg{touch-action:pan-y pinch-zoom}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.gxi{max-width:100%}.gxa,.gxb,.gxi>i{flex:none}.cgi,.tile{min-width:0;overflow:hidden}@keyframes cuIn{from{opacity:0;transform:translateX(10%)}to{opacity:1;transform:none}}';document.head.appendChild(st)}catch(e){}})();
+
+
+/* v8.26 · Compartir mi mes: barras de todos los días con separador por semana y el total de cada semana arriba */
+function barsMes(P,y,hm){var B=P.B,WK=P.wk,n=B.length,o='',ch=190,by=y+40,bb=by+ch,gap=3,sep=11,bw=(468-(n-1)*gap-(WK.length-1)*(sep-gap))/n,mx=Math.max(1,...B.map(b=>Math.max(b.g,b.m))),t=today(),X=[],x=36,rx=Math.min(5,bw/2.4);
+ o+=`<rect x="24" y="${y}" width="492" height="292" rx="26" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".1"/>`;
+ B.forEach((b,i)=>{if(i>0&&WK.some(w=>w.i0===i))x+=sep-gap;X.push(x);x+=bw+gap});
+ B.forEach((b,i)=>{var x=X[i],h=b.g>0?Math.max(4,b.g/mx*ch):0,p=b.m>0?b.g/b.m:b.g>0?1:0,bl=LVp(p);
+  o+=b.pre?`<rect x="${x+.5}" y="${by+.5}" width="${bw-1}" height="${ch-1}" rx="${rx}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-dasharray="3 3"/>`:`<rect x="${x}" y="${by}" width="${bw}" height="${ch}" rx="${rx}" fill="#fff" fill-opacity="${b.f?.03:.06}"/>`;
+  if(h>0)o+=`<rect x="${x}" y="${bb-h}" width="${bw}" height="${h}" rx="${rx}" fill="${bl?'url(#lb'+bl+')':rvCol(p)}"${bl===9?' stroke="#f8fafc" stroke-width="1"':''}/>`;
+  if(b.m>0&&!b.f){var gy=bb-b.m/mx*ch;o+=`<line x1="${x-1}" y1="${gy}" x2="${x+bw+1}" y2="${gy}" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-dasharray="3 2"/>`}
+  if(b.d===t)o+=`<rect x="${x-1.5}" y="${by-1.5}" width="${bw+3}" height="${ch+3}" rx="${rx+1}" fill="none" stroke="#f5c08a" stroke-width="2"/>`});
+ WK.forEach((w,k)=>{var xa=X[w.i0],xb=X[w.i1]+bw,cx=(xa+xb)/2,ok=w.m>0&&w.g>=w.m-.004;
+  if(k>0){var sx=xa-sep/2;o+=`<line x1="${sx}" y1="${by-30}" x2="${sx}" y2="${bb+48}" stroke="#fff" stroke-opacity=".28" stroke-width="1.4" stroke-dasharray="4 4"/>`}
+  var lb=w.f||w.pre?'':hm?(w.m>0?Math.round(w.g/w.m*100)+'%':''):(w.g>0?Math.round(w.g).toString().replace(/\B(?=(\d{3})+(?!\d))/g,','):'');
+  if(lb)o+=`<text x="${cx}" y="${by-12}" font-size="15" font-weight="800" fill="${ok?'#fde68a':'#e2e8f0'}" text-anchor="middle">${ok?'★ ':''}${rpX(lb)}</text>`;
+  o+=`<text x="${cx}" y="${bb+24}" font-size="15" font-weight="800" fill="${w.f||w.pre?'#64748b':'#fff'}" text-anchor="middle">${rpX(w.l)}</text><text x="${cx}" y="${bb+42}" font-size="11.5" font-weight="600" fill="#94a3b8" text-anchor="middle">${rpX(w.s)}</text>`});
+ return o}
 
 /* v8.20.2 · al terminar de cargar todo, se dibuja la pantalla otra vez: ninguna liga se queda a medias */
 MFOK=1;try{render()}catch(e){}
