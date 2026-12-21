@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="21 dic 2026 · v8.30">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="21 dic 2026 · v8.31">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -994,6 +994,53 @@ html body #md .mc .rptop{display:flex;width:calc(100% - 58px);margin:0 0 12px;mi
 .kmw{margin:10px 0;padding:10px 12px;border-radius:14px;background:rgba(239,68,68,.12);border:1.5px solid rgba(239,68,68,.55);font-size:13.5px;line-height:1.35;text-align:left}.kmw b{display:block;margin-bottom:3px;font-size:14.5px}
 .rvgm{text-align:center;margin-bottom:12px}html body .rvx2 b{font-size:clamp(19px,6.2vw,28px);white-space:nowrap}.rvgm small{display:block;color:var(--mut);font-size:12.5px;font-weight:700}.rvgm b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em}.rvgm span{display:block;color:var(--mut);font-size:11.5px}
 </style></head><body><div id="spl"><svg class="mlg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="mlbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#0f172a"/></linearGradient><radialGradient id="mlfur" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#9a5b2e"/><stop offset="1" stop-color="#5e3315"/></radialGradient><radialGradient id="mlface" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#f6d2a8"/><stop offset="1" stop-color="#e0a774"/></radialGradient><linearGradient id="mlgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4250"/><stop offset=".5" stop-color="#0b0d12"/><stop offset="1" stop-color="#000"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#mlbg)"/><circle cx="120" cy="250" r="58" fill="url(#mlfur)"/><circle cx="120" cy="250" r="34" fill="#e8b585"/><circle cx="392" cy="250" r="58" fill="url(#mlfur)"/><circle cx="392" cy="250" r="34" fill="#e8b585"/><circle cx="256" cy="262" r="140" fill="url(#mlfur)"/><path d="M256 170c-30-20-95-10-98 55-28 15-35 70-10 105 25 45 70 62 108 62s83-17 108-62c25-35 18-90-10-105-3-65-68-75-98-55z" fill="url(#mlface)"/><ellipse cx="256" cy="335" rx="54" ry="34" fill="#efc095"/><ellipse cx="240" cy="318" rx="6" ry="5" fill="#5e3315"/><ellipse cx="272" cy="318" rx="6" ry="5" fill="#5e3315"/><path d="M222 345q34 26 68 0" stroke="#5e3315" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M150 248h212" stroke="#0b0d12" stroke-width="10" stroke-linecap="round"/><path d="M160 244h82q6 0 5 8l-6 30q-4 18-24 18h-30q-22 0-27-20l-6-28q-1-8 6-8z" fill="url(#mlgl)"/><path d="M270 244h82q7 0 6 8l-6 28q-5 20-27 20h-30q-20 0-24-18l-6-30q-1-8 5-8z" fill="url(#mlgl)"/><path d="M176 256l22-6M286 256l22-6" stroke="#9fb4d6" stroke-width="6" stroke-linecap="round" opacity=".7"/><circle cx="395" cy="400" r="62" fill="#f5b301" stroke="#b7791f" stroke-width="8"/><circle cx="395" cy="400" r="46" fill="none" stroke="#fde68a" stroke-width="4"/><text x="395" y="420" font-family="Fredoka,sans-serif" font-weight="800" font-size="54" text-anchor="middle" fill="#7c4a03">S/</text></svg><b>Monffussio</b><small class="splc">Creado por Joaquin Inru</small></div><main id="app"></main><nav id="nav"></nav><canvas id="cf"></canvas><div id="ts"></div><div id="md"></div><button id="ud" class="ud" onclick="undoLast()" style="display:none">↩️ Deshacer</button>
+<style>
+.ioz .mflg{width:74px;height:74px;border-radius:21px;margin-bottom:6px}.ioz .mflg img{width:100%;height:100%;display:block}.ioz h1{font-size:20px}.ioz h1 span{font-size:27px}
+.iot{margin:0 0 10px;font-size:14px;line-height:1.35;color:#c8d1dc}.iot b{display:block;font-size:17px;color:#fde68a;margin-bottom:2px}
+.ios1{display:flex;align-items:center;gap:11px;text-align:left;padding:10px 11px;margin-top:8px;border-radius:19px;background:rgba(148,163,184,.11);border:1px solid rgba(148,163,184,.24)}
+.ion{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;background:linear-gradient(160deg,#fde68a,#f5c08a);color:#1e293b}
+.iox{flex:1;min-width:0;font-size:15px;line-height:1.25;color:#eef2f7}.iox small{display:block;margin-top:2px;font-size:12px;line-height:1.3;color:#a9b4c2}
+.iod{flex:none;display:flex;align-items:center;gap:4px;color:#94a3b8}.iok{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:#f8fafc;color:#0a84ff}.iok svg{width:24px;height:24px;display:block}.iok.r{border-radius:50%;color:#1e293b}.iok img{width:100%;height:100%;border-radius:12px;display:block}
+.iob{display:block;box-sizing:border-box;width:100%;margin:10px 0 0;padding:14px;border-radius:999px;border:0;font:700 17px Fredoka,sans-serif;text-align:center;text-decoration:none;background:linear-gradient(160deg,#fde68a,#f5c08a);color:#1e293b;box-shadow:0 8px 22px rgba(245,192,138,.28)}.iob.s{font-size:15px;padding:12px;background:rgba(148,163,184,.16);color:#eef2f7;box-shadow:none;border:1px solid rgba(148,163,184,.3)}
+.iol{margin-top:8px;padding:9px;border-radius:14px;background:rgba(0,0,0,.3);font-size:12.5px;word-break:break-all;color:#dbe3ec;-webkit-user-select:all;user-select:all}
+</style>
+<script>
+/* v8.31 · pantalla de instalación para iPhone. Va aparte y primero: sale aunque lo demás demore o falle */
+var IOURL='joaquininru-coder.github.io/monffussio/';
+function ioIs(){var n=navigator;return /iPhone|iPad|iPod/.test(n.userAgent)||(n.platform==='MacIntel'&&n.maxTouchPoints>1)}
+function ioPad(){return /iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function ioSaf(){var u=navigator.userAgent;return /Version\/\d+/.test(u)&&/Safari\//.test(u)&&!/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|OPR\/|GSA\/|DuckDuckGo|Brave|YaBrowser|FBAN|FBAV|Instagram|TikTok|musical_ly|BytedanceWebview|Line\/|Snapchat|WhatsApp/i.test(u)}
+function ioVer(){var m=navigator.userAgent.match(/Version\/(\d+)/);return m?+m[1]:0}
+function ioCopy(b){var t='https://'+IOURL,ok=function(){b.textContent='✅ Link copiado, pégalo en Safari'},no=function(){try{var i=document.createElement('textarea');i.value=t;i.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(i);i.focus();i.setSelectionRange(0,t.length);var r=document.execCommand('copy');i.remove();if(r)return ok()}catch(e){}b.textContent='👇 Mantén presionado el link y cópialo'};try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}}
+/* k: 'saf' pasos de instalación · 'out' falta pasar a Safari */
+function ioGate(k,pv,ver){
+ var o=document.getElementById('mfg');if(o)o.remove();ver=ver||ioVer();
+ var SH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 6.5 12 2.8l4 3.7M8 10H6v11h12V10h-2"/></svg>',
+ DO='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>',
+ AD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/></svg>',
+ st=function(n,t,s,d){return '<div class="ios1"><span class="ion">'+n+'</span><div class="iox">'+t+(s?'<small>'+s+'</small>':'')+'</div><span class="iod">'+d+'</span></div>'},
+ ic=function(s,r){return '<span class="iok'+(r?' r':'')+'">'+s+'</span>'},
+ lg='<img src="icon-192.png" alt="" onerror="this.outerHTML=\'🐵\'">',L='',b;
+ try{if(typeof MLOGO==='string'&&MLOGO)L=MLOGO.replace('class="mlg"','class="mflgs"')}catch(e){}
+ if(k==='saf'){
+  b='<p class="iot"><b>📲 Instálalo en tu iPhone</b>Son 3 toques y te queda como una app.</p>'+
+  (ioPad()&&!pv?st(1,'Toca <b>Compartir</b>','Está arriba a la derecha',ic(SH)):
+   ver>=26?st(1,'Toca los <b>tres puntitos</b> y luego <b>Compartir</b>','Están abajo a la derecha. Si ya ves Compartir, tócalo directo',ic(DO,1)+'›'+ic(SH)):
+   st(1,'Toca <b>Compartir</b>','Está en la barra de abajo. Si no la ves, desliza un poquito la pantalla',ic(SH)))+
+  st(2,'Baja y elige <b>Agregar a inicio</b>',ver>=26?'Si no aparece, toca Ver más':'Está más abajo en la lista',ic(AD))+
+  st(3,'Toca <b>Agregar</b> y abre el monito desde tu pantalla',ver>=26?'Deja prendido Abrir como app web':'','<span class="iok">'+(L||lg)+'</span>')+
+  '<small class="mfft" style="margin-top:10px">¿Ya lo instalaste? Ábrelo desde el ícono del mono 🐵</small>';
+ }else{
+  b='<p class="iot"><b>🧭 Te falta un paso</b>En iPhone, Monffussio se instala desde Safari. Ábrelo ahí y te digo cómo.</p>'+
+  '<a class="iob" href="x-safari-https://'+IOURL+'">🧭 Abrir en Safari</a>'+
+  '<button class="iob s" onclick="ioCopy(this)">📋 Copiar el link</button><div class="iol">https://'+IOURL+'</div>'+
+  '<small class="mfft" style="margin-top:10px">¿El botón no hizo nada? Copia el link, abre Safari y pégalo arriba o abajo, donde se escribe la dirección.</small>';
+ }
+ document.body.insertAdjacentHTML('beforeend','<div id="mfg" class="iog'+(pv?' pv':'')+'"><div class="mfz ioz"><div class="mflg" onclick="mfTap()">'+(L||lg)+'</div><h1>Bienvenido a <span>Monffussio</span></h1>'+b+(pv?'<button class="nmno" onclick="mfGateOff()">✕ Cerrar vista previa</button>':'')+'</div></div>');
+}
+function ioInst(){try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(e){return false}}
+try{if(ioIs()&&/github\.io$/.test(location.hostname)&&!ioInst())ioGate(ioSaf()?'saf':'out')}catch(e){}
+</script>
 <script>/* v7.15 · InDrive redondea la comisión de cada viaje hacia arriba, al céntimo */
 function cRd(c,p){if(!(c>0))return c;return ((p||0)===0&&window.MFUP!==false)?Math.ceil(c*100-1e-6)/100:Math.round(c*100+1e-7)/100}
 /* v8.4 · ayudantes compartidos: antes cada parte tenía su propia copia */
@@ -3679,10 +3726,10 @@ function mfFmt(d){d=String(d||'').replace(/\D/g,'');return d.slice(0,3)+' '+d.sl
 function mfCode(dev){dev=String(dev).replace(/\D/g,'');var A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',h=mfH(MFS+dev),g=mfH(dev+'#'+h+MFS),s='';for(var i=0;i<6;i++){var x=i<3?h:g;s+=A[x%31];if(i<3)h=Math.floor(h/31);else g=Math.floor(g/31)}return s}
 function mfInst(){try{return['standalone','fullscreen','minimal-ui'].some(m=>matchMedia('(display-mode: '+m+')').matches)||navigator.standalone===true}catch(e){return false}}
 function mfOk(){return mfLS('mf-acc')===mfCode(mfDev())&&mfLS('mf-blk')!=='1'}
-function mfGate(kind,pv){/* capas unidas en v8.9: en iPhone se acomodan los pasos */var r=(function(kind,pv){var o=$('#mfg');if(o)o.remove();var blk=mfLS('mf-blk')==='1',dev=mfDev(),lg=(MLOGO||'🐵').replace('class="mlg"','class="mflgs"');
+function mfGate(kind,pv){/* en iPhone la pantalla de instalación es ioGate, v8.31 */if(kind==='chrome'&&!pv&&ioIs()){if(!$('#mfg.iog'))ioGate(ioSaf()?'saf':'out');return}var o=$('#mfg');if(o)o.remove();var blk=mfLS('mf-blk')==='1',dev=mfDev(),lg=(MLOGO||'🐵').replace('class="mlg"','class="mflgs"');
  var body=kind==='chrome'?`<p class="mfp">Tu app para llevar tus viajes, metas y deudas del día, con Conffussio de copiloto.</p><div class="mfbx"><b>📲 Solo lo puedes utilizar instalado</b><small>Instálalo en tu celular y ábrelo desde el ícono de tu pantalla.</small></div>${BIP?'<button class="rpgo" onclick="mfInstall()">📲 Instalar Monffussio</button>':''}<ol class="mfst"><li>Toca <b>⋮</b> arriba a la derecha de Chrome</li><li>Elige <b>Instalar app</b> o <b>Agregar a pantalla principal</b></li><li>Abre <b>Monffussio</b> desde tu pantalla</li></ol><small class="mfft">¿Ya lo instalaste? Ábrelo desde el ícono del mono 🐵</small>`
  :`<p class="mfp">${blk?'⏸️ Tu acceso está en pausa. Habla con quien te pasó Monffussio para reactivarlo.':'Para entrar necesitas tu código de acceso. Es solo para este celular.'}</p><div class="mfnum"><small>Tu número en Monffussio</small><b>${mfFmt(dev)}</b></div><label class="mfl">Tu nombre<input id="mfnm" maxlength="20" placeholder="Ej. Luis" value="${esc(mfLS('mf-nm')||'')}" oninput="mfLS('mf-nm',this.value)"></label><button class="rpgo mfwa" onclick="mfAsk()">💬 Pedir mi código por WhatsApp</button><div class="mfin"><input id="mfcd" maxlength="6" placeholder="Código" autocapitalize="characters" autocomplete="off" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"><button onclick="mfTry()">Entrar</button></div>`;
- document.body.insertAdjacentHTML('beforeend',`<div id="mfg" class="${pv?'pv':''}"><div class="mfz"><div class="mflg" onclick="mfTap()">${lg}</div><h1>Bienvenido a <span>Monffussio</span></h1>${body}${pv?'<button class="nmno" onclick="mfGateOff()">✕ Cerrar vista previa</button>':''}</div></div>`)}).apply(this,arguments);try{iosFix()}catch(e){};return r}
+ document.body.insertAdjacentHTML('beforeend',`<div id="mfg" class="${pv?'pv':''}"><div class="mfz"><div class="mflg" onclick="mfTap()">${lg}</div><h1>Bienvenido a <span>Monffussio</span></h1>${body}${pv?'<button class="nmno" onclick="mfGateOff()">✕ Cerrar vista previa</button>':''}</div></div>`)}
 function mfGateOff(){var o=$('#mfg');if(o){o.classList.add('out');setTimeout(()=>o.remove(),300)}}
 function mfInstall(){if(!BIP)return;BIP.prompt();BIP.userChoice.then(()=>{BIP=null})}
 function mfAsk(){var nm=(($('#mfnm')||{}).value||'').trim();if(!nm){toast('✍️ Pon tu nombre primero');$('#mfnm')&&$('#mfnm').focus();return}mfLS('mf-nm',nm);location.href='https://wa.me/?text='+encodeURIComponent('Hola 👋 Soy '+nm+'. Quiero usar Monffussio. Mi número es '+mfFmt(mfDev()))}
@@ -3693,7 +3740,7 @@ document.addEventListener('click',e=>{var t=e.target;if(t&&t.closest&&t.closest(
 function crU(){return S.cusr=S.cusr||[]}
 function crOpen(){/* capas unidas en v8.9 */var U=crU(),dev=mfDev(),on=U.filter(u=>!u.blk).length;MK=null;showM(`<div class="crw"><div style="text-align:center"><div class="avbig" style="width:64px;margin:0 auto">${CONF('coach','ok')}</div><h1 class="mh" style="margin:2px 0">🛡️ Panel del creador</h1><div class="mut">Solo tú lo ves. Tu lista vive en este celular y en tu copia de seguridad.</div></div>
  <div class="crg"><button onclick="crGen()"><span>🔑</span><b>Generar código</b><small>para un celular nuevo</small></button><button onclick="crUsers()"><span>👥</span><b>Mis usuarios</b><small>${on} con acceso${U.length-on?' · '+(U.length-on)+' en pausa':''}</small></button></div>
- <div class="crh">👀 Ver cómo se ve</div><div class="crv"><button onclick="hideM();setTimeout(()=>mfGate('chrome',1),250)">🌐 En Chrome</button><button onclick="hideM();setTimeout(()=>mfGate('code',1),250)">🔑 Pedir código</button><button onclick="hideM();setTimeout(fsPreview,250)">🧭 Primeros pasos</button></div>
+ <div class="crh">👀 Ver cómo se ve</div><div class="crv"><button onclick="hideM();setTimeout(()=>mfGate('chrome',1),250)">🤖 Android</button><button onclick="hideM();setTimeout(()=>ioGate('saf',1,26),250)">🍎 iPhone nuevo</button><button onclick="hideM();setTimeout(()=>ioGate('saf',1,18),250)">🍎 iPhone antiguo</button><button onclick="hideM();setTimeout(()=>ioGate('out',1),250)">🧭 iPhone sin Safari</button><button onclick="hideM();setTimeout(()=>mfGate('code',1),250)">🔑 Pedir código</button><button onclick="hideM();setTimeout(fsPreview,250)">🧭 Primeros pasos</button></div>
  <div class="crme">📱 Este celular: <b>${mfFmt(dev)}</b> · ${mfOk()?'✅ activado':appOwn()?'sin activar':'laboratorio'}</div><button class="nmno" onclick="hideM()">Cerrar</button></div>`);try{if(!isOwn())mfLS('mf-own','1');var m=$('#md .crw .crme');if(!m)return;
  m.insertAdjacentHTML('beforebegin',`<div class="crh">🧮 Tus cuentas</div><div class="crx" style="grid-template-columns:1fr"><button onclick="ccRev()">🧮 Revisar mis cuentas<small>busca céntimos fantasma y los limpia</small></button></div>
  <div class="crh">🐵 Conffussio sin chamba</div><div class="crx" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button onclick="idPrev('n1')">😴 Nivel 1</button><button onclick="idPrev('n2')">🪧 Nivel 2</button><button onclick="idPrev('a')">🍬 Caramelos</button><button onclick="idPrev('b')">🚐 Jalador</button><button onclick="idPrev('c')">🧽 Limpialunas</button><button onclick="idPrev('v')">🎉 ¡Volví!</button></div>${IDLP?'<button class="nmno" onclick="idPrev(null)">Quitar la vista de prueba</button>':''}<div class="crh">🧪 Probar como otro</div><div class="crx"><button onclick="vwGo('gnv')">⛽ Carro con GNV<small>sin tocar tu carro</small></button><button onclick="vwGo('new')">🌱 Usuario nuevo<small>como recién instalado</small></button></div>`)}catch(e){}}
@@ -5590,8 +5637,7 @@ var RIC={cob:'🚗',com:'✂️',fue:'⛽',pag:'🧾',net:'💰',cha:'⏱️',cm
 /* ---- iPhone: instalar desde Safari y copias que sí se guardan ---- */
 var IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 if(IOS)document.documentElement.classList.add('ios');
-function iosFix(){var g=$('#mfg');if(!g||!IOS)return;var ol=g.querySelector('.mfst');if(ol&&!ol.dataset.ios){ol.dataset.ios=1;ol.innerHTML='<li>Abre este link en <b>Safari</b></li><li>Toca el botón <b>Compartir</b> ⬆️ de abajo</li><li>Elige <b>Agregar a inicio</b> y luego <b>Agregar</b></li><li>Abre <b>Monffussio</b> desde tu pantalla</li>'}}
-setTimeout(iosFix,300);setTimeout(iosFix,1500);
+
 
 /* ---- estilos ---- */
 ;
