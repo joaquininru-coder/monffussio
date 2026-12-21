@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Monffussio · © 2026 Joaquin Inru. Todos los derechos reservados. Monffussio y su personaje Conffussio son obra de Joaquin Inru. Prohibido copiar, modificar, vender o distribuir este código, total o parcialmente, sin permiso escrito del autor. -->
-<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="20 dic 2026 · v8.29">
+<html lang="es"><head><meta charset="utf-8"><meta name="mfv" content="21 dic 2026 · v8.30">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Monffussio</title><meta name="claude:search" content="App personal para llevar las cuentas de un conductor: viajes, comisiones, combustible, deudas, metas y billetera. Muestra el día con un mono como mascota, deudas agrupadas por vencimiento y reportes del mes. Tema oscuro con acentos cobre y verde azulado, parecido a una app de finanzas personales."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"><meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -1471,7 +1471,7 @@ function secRep(){/* capas unidas en v8.8 */var h;capa46:{var h6;var h5;var _sRe
    return`<div class="rvdb2" style="--gc:${c}"><div class="rvgt"><span>${d.t==='Mini deuda'?'🪙':'💸'} ${esc(d.name)}</span><b>${fmt(rem(d))}</b></div><div class="rvdbb"><u style="width:${p}%"></u></div><small><span>${p>0?'pagaste '+Math.round(p)+'% de '+fmt(d.total):'de '+fmt(d.total)}</span><span style="color:${c}">${w}</span></small></div>`}).join(''),0);
  h+=`<div class="card noprint rvc"><button onclick="copyRep()">📋 Copiar todo para Excel</button><small>Pega en Excel o Google Sheets y se arma la tabla.</small></div>`;
  return h};var h4='';if(RVP==='sem')h4=rvWeek();else if(RVP==='ano')h4=rvYear();else{h4=_sRepG.apply(this,arguments);var k4='<button onclick="rvShift(1)">›</button></div>',i3=h4.indexOf(k4);if(i3>-1){i3+=k4.length;h4=h4.slice(0,i3)+rvMonthBars()+h4.slice(i3)}}h5=(rvTabs()+h4+(RVP==='sem'?ghCard():''));;try{var t=today(),c;if(RVP==='sem')c=apSplit(wkStart(0),t,'esta semana');else if(RVP==='ano')c=apSplit(t.slice(0,4)+'-01-01',t,'este año');else c=apSplit(t.slice(0,7)+'-01',t,'este mes');var k=rvTabs();if(c&&h5.indexOf(k)===0)h5=k+c+h5.slice(k.length);else if(c)h5=c+h5}catch(e3){}h6=(h5);;try{var nm=RVP==='sem'?'semana':RVP==='ano'?'año':'mes',b=`<button class="psbt" onclick="psOpen()">📤 Compartir mi ${nm}</button>`,i=h6.indexOf('<div class="rvtb">');if(i>-1){var j=h6.indexOf('</div>',i);if(j>-1){j+=6;{h=(h6.slice(0,j)+b+h6.slice(j));break capa46}}}{h=(b+h6);break capa46}}catch(e4){{h=(h6);break capa46}}
-};try{if(RVP==='mes'&&typeof RM==='string')h+=spent(RM)}catch(e){}return h}
+};return h}
 function copyRep(){var t=repData(RM).map(s=>s[0]+'\n'+s[1].map(r=>r.join('\t')).join('\n')).join('\n\n');try{navigator.clipboard.writeText(t).then(()=>toast('📋 Copiado: pégalo en Excel'),()=>toast('No pude copiar'))}catch(e){toast('No pude copiar')}}
 /* Ventanas · una sola versión: abrir, cerrar y lo que se encola al cerrar */
 function showM(h,ok,ms){
